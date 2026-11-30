@@ -1310,40 +1310,175 @@ const Design=Object.freeze({
  number(name){const v=parseFloat(this.value(name));if(!Number.isFinite(v))throw Error('Invalid numeric design token '+name);return v}
 });
 </script>
-<meta name="ds04-release" content="DS04-A"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-354300e25446.png"><link rel="icon" href="./icons/favicon-32-c79c179b9f1e.png"><style id="ds04-delivery">/* DS04 delivery-only styles, reuse existing design tokens. */
-.ds04-strip{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:0 .5rem;border-bottom:1px solid var(--dg-color-border);}
-.ds04-strip button,.ds04-panel button,.ds04-panel a{font:inherit;min-height:44px;color:var(--dg-color-link);background:transparent;border:0;cursor:pointer;}
-.ds04-strip button:first-child{text-align:start;flex:1;padding:.5rem;}
-.ds04-strip button:nth-child(2){min-width:44px;font-size:1.35rem;}
-.ds04-panel{margin-block:1rem;display:grid;gap:.5rem;min-width:0;overflow-wrap:anywhere;}
-.ds04-panel h3{font:inherit;font-weight:500;margin:0;}
-.ds04-panel p{margin:0;font-size:.875rem;line-height:1.45;}
-.ds04-panel button,.ds04-panel a{display:flex;align-items:center;justify-content:flex-start;padding:.5rem .75rem;text-align:start;width:100%;border:1px solid var(--dg-color-dialog-border);box-sizing:border-box;}
-.ds04-panel .ds04-primary{background:var(--dg-color-dialog-primary);color:var(--dg-color-dialog-on-primary);border-color:transparent;}
-.ds04-panel details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;}
-.ds04-panel details>summary::after{content:'+';margin-inline-start:auto;}
-.ds04-panel details[open]>summary::after{content:'−';}
-.ds04-panel details>*+*{margin-top:.5rem;}
-.ds04-step{display:flex;align-items:center;gap:.75rem;border-top:1px solid var(--dg-color-dialog-divider);padding-block:.5rem;}
-.ds04-step svg{width:44px;height:44px;flex:none;color:var(--dg-color-link);}
-.ds04-panel .ds04-url{width:100%;box-sizing:border-box;font:inherit;font-size:.875rem;padding:.5rem;background:var(--dg-color-dialog-input-bg);color:var(--dg-color-dialog-text);border:1px solid var(--dg-color-dialog-border);}
+<meta name="ds04-release" content="DS04-R2"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-354300e25446.png"><link rel="icon" href="./icons/favicon-32-c79c179b9f1e.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+.ds04-brand{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;}
+.ds04-brand svg{width:24px;height:24px;display:block;}
+.ds04-brand:hover,.ds04-footer button:hover{background:var(--dg-color-hover);}
+/* True page footer: normal document flow, never overlays content. */
+#app:has(>.ds04-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;}
+@media(min-width:1061px){#app:has(>.ds04-footer){min-height:calc(100dvh - 20px);}}
+#app>.ds04-footer{margin-top:auto;display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:16px max(var(--inset),env(safe-area-inset-right)) 0 max(var(--inset),env(safe-area-inset-left));}
+.ds04-footer button{font:inherit;font-size:.875rem;min-height:44px;padding-inline:12px;border:0;background:none;color:var(--dg-color-muted);cursor:pointer;}
+/* Reuse the application's schedule-dialog, ed-head and ed-body. */
+.schedule-dialog.ds04-dialog .ed-head h2{font-size:1.125rem;font-weight:500;}
+.schedule-dialog.ds04-dialog .ds04-panel button{background:transparent;border:0;border-block-end:1px solid var(--dg-color-dialog-divider);border-radius:0;color:var(--dg-color-text);}
+.schedule-dialog.ds04-dialog .ds04-panel a{color:var(--dg-color-text);text-decoration:none;}
+.schedule-dialog.ds04-dialog .ds04-panel :is(button,a):hover{background:var(--dg-color-dialog-hover);}
+.ds04-panel button:has(.ds04-glyph){gap:12px;}
+.ds04-panel button .ds04-glyph{width:20px;height:20px;color:currentColor;}
+.ds04-panel{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere;}
+.ds04-panel button,.ds04-panel a{display:flex;align-items:center;min-height:44px;width:100%;font:inherit;text-align:start;color:var(--dg-color-link);background:transparent;border:0;border-block-end:1px solid var(--dg-color-dialog-divider);padding:8px 4px;box-sizing:border-box;cursor:pointer;}
+.ds04-step{display:flex;align-items:center;gap:12px;min-height:48px;border-block-start:1px solid var(--dg-color-dialog-divider);font-size:1rem;padding:8px 0;}
+.ds04-glyph{display:block;flex:none;color:var(--dg-color-link);width:32px;height:32px;}
+.ds04-glyph svg{width:100%;height:100%;display:block;}
+.ds04-panel summary{color:var(--dg-color-link);min-height:44px;cursor:pointer;align-content:center;font-size:.875rem;}
+.ds04-panel p{font-size:.875rem;line-height:1.35;margin:4px 0;color:var(--dg-color-muted);}
+.ds04-panel .ds04-warning{color:var(--dg-color-dialog-text);}
+.ds04-panel .ds04-url{font:inherit;font-size:.875rem;width:100%;box-sizing:border-box;padding:8px;background:var(--dg-color-dialog-input-bg);color:var(--dg-color-dialog-text);border:1px solid var(--dg-color-dialog-border);}
 .ds04-qr svg{display:block;width:min(100%,260px);height:auto;margin:auto;}
-.ds04-panel [hidden],.ds04-strip[hidden]{display:none!important;}
-.ds04-panel :focus-visible,.ds04-strip :focus-visible{outline:2px solid var(--dg-color-focus);outline-offset:-2px;}
-.ds04-dialog{max-width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);box-sizing:border-box;color:var(--dg-color-dialog-text);background:var(--dg-color-dialog-surface);border:1px solid var(--dg-color-dialog-border);padding:1rem;overflow:auto;}
-.ds04-dialog::backdrop{background:var(--dg-color-dialog-backdrop);}
-.ds04-dialog>button{font:inherit;color:inherit;background:transparent;border:0;min-height:44px;min-width:44px;float:inline-end;cursor:pointer;}
-@media(orientation:landscape){.ds04-strip{display:none;}}
-.ds04-strip{flex-wrap:wrap;}.ds04-strip [role=status]:empty{display:none}.ds04-strip [role=status]{flex:0 0 100%;font-size:.875rem;padding:.25rem .5rem;}
-.ds04-dialog>button{float:none;position:absolute;inset-block-start:.25rem;inset-inline-end:.25rem;}
-.ds04-dialog .ds04-panel{margin-block:0;}.ds04-dialog h3{padding-inline-end:44px;min-height:36px;display:flex;align-items:center;}
+.ds04-panel [hidden],.ds04-footer [hidden],.ds04-status:empty{display:none!important;}
+.ds04-brand:focus-visible,.ds04-footer button:focus-visible,.ds04-dialog :focus-visible{outline:2px solid var(--dg-color-focus);outline-offset:-2px;}
 </style><script>(()=>{'use strict';
 const STR={
- "ru": {"install":"Установить","help":"Как добавить на экран Домой","share":"Поделиться Расписоном","title":"Установка и передача","other":"Другие способы передачи","qr":"Показать QR-код","hideQr":"Скрыть QR-код","qrHint":"Покажи код другому человеку. Пусть он наведёт на него камеру телефона.","copy":"Копировать ссылку","manual":"Адрес для ручного ввода","copied":"Ссылка скопирована.","copyFail":"Скопируй выделенный адрес вручную или введи его на другом телефоне.","shareDone":"Окно передачи закрыто.","cancel":"Отменено.","fallback":"Выбери другой способ передачи.","qrFail":"QR-код недоступен. Используй ссылку.","close":"Закрыть","dismiss":"Скрыть предложение установки","ios1":"Открой ссылку в Safari. Если ты в чате, выбери «Открыть в браузере» или скопируй адрес.","ios2":"Нажми «Поделиться». Иногда эта команда находится в меню ⋯.","ios3":"Выбери «На экран Домой». Если есть переключатель «Открывать как веб-приложение», включи его. Нажми «Добавить».","and1":"Открой ссылку в Chrome. Если ты в чате, выбери «Открыть в браузере» или скопируй адрес.","and2":"Открой меню браузера ⋮. Выбери «Установить приложение» или «Добавить на главный экран».","and3":"Подтверди добавление.","firstOpen":"Открой приложение с новой иконки, пока есть интернет.","iosWarning":"Изменения расписания и настроек, сделанные в браузере, могут не перейти в установленное приложение. Лучше установить его до изменения расписания.","browser":"Можно пользоваться расписанием и без установки.","accepted":"Если иконка появилась, открой приложение с неё.","installed":"Приложение открыто с иконки.","installFail":"Прямая установка недоступна. Попробуй инструкцию ниже.","message":"Попробуй Расписон — школьное расписание.","ready":"Файлы сохранены. Можно проверить запуск без интернета.","notReady":"Для автономной работы открой приложение при наличии интернета.","qrLabel":"QR-код ссылки Расписон"},
- "uk": {"install":"Встановити","help":"Як додати на початковий екран","share":"Поділитися Расписоном","title":"Встановлення та поширення","other":"Інші способи поширення","qr":"Показати QR-код","hideQr":"Приховати QR-код","qrHint":"Покажи код іншій людині. Нехай вона наведе на нього камеру телефона.","copy":"Копіювати посилання","manual":"Адреса для ручного введення","copied":"Посилання скопійовано.","copyFail":"Скопіюй виділену адресу вручну або введи її на іншому телефоні.","shareDone":"Вікно поширення закрито.","cancel":"Скасовано.","fallback":"Вибери інший спосіб поширення.","qrFail":"QR-код недоступний. Скористайся посиланням.","close":"Закрити","dismiss":"Приховати пропозицію встановлення","ios1":"Відкрий посилання в Safari. Якщо ти в чаті, вибери «Відкрити в браузері» або скопіюй адресу.","ios2":"Натисни «Поділитися». Іноді ця команда є в меню ⋯.","ios3":"Вибери «На початковий екран». Якщо є перемикач відкриття як вебпрограми, увімкни його. Натисни «Додати».","and1":"Відкрий посилання в Chrome. Якщо ти в чаті, вибери «Відкрити в браузері» або скопіюй адресу.","and2":"Відкрий меню браузера ⋮. Вибери «Встановити програму» або «Додати на початковий екран».","and3":"Підтвердь додавання.","firstOpen":"Відкрий програму з нової іконки, поки є інтернет.","iosWarning":"Зміни розкладу й налаштувань у браузері можуть не перейти до встановленої програми. Краще встановити її до зміни розкладу.","browser":"Розкладом можна користуватися і без встановлення.","accepted":"Якщо іконка з’явилася, відкрий програму з неї.","installed":"Програму відкрито з іконки.","installFail":"Пряме встановлення недоступне. Спробуй інструкцію нижче.","message":"Спробуй Расписон — шкільний розклад.","ready":"Файли збережено. Можна перевірити запуск без інтернету.","notReady":"Для автономної роботи відкрий програму за наявності інтернету.","qrLabel":"QR-код посилання Расписон"},
- "ka": {"install":"დაყენება","help":"როგორ დავამატო მთავარ ეკრანზე","share":"Расписон-ის გაზიარება","title":"დაყენება და გაზიარება","other":"გაზიარების სხვა გზები","qr":"QR კოდის ჩვენება","hideQr":"QR კოდის დამალვა","qrHint":"აჩვენე კოდი სხვას. მან ტელეფონის კამერა კოდს უნდა მიუშვიროს.","copy":"ბმულის კოპირება","manual":"მისამართის ხელით შეყვანა","copied":"ბმული დაკოპირდა.","copyFail":"დააკოპირე მონიშნული მისამართი ხელით ან შეიყვანე სხვა ტელეფონში.","shareDone":"გაზიარების ფანჯარა დაიხურა.","cancel":"გაუქმდა.","fallback":"აირჩიე გაზიარების სხვა გზა.","qrFail":"QR კოდი მიუწვდომელია. გამოიყენე ბმული.","close":"დახურვა","dismiss":"დაყენების შეთავაზების დამალვა","ios1":"გახსენი ბმული Safari-ში. თუ ჩატში ხარ, აირჩიე ბრაუზერში გახსნა ან დააკოპირე მისამართი.","ios2":"დააჭირე გაზიარების ღილაკს. ზოგჯერ ის ⋯ მენიუშია.","ios3":"აირჩიე მთავარ ეკრანზე დამატება. თუ ვებაპად გახსნის გადამრთველია, ჩართე. დააჭირე დამატებას.","and1":"გახსენი ბმული Chrome-ში. თუ ჩატში ხარ, აირჩიე ბრაუზერში გახსნა ან დააკოპირე მისამართი.","and2":"გახსენი ბრაუზერის ⋮ მენიუ. აირჩიე აპის დაყენება ან მთავარ ეკრანზე დამატება.","and3":"დაადასტურე დამატება.","firstOpen":"გახსენი აპი ახალი ხატულიდან, სანამ ინტერნეტი გაქვს.","iosWarning":"ბრაუზერში შეცვლილი განრიგი და პარამეტრები შესაძლოა დაყენებულ აპში არ გადავიდეს. უმჯობესია აპი განრიგის შეცვლამდე დააყენო.","browser":"განრიგით სარგებლობა დაყენების გარეშეც შეგიძლია.","accepted":"თუ ხატულა გამოჩნდა, გახსენი აპი ხატულიდან.","installed":"აპი ხატულიდან გაიხსნა.","installFail":"პირდაპირი დაყენება მიუწვდომელია. გამოიყენე ქვემოთ მოცემული ინსტრუქცია.","message":"სცადე Расписон — სკოლის განრიგი.","ready":"ფაილები შენახულია. შეგიძლია ინტერნეტის გარეშე გაშვება შეამოწმო.","notReady":"ინტერნეტის გარეშე მუშაობისთვის გახსენი აპი ინტერნეტთან კავშირისას.","qrLabel":"Расписон-ის ბმულის QR კოდი"}
-}
-;
+ "ru": {
+  "install": "Установить",
+  "copy": "Копировать ссылку",
+  "manual": "Адрес для ручного ввода",
+  "qrFail": "QR-код недоступен. Используй ссылку.",
+  "close": "Закрыть",
+  "firstOpen": "Открой с новой иконки при включённом интернете.",
+  "browser": "Можно пользоваться без установки.",
+  "message": "Попробуй Расписон — школьное расписание.",
+  "qrLabel": "QR-код ссылки Расписон",
+  "installTitle": "Установить Расписон",
+  "shareShort": "Поделиться",
+  "otherShort": "QR-код и ссылка",
+  "chromeShare": "Поделиться",
+  "firefoxShare": "Поделиться",
+  "safariShare": "Поделиться",
+  "browserShare": "Поделиться",
+  "home": "На экран «Домой»",
+  "add": "Добавить",
+  "chromeMenu": "Меню Chrome ⋮",
+  "androidInstall": "Установить / На главный экран",
+  "confirm": "Подтвердить",
+  "samsungMenu": "Меню Samsung Internet ☰",
+  "samsungAdd": "Добавить страницу в",
+  "firefoxMenu": "Меню Firefox ⋮",
+  "browserMenu": "Меню браузера",
+  "edgeMenu": "Меню Edge ⋯",
+  "edgeApps": "Приложения",
+  "chromeDesktop": "Установить страницу как приложение",
+  "safariDesktop": "Файл",
+  "dock": "Добавить в Dock",
+  "useBrowser": "Открывай расписание в браузере",
+  "externalBrowser": "Меню чата → Открыть в браузере",
+  "shortWarning": "Изменения могут не перенестись.",
+  "trouble": "Не получается?",
+  "iosExtra": "Нет «Поделиться»? Открой меню браузера. Нет «На экран Домой»? Прокрути список. Если нужно, открой в Safari.",
+  "copiedShort": "Скопировано",
+  "copyFailShort": "Выдели и скопируй адрес.",
+  "qrAction": "QR-код",
+  "openWebApp": "Если есть переключатель «Открывать как веб-приложение», включи его.",
+  "chromeInstall": "Установить и создать ярлык",
+  "safariWebApp": "Открывать как веб-приложение",
+  "safariExtra": "Нет «Поделиться»? Открой меню страницы. Нет «На экран Домой»? Прокрути список или выбери «Изменить действия».",
+  "chromeExtra": "Не видишь значок? Открой меню Chrome. Нет «На экран Домой»? Прокрути список.",
+  "retryInstall": "Установить"
+ },
+ "uk": {
+  "install": "Встановити",
+  "copy": "Копіювати посилання",
+  "manual": "Адреса для ручного введення",
+  "qrFail": "QR-код недоступний. Скористайся посиланням.",
+  "close": "Закрити",
+  "firstOpen": "Відкрий з нової іконки, поки є інтернет.",
+  "browser": "Можна користуватися без встановлення.",
+  "message": "Спробуй Расписон — шкільний розклад.",
+  "qrLabel": "QR-код посилання Расписон",
+  "installTitle": "Встановити Расписон",
+  "shareShort": "Поділитися",
+  "otherShort": "QR-код і посилання",
+  "chromeShare": "Поділитися",
+  "firefoxShare": "Поділитися",
+  "safariShare": "Поділитися",
+  "browserShare": "Поділитися",
+  "home": "На початковий екран",
+  "add": "Додати",
+  "chromeMenu": "Меню Chrome ⋮",
+  "androidInstall": "Встановити / На початковий екран",
+  "confirm": "Підтвердити",
+  "samsungMenu": "Меню Samsung Internet ☰",
+  "samsungAdd": "Додати сторінку до",
+  "firefoxMenu": "Меню Firefox ⋮",
+  "browserMenu": "Меню браузера",
+  "edgeMenu": "Меню Edge ⋯",
+  "edgeApps": "Програми",
+  "chromeDesktop": "Встановити сторінку як програму",
+  "safariDesktop": "Файл",
+  "dock": "Додати до Dock",
+  "useBrowser": "Відкривай розклад у браузері",
+  "externalBrowser": "Меню чату → Відкрити в браузері",
+  "shortWarning": "Зміни можуть не перенестися.",
+  "trouble": "Не виходить?",
+  "iosExtra": "Немає «Поділитися»? Відкрий меню браузера. Немає додавання на початковий екран? Прокрути список. За потреби відкрий у Safari.",
+  "copiedShort": "Скопійовано",
+  "copyFailShort": "Виділи й скопіюй адресу.",
+  "qrAction": "QR-код",
+  "openWebApp": "Якщо є перемикач відкриття як вебпрограми, увімкни його.",
+  "chromeInstall": "Встановити й створити ярлик",
+  "safariWebApp": "Відкривати як вебпрограму",
+  "safariExtra": "Немає «Поділитися»? Відкрий меню сторінки. Немає додавання на початковий екран? Прокрути список або зміни дії.",
+  "chromeExtra": "Не бачиш значок? Відкрий меню Chrome. Немає додавання на початковий екран? Прокрути список.",
+  "retryInstall": "Встановити"
+ },
+ "ka": {
+  "install": "დაყენება",
+  "copy": "ბმულის კოპირება",
+  "manual": "მისამართის ხელით შეყვანა",
+  "qrFail": "QR კოდი მიუწვდომელია. გამოიყენე ბმული.",
+  "close": "დახურვა",
+  "firstOpen": "გახსენი ახალი ხატულიდან ინტერნეტთან კავშირისას.",
+  "browser": "დაყენების გარეშეც შეგიძლია სარგებლობა.",
+  "message": "სცადე Расписон — სკოლის განრიგი.",
+  "qrLabel": "Расписон-ის ბმულის QR კოდი",
+  "installTitle": "Расписон-ის დაყენება",
+  "shareShort": "გაზიარება",
+  "otherShort": "QR კოდი და ბმული",
+  "chromeShare": "გაზიარება",
+  "firefoxShare": "გაზიარება",
+  "safariShare": "გაზიარება",
+  "browserShare": "გაზიარება",
+  "home": "მთავარ ეკრანზე",
+  "add": "დამატება",
+  "chromeMenu": "Chrome-ის მენიუ ⋮",
+  "androidInstall": "დაყენება / მთავარ ეკრანზე",
+  "confirm": "დადასტურება",
+  "samsungMenu": "Samsung Internet-ის მენიუ ☰",
+  "samsungAdd": "გვერდის დამატება",
+  "firefoxMenu": "Firefox-ის მენიუ ⋮",
+  "browserMenu": "ბრაუზერის მენიუ",
+  "edgeMenu": "Edge-ის მენიუ ⋯",
+  "edgeApps": "აპები",
+  "chromeDesktop": "გვერდის აპად დაყენება",
+  "safariDesktop": "ფაილი",
+  "dock": "Dock-ში დამატება",
+  "useBrowser": "განრიგი ბრაუზერში გახსენი",
+  "externalBrowser": "ჩატის მენიუ → ბრაუზერში გახსნა",
+  "shortWarning": "ცვლილებები შეიძლება არ გადავიდეს.",
+  "trouble": "არ გამოდის?",
+  "iosExtra": "გაზიარება არ ჩანს? გახსენი ბრაუზერის მენიუ. მთავარ ეკრანზე დამატება არ ჩანს? ჩამოსწიე სია. საჭიროების შემთხვევაში გახსენი Safari-ში.",
+  "copiedShort": "დაკოპირდა",
+  "copyFailShort": "მონიშნე და დააკოპირე მისამართი.",
+  "qrAction": "QR კოდი",
+  "openWebApp": "თუ ვებაპად გახსნის გადამრთველია, ჩართე.",
+  "chromeInstall": "დაყენება და მალსახმობის შექმნა",
+  "safariWebApp": "ვებაპად გახსნა",
+  "safariExtra": "გაზიარება არ ჩანს? გახსენი გვერდის მენიუ. მთავარ ეკრანზე დამატება არ ჩანს? ჩამოსწიე სია ან შეცვალე მოქმედებები.",
+  "chromeExtra": "ხატულა არ ჩანს? გახსენი Chrome-ის მენიუ. მთავარ ეკრანზე დამატება არ ჩანს? ჩამოსწიე სია.",
+  "retryInstall": "დაყენება"
+ }
+};
 'use strict';
 function canonical(address){const u=new URL(address);if(!['https:','http:'].includes(u.protocol))throw Error('HTTP(S) required');u.search='';u.hash='';u.username='';u.password='';if(u.pathname.endsWith('/index.html'))u.pathname=u.pathname.slice(0,-10);else if(!u.pathname.endsWith('/'))u.pathname+='/';return u.href}
 function route({standalone,modern,prompt,ios}){return standalone?'standalone':modern?'modern':prompt?'prompt':ios?'ios-help':'manual'}
@@ -2601,39 +2736,48 @@ function qrMatrix(url){const q=new QRCode(-1,0);q.addData(canonical(url));q.make
 function qrSvg(url){const m=qrMatrix(url),size=m.length+8;let d='';for(let y=0;y<m.length;y++)for(let x=0;x<m.length;x++)if(m[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="QR-код ссылки Расписон" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="white"/><path d="${d}" fill="black"/></svg>`}
 
 const n=navigator,secure=isSecureContext&&['https:','http:'].includes(location.protocol),address=secure?canonical(location.href):null;
-const ios=/iPad|iPhone|iPod/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);
+const ua=n.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(n.platform==='MacIntel'&&n.maxTouchPoints>1),android=/Android/i.test(ua);
+// User agent is a hint for help only; feature detection controls direct APIs.
+function browserProfile(){const embedded=/Telegram|FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|WhatsApp|; wv\)|\bwv\b/i.test(ua)||!!window.Telegram?.WebApp?.initData;
+ if(embedded)return 'embedded';if(ios){if(/CriOS/.test(ua))return 'iosChrome';if(/FxiOS/.test(ua))return 'iosFirefox';if(/EdgiOS|OPiOS|DuckDuckGo|YaBrowser/.test(ua))return 'iosOther';if(/Version\/.*Safari\//.test(ua))return 'iosSafari';return 'iosUnknown'}
+ if(android){if(/SamsungBrowser/.test(ua))return 'androidSamsung';if(/Firefox|Fennec/.test(ua))return 'androidFirefox';if(/EdgA|OPR|YaBrowser/.test(ua))return 'androidOther';if(/Chrome\//.test(ua))return 'androidChrome';return 'androidOther'}
+ return /Edg\//.test(ua)?'desktopEdge':/Chrome\//.test(ua)?'desktopChrome':/Safari\//.test(ua)&&/Macintosh/.test(ua)?'desktopSafari':'desktopOther'}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||n.standalone===true;
 const lang=()=>typeof Locale==='undefined'?'ru':Locale.current;
 const t=k=>STR[lang()]?.[k]??STR.ru[k];
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 function button(label,fn,cls){const b=node('button',label,cls);b.type='button';b.addEventListener('click',fn);return b}
 function data(){return {title:'Расписон',text:t('message'),url:address}}
-let deferred=null,modernFailed=false,busy=false,accepted=false,dismissed=false,cacheReady=false,persistAttempt=false;
-function routeNow(){return standalone()||accepted?'standalone':secure&&typeof n.install==='function'&&!modernFailed?'modern':deferred?'prompt':ios?'ios-help':'manual'}
-function update(){const mode=routeNow();for(const b of document.querySelectorAll('[data-ds04-install]')){b.textContent=t(mode==='modern'||mode==='prompt'?'install':'help');b.disabled=busy;b.hidden=mode==='standalone'||(b.hasAttribute('data-ds04-panel-install')&&!['modern','prompt'].includes(mode));}for(const b of document.querySelectorAll('[data-ds04-help]')){b.classList.toggle('ds04-primary',!['modern','prompt'].includes(mode));}for(const b of document.querySelectorAll('.ds04-strip'))b.hidden=mode==='standalone'||dismissed;for(const b of document.querySelectorAll('[data-ds04-cache]'))b.textContent=t(cacheReady?'ready':'notReady')}
+let deferred=null,modernFailed=false,busy=false,accepted=false,persistAttempt=false;
+function routeNow(){return standalone()||accepted?'standalone':secure&&typeof n.install==='function'&&!modernFailed?'modern':deferred?'prompt':'manual'}
+function update(){for(const b of document.querySelectorAll('[data-ds04-install]')){b.hidden=routeNow()==='standalone';b.disabled=busy;}}
 window.addEventListener('beforeinstallprompt',e=>{if(!secure)return;e.preventDefault();deferred=e;update()});
 window.addEventListener('appinstalled',()=>{accepted=true;deferred=null;update()});
-const m=matchMedia('(display-mode: standalone)');m.addEventListener?.('change',()=>{update();if(standalone())persist()});
-async function install(help,status){if(busy||!secure)return;const mode=routeNow();if(mode==='standalone')return;if(!['modern','prompt'].includes(mode)){help();return}busy=true;update();try{if(mode==='modern'){await n.install();status(t('accepted'));/* resolved does not prove installation */}else{const ev=deferred;deferred=null;const r=await ev.prompt();const choice=r?.outcome?r:await ev.userChoice;if(choice?.outcome==='accepted'){status(t('accepted'))}else status(t('cancel'));}}catch(e){if(e?.name==='AbortError'){status(t('cancel'))}else{if(mode==='modern')modernFailed=true;status(t('installFail'));help();}}finally{busy=false;update()}}
-const glyphs=['<circle cx="22" cy="22" r="15"/><path d="M7 22h30M22 7q-15 15 0 30M22 7q15 15 0 30"/>','<path d="M13 18H8v21h28V18h-5M22 27V5m-7 7 7-7 7 7"/>','<rect x="7" y="7" width="30" height="30" rx="5"/><path d="M22 13v18M13 22h18"/>'];
-function makeHelp(onlyInstall){const help=node('div');help.hidden=true;for(let i=0;i<3;i++){const row=node('div',null,'ds04-step');const icon=document.createElement('span');icon.innerHTML='<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+(!ios&&i===1?'<circle cx="22" cy="10" r="2"/><circle cx="22" cy="22" r="2"/><circle cx="22" cy="34" r="2"/>':glyphs[i])+'</svg>';row.append(icon,node('p',`${i+1}. ${t((ios?'ios':'and')+(i+1))}`));help.append(row)}help.append(node('p',t('firstOpen')));if(ios&&onlyInstall)help.append(node('p',t('iosWarning')));help.append(node('p',t('browser')));return help}
-function panel({onlyInstall=false}={}){const section=node('section',null,'ds04-panel');section.setAttribute('aria-label',t('title'));section.append(node('h3',t('title')));const status=node('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');const setStatus=s=>status.textContent=s;
-const help=makeHelp(onlyInstall), openHelp=()=>{help.hidden=false;helpToggle.setAttribute('aria-expanded','true')};const helpToggle=button(t('help'),()=>{help.hidden=!help.hidden;helpToggle.setAttribute('aria-expanded',String(!help.hidden))});helpToggle.setAttribute('aria-expanded','false');helpToggle.dataset.ds04Help='';const ib=button(t('install'),()=>install(openHelp,setStatus),'ds04-primary');ib.dataset.ds04Install='';ib.dataset.ds04PanelInstall='';
-if(onlyInstall){section.append(help)}else if(!standalone()){section.append(ib,helpToggle,help);if(ios)section.append(node('p',t('iosWarning')))}
-const cache=node('p',t(cacheReady?'ready':'notReady'));cache.dataset.ds04Cache='';if(!onlyInstall)section.append(cache);
-const details=node('details'),summary=node('summary',t('other'));details.append(summary);const manual=node('details'),field=node('input',null,'ds04-url');field.readOnly=true;field.value=address||'';field.setAttribute('aria-label',t('manual'));manual.append(node('summary',t('manual')),field,node('p',address));
-const showManual=()=>{details.open=true;manual.open=true;field.focus();field.select()};
-const copy=async()=>{try{await n.clipboard.writeText(address);setStatus(t('copied'))}catch{showManual();setStatus(t('copyFail'))}};
-if(!onlyInstall){const share=button(t('share'),async()=>{if(!shareAvailable(n,data())){details.open=true;setStatus(t('fallback'));return}try{await n.share(data());setStatus(t('shareDone'))}catch(e){if(e?.name==='AbortError')setStatus(t('cancel'));else{details.open=true;setStatus(t('fallback'))}}},'ds04-primary');section.insertBefore(share,section.children[1]||null)}
-const d=data();for(const [name,url] of [['Telegram','https://t.me/share/url?'+new URLSearchParams({url:d.url,text:d.text})],['WhatsApp','https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url)]]){const a=node('a',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';details.append(a)}
-const qrBox=node('div',null,'ds04-qr');qrBox.hidden=true;const qr=button(t('qr'),()=>{if(qrBox.hidden){try{qrBox.innerHTML=qrSvg(address);qrBox.querySelector('svg').setAttribute('aria-label',t('qrLabel'));qrBox.append(node('p',t('qrHint')))}catch{showManual();setStatus(t('qrFail'));return}}qrBox.hidden=!qrBox.hidden;qr.textContent=t(qrBox.hidden?'qr':'hideQr');qr.setAttribute('aria-expanded',String(!qrBox.hidden))});qr.setAttribute('aria-expanded','false');details.append(qr,qrBox,button(t('copy'),copy),manual);if(onlyInstall){section.append(button(t('copy'),copy),manual,status); }else section.append(details,status);queueMicrotask(update);return {section,openHelp,setStatus}}
-function openInstallDialog(){if(document.querySelector('dialog[open]'))return;const dialog=node('dialog',null,'ds04-dialog'),opener=document.activeElement;const close=button('×',()=>dialog.close());close.setAttribute('aria-label',t('close'));dialog.setAttribute('aria-label',t('title'));const p=panel({onlyInstall:true});dialog.append(close,p.section);document.body.append(dialog);dialog.addEventListener('close',()=>{dialog.remove();if(opener?.isConnected)opener.focus({preventScroll:true})},{once:true});dialog.showModal();p.openHelp();return p}
-function strip(){if(!secure||standalone()||accepted||dismissed)return null;const box=node('div',null,'ds04-strip');const status=node('span');status.setAttribute('role','status');const b=button(t('install'),()=>{if(['modern','prompt'].includes(routeNow()))install(()=>openInstallDialog(),msg=>{status.textContent=msg});else openInstallDialog()});b.dataset.ds04Install='';const x=button('×',()=>{dismissed=true;box.hidden=true});x.setAttribute('aria-label',t('dismiss'));box.append(b,x,status);queueMicrotask(update);return box}
-function settings(content){if(!secure)return;const p=panel();content.prepend(p.section)}
-async function persist(){if(!standalone()||persistAttempt)return;persistAttempt=true;try{if(typeof n.storage?.persisted==='function'&&await n.storage.persisted())return;if(typeof n.storage?.persist==='function')await n.storage.persist()}catch{/* never affects personal state or availability */}}
-async function checkCache(){cacheReady=false;try{const c=n.serviceWorker?.controller;if(c){const answer=await new Promise((resolve,reject)=>{const ch=new MessageChannel();const timer=setTimeout(()=>{ch.port1.close();reject(Error('timeout'))},2500);ch.port1.onmessage=e=>{clearTimeout(timer);ch.port1.close();resolve(e.data)};c.postMessage({type:'status'},[ch.port2])});cacheReady=answer?.ready===true}}catch{}update()}
-if(secure&&'serviceWorker'in n){n.serviceWorker.addEventListener('controllerchange',checkCache);n.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(checkCache).catch(()=>update());window.addEventListener('pageshow',checkCache);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkCache()})}
-if(secure)persist();window.RaspisonDelivery=Object.freeze({strip,settings});
+matchMedia('(display-mode: standalone)').addEventListener?.('change',()=>{update();if(standalone())persist()});
+const icons={share:'<path d="M6 12H4v14h24V12h-2M16 19V2m-5 5 5-5 5 5"/>',plus:'<rect x="4" y="4" width="24" height="24" rx="4"/><path d="M16 9v14M9 16h14"/>',check:'<path d="m6 16 7 7L27 9"/>',toggle:'<rect x="3" y="9" width="26" height="14" rx="7"/><circle cx="22" cy="16" r="4"/>',menu:'<circle cx="16" cy="6" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="16" cy="26" r="2"/>',browser:'<circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4q-12 12 0 24M16 4q12 12 0 24"/>',qr:'<path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h4v4h-4zM25 25h4v4h-4zM25 19h4M19 25v4"/>'};
+function glyph(k){const s=node('span',null,'ds04-glyph');s.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';return s}
+let lastOpener=null;
+function dialog(title,content){let d=document.querySelector('.ds04-dialog[open]');if(!d&&document.querySelector('dialog[open]'))return;
+ if(!d){const opener=document.activeElement;if(opener?.closest('#app'))lastOpener=opener;d=node('dialog',null,'schedule-dialog ds04-dialog');document.body.append(d);d.addEventListener('close',()=>{d.remove();if(document.querySelector('dialog[open]'))return;if(lastOpener?.isConnected)lastOpener.focus({preventScroll:true});else document.querySelector('.ds04-brand')?.focus({preventScroll:true});},{once:true});}
+ const head=node('div',null,'ed-head'),close=button('×',()=>d.close(),'ed-icon ds04-close');close.setAttribute('aria-label',t('close'));const h=node('h2',title);head.append(h,close);content.classList.add('ed-body');d.setAttribute('aria-label',title);d.replaceChildren(head,content);if(!d.open)d.showModal();close.focus({preventScroll:true});return d;}
+function closeCurrent(){document.querySelector('.ds04-dialog[open]')?.close()}
+function row(k,text){const r=node('div',null,'ds04-step');r.append(glyph(k),node('span',text));return r}
+function hasChanges(){try{const raw=localStorage.getItem('school-schedule.personal.v1');if(!raw)return false;const s=JSON.parse(raw);return ['scheduleVersions','dateOverrides','readiness','bells'].some(k=>Object.keys(s[k]||{}).length>0)||Object.entries(s.preferences||{}).some(([k,v])=>!({departureTime:'12:45',locale:'system',theme:'system'}[k]===v))}catch{return true}}
+function manualHelp(){const p=node('div',null,'ds04-panel'),profile=browserProfile();p.dataset.browser=profile;
+ const paths={iosChrome:[['share','chromeShare'],['plus','home'],['check','add']],iosFirefox:[['share','firefoxShare'],['plus','home'],['check','add']],iosSafari:[['share','safariShare'],['plus','home'],['toggle','safariWebApp'],['check','add']],iosOther:[['share','browserShare'],['plus','home'],['check','add']],androidChrome:[['menu','chromeMenu'],['plus','chromeInstall'],['check','install']],androidSamsung:[['menu','samsungMenu'],['plus','samsungAdd'],['check','home']],androidFirefox:[['menu','firefoxMenu'],['plus','androidInstall'],['check','confirm']],androidOther:[['menu','browserMenu'],['plus','androidInstall'],['check','confirm']],desktopEdge:[['menu','edgeMenu'],['plus','edgeApps'],['check','install']],desktopChrome:[['menu','chromeMenu'],['plus','chromeDesktop'],['check','install']],desktopSafari:[['menu','safariDesktop'],['plus','dock'],['check','add']],desktopOther:[['browser','useBrowser']],embedded:[['menu','externalBrowser']],iosUnknown:[['menu','externalBrowser']]};
+ if(routeNow()==='prompt') {const retry=button(t('retryInstall'),install);retry.dataset.ds04Install='';p.append(retry);}for(const [k,v] of paths[profile])p.append(row(k,t(v)));if(paths[profile].length>1&&(ios||android))p.append(node('p',t('firstOpen')));if(ios&&hasChanges())p.append(node('p',t('shortWarning'),'ds04-warning'));
+ const details=node('details'),summary=node('summary',t('trouble'));details.append(summary);if(ios){details.append(node('p',t(profile==='iosSafari'?'safariExtra':profile==='iosChrome'?'chromeExtra':'iosExtra')));if(profile!=='iosSafari')details.append(node('p',t('openWebApp')));}if(profile==='androidChrome')details.append(node('p',t('androidInstall')));details.append(node('p',t('browser')));const status=node('p',null,'ds04-status');status.setAttribute('role','status');const field=node('input',null,'ds04-url');field.readOnly=true;field.value=address;field.hidden=true;field.setAttribute('aria-label',t('manual'));details.append(button(t('copy'),()=>copy(field,status)),field,status);p.append(details);return dialog(t('installTitle'),p)}
+async function copy(field,status){try{await n.clipboard.writeText(address);status.textContent=t('copiedShort')}catch{field.hidden=false;field.focus();field.select();status.textContent=t('copyFailShort')}}
+async function install(){if(busy||!secure||routeNow()==='standalone')return;let mode=routeNow();if(mode==='manual'){manualHelp();return}closeCurrent();busy=true;update();try{if(mode==='modern')await n.install();else{const ev=deferred;deferred=null;await ev.prompt();}}catch(e){if(e?.name!=='AbortError'){if(mode==='modern')modernFailed=true;manualHelp()}}finally{busy=false;update()}}
+async function share(){if(!secure)return;closeCurrent();try{if(shareAvailable(n,data())){await n.share(data());return}}catch(e){if(e?.name==='AbortError')return}shareOptions()}
+function shareOptions(showQr=false){const p=node('div',null,'ds04-panel'),status=node('p',null,'ds04-status');status.setAttribute('role','status');const field=node('input',null,'ds04-url');field.readOnly=true;field.value=address;field.hidden=true;field.setAttribute('aria-label',t('manual'));
+ const d=data();for(const [name,url] of [['Telegram','https://t.me/share/url?'+new URLSearchParams({url:d.url,text:d.text})],['WhatsApp','https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url)]]){const a=node('a',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a)}
+ const q=node('div',null,'ds04-qr');q.hidden=true;const b=button(t('qrAction'),()=>{try{if(q.hidden){q.innerHTML=qrSvg(address);q.querySelector('svg').setAttribute('aria-label',t('qrLabel'));q.hidden=false;b.setAttribute('aria-expanded','true')}else{q.hidden=true;b.setAttribute('aria-expanded','false')}}catch{field.hidden=false;status.textContent=t('qrFail')}});b.setAttribute('aria-expanded','false');p.append(b,q,button(t('copy'),()=>copy(field,status)),field,status);if(showQr)b.click();return dialog(t('shareShort'),p)}
+function brand(){if(!secure)return null;const b=button('',()=>{const p=node('div',null,'ds04-panel');if(routeNow()!=='standalone'){const i=button(t('install'),install);i.dataset.ds04Install='';p.append(i)}p.append(button(t('shareShort'),share),button(t('otherShort'),()=>shareOptions()));dialog('Расписон',p)},'ds04-brand');b.setAttribute('aria-label','Расписон');b.setAttribute('aria-haspopup','dialog');b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#A6C8FF" d="M0 0h16v16H0z"/><path fill="#FFD1DD" d="M16 0h16v16H16z"/><path fill="#AFF4EE" d="M0 16h16v16H0z"/><path fill="#FFE6A3" d="M16 16h16v16H16z"/></svg>';return b}
+function footer(){if(!secure)return null;const f=node('footer',null,'ds04-footer');const i=button(t('install'),install);i.dataset.ds04Install='';i.hidden=routeNow()==='standalone';f.append(i,button(t('shareShort'),share));return f}
+async function persist(){if(!standalone()||persistAttempt)return;persistAttempt=true;try{if(typeof n.storage?.persisted==='function'&&await n.storage.persisted())return;if(typeof n.storage?.persist==='function')await n.storage.persist()}catch{}}
+if(secure&&'serviceWorker'in n)n.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer});
 })();
 </script></head>
 <body>
@@ -3826,7 +3970,6 @@ globalThis.Editor = (() => {
       const label=el('label','ed-choice');label.append(radio,localized(el('span'),'settings.theme.'+v));themeGroup.append(label);
     }
     body.append(themeGroup);
-    window.RaspisonDelivery?.settings(body);
     function showReference(){
       const r=Model.referenceDeparture(state(),calendar(),t.value);
       warn.textContent=r.status==='unknown_reference'?stText('error.departureReferenceUnknown'):r.status==='invalid_reference'&&Model.validTime(t.value)?stText('error.departureReferenceInvalid'):r.referenceStart?stText('editor.departureReferenceHint',{time:r.referenceStart}):'';
@@ -4267,7 +4410,7 @@ globalThis.Editor = (() => {
     if(view()==='week'){const b=button(Locale.statsText('stats.open'),'statistics');b.title=Locale.statsText('stats.open');b.append(icon('statistics'));tools.append(b);}
     tools.append(v);
     const settings=button(Locale.t('editor.settings'),'settings');settings.title=Locale.t('editor.settings');settings.append(icon('settings'));
-    tools.append(settings);h.append(calendar,tools);return h;
+    tools.append(settings);if(view()==="day"&&!preparing()&&!editMode){const brand=window.RaspisonDelivery?.brand();if(brand)h.append(brand);}h.append(calendar,tools);return h;
   }
   function operational(day,days) {
     const out=node('div','operational');
@@ -4499,11 +4642,11 @@ globalThis.Editor = (() => {
     const key=focusKey(document.activeElement);
     const days=daysInWeek(selected),body=node('section','schedule-content');body.dataset.view=view();
     const children=[header(days)];
-    if(view()==='day'&&!preparing()&&!editMode){const delivery=window.RaspisonDelivery?.strip();if(delivery)children.push(delivery);}
     if(warning){const w=node('div','storage-warning',warning);w.setAttribute('role','alert');children.push(w)}
     if(view()==='day')body.append(navDays(days),jumps(),dayToolbar(resolved(selected),days),dayContent(resolved(selected)));
     else body.append(weekContent(days),jumps());
-    children.push(body);root.replaceChildren(...children);layoutDayCards();
+    children.push(body);if(view()==="day"&&!preparing()&&!editMode){const footer=window.RaspisonDelivery?.footer();if(footer)children.push(footer);}
+    root.replaceChildren(...children);layoutDayCards();
     if(key) restoreLogicalFocus(key);
     if(view()==='week'&&landscape.matches)layoutWeek();
     syncTemporalSurface();
