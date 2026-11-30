@@ -419,6 +419,7 @@
   --dg-rhythm-item:var(--dg-p-dimension-8px-eb4ebe4);
   --dg-rhythm-section:var(--dg-p-dimension-12px-7769e81);
   --dg-rhythm-module:var(--dg-p-dimension-16px-6793164);
+  --dg-platform-ios-status-surface-height:var(--dg-p-dimension-12px-7769e81);
 }
 :root[data-theme=dark]{
   --dg-browser-scheme:var(--dg-p-keyword-dark-e6bb568);
@@ -1338,12 +1339,21 @@ const Design=Object.freeze({
  number(name){const v=parseFloat(this.value(name));if(!Number.isFinite(v))throw Error('Invalid numeric design token '+name);return v}
 });
 </script>
-<meta name="ds04-release" content="DS04-R7"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="DS04-R8"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 .ds04-brand{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;}
 .ds04-brand svg{width:24px;height:24px;display:block;}
 .ds04-brand:hover,.ds04-footer button:hover{background:var(--dg-color-hover);}
+/* IOS01: non-painting sampling surface for WebKit's standalone status bar.
+   The fixed background is sampled by WebKit; empty-text clipping paints no pixels.
+   Keep it outside #app, out of flow and non-interactive. No viewport/meta changes. */
+.ios-status-surface{display:none;}
+@supports (-webkit-touch-callout:none) and (-webkit-background-clip:text){
+  @media (display-mode:standalone) and (any-pointer:coarse){
+    .ios-status-surface{display:block;position:fixed;inset:0 0 auto;block-size:var(--dg-platform-ios-status-surface-height);z-index:var(--dg-p-number-1-6b86b27);pointer-events:none;background-color:var(--dg-color-canvas);-webkit-background-clip:text;background-clip:text;}
+  }
+}
 /* True page footer: normal document flow, never overlays content. */
 #app:has(>.ds04-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;}
 @media(min-width:1061px){#app:has(>.ds04-footer){min-height:calc(100dvh - 20px);}}
@@ -2823,6 +2833,7 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer});
 })();
 </script></head>
 <body>
+<div class="ios-status-surface" aria-hidden="true"></div>
 <main id="app"></main>
 <dialog id="egg-secret" data-i18n-aria="secret.dialog" aria-label="Сюрприз"><div id="egg-top"><button id="egg-close" data-i18n-aria="editor.close" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8"/></svg></button></div><div id="egg-art"><canvas role="img" data-i18n-aria="secret.art" aria-label="Символьное искусство"></canvas></div><section id="egg-snake-panel" data-i18n-aria="secret.snake" aria-label="Змейка"><header id="egg-snake-header"><strong data-i18n="secret.snake">Змейка</strong><span id="egg-snake-score" data-i18n-aria="secret.score" aria-label="Счёт">0/12</span></header><div id="egg-snake-field"><canvas id="egg-snake-board" data-i18n-aria="secret.board" aria-label="Игровое поле. Управление свайпами или стрелками" role="img"></canvas></div><footer id="egg-snake-footer"><span id="egg-snake-status"></span><button id="egg-snake-retry" hidden>Ещё раз</button></footer></section></dialog>
 <noscript>Чтобы открыть расписание, включите JavaScript в браузере.</noscript>
