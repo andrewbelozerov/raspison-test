@@ -1339,7 +1339,7 @@ const Design=Object.freeze({
  number(name){const v=parseFloat(this.value(name));if(!Number.isFinite(v))throw Error('Invalid numeric design token '+name);return v}
 });
 </script>
-<meta name="ds04-release" content="DS04-R8"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="DS04-R8.1"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 .ds04-brand{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;}
@@ -1359,6 +1359,7 @@ const Design=Object.freeze({
 @media(min-width:1061px){#app:has(>.ds04-footer){min-height:calc(100dvh - 20px);}}
 #app>.ds04-footer{margin-top:auto;display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:16px max(var(--inset),env(safe-area-inset-right)) 0 max(var(--inset),env(safe-area-inset-left));}
 .ds04-footer button{font:inherit;font-size:.875rem;min-height:44px;padding-inline:12px;border:0;background:none;color:var(--dg-color-muted);cursor:pointer;}
+.ds04-footer .ds04-build{align-self:center;color:var(--dg-color-muted);font-size:var(--dg-p-dimension-12px-7769e81);font-variant-numeric:tabular-nums;white-space:nowrap;}
 /* Reuse the application's schedule-dialog, ed-head and ed-body. */
 .schedule-dialog.ds04-dialog .ed-head h2{font-size:1.125rem;font-weight:500;}
 .schedule-dialog.ds04-dialog .ds04-panel button{background:transparent;border:0;border-block-end:0;border-radius:0;color:var(--dg-color-text);}
@@ -2826,7 +2827,7 @@ function shareOptions(showQr=false){const p=node('div',null,'ds04-panel'),status
 function showQrDialog(){const q=node('div',null,'ds04-qr');q.innerHTML=qrSvg(address);q.querySelector('svg').setAttribute('aria-label',t('qrLabel'));return dialog(t('qrAction'),q,()=>{const d=shareOptions();[...d.querySelectorAll('button')].find(b=>b.textContent===t('qrAction'))?.focus({preventScroll:true})});}
 
 function brand(){if(!secure)return null;const b=button('',()=>{const p=node('div',null,'ds04-panel');if(routeNow()!=='standalone'){const i=button(t('install'),install);i.dataset.ds04Install='';p.append(i)}p.append(button(t('shareShort'),share),button(t('otherShort'),()=>shareOptions()));dialog('Расписон',p)},'ds04-brand');b.setAttribute('aria-label','Расписон');b.setAttribute('aria-haspopup','dialog');b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--dg-color-brand-math)" d="M0 0h16v16H0z"/><path fill="var(--dg-color-brand-history)" d="M16 0h16v16H16z"/><path fill="var(--dg-color-brand-it)" d="M0 16h16v16H0z"/><path fill="var(--dg-color-brand-music)" d="M16 16h16v16H16z"/></svg>';return b}
-function footer(){if(!secure)return null;const f=node('footer',null,'ds04-footer');const i=button(t('install'),install);i.dataset.ds04Install='';i.hidden=routeNow()==='standalone';f.append(i,button(t('shareShort'),share));return f}
+function footer(){if(!secure)return null;const f=node('footer',null,'ds04-footer');const i=button(t('install'),install);i.dataset.ds04Install='';i.hidden=routeNow()==='standalone';f.append(i,button(t('shareShort'),share));const release=document.querySelector('meta[name="ds04-release"]')?.content;if(release)f.append(node('span',release,'ds04-build'));return f}
 async function persist(){if(!standalone()||persistAttempt)return;persistAttempt=true;try{if(typeof n.storage?.persisted==='function'&&await n.storage.persisted())return;if(typeof n.storage?.persist==='function')await n.storage.persist()}catch{}}
 if(secure&&'serviceWorker'in n)n.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer});
