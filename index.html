@@ -1314,7 +1314,7 @@ body:has(#year-statistics[open]){overflow:hidden;}
 .ys-meter-line{display:flex;align-items:center;gap:.35rem;min-width:0;}.ys-meter-line>.ys-note{min-width:0;overflow-wrap:normal;}
 .ys-meter{flex:1;min-width:1.5rem;height:.35rem;appearance:none;-webkit-appearance:none;border:0;background:linear-gradient(to right,var(--dg-color-stats-past) var(--ratio),var(--dg-color-stats-future) var(--ratio));}
 .ys-meter::-webkit-meter-bar{background:transparent;border:0;box-shadow:none;}.ys-meter::-webkit-meter-optimum-value{background:transparent;}.ys-meter::-moz-meter-bar{background:transparent;}
-.ys-map{grid-template-columns:max-content repeat(var(--ys-weeks),minmax(.62rem,1fr));grid-template-rows:auto auto repeat(7,.76rem);column-gap:.1rem;}
+.ys-map{grid-template-columns:max-content repeat(var(--ys-weeks),minmax(.62rem,1fr));grid-template-rows:auto auto repeat(7,minmax(1rem,auto));column-gap:.1rem;}
 .ys-map-scroll{display:grid;gap:.15rem;}.ys-month{overflow:visible;z-index:1;justify-self:start;}
 .ys-mark[data-kind=today]{background:var(--dg-color-now);border-color:var(--dg-color-now);}
 .ys-mark[data-today]:is([data-kind=past],[data-kind=remaining]),.ys-mark[data-kind=today]{background:var(--dg-color-now);}
@@ -1339,7 +1339,7 @@ const Design=Object.freeze({
  number(name){const v=parseFloat(this.value(name));if(!Number.isFinite(v))throw Error('Invalid numeric design token '+name);return v}
 });
 </script>
-<meta name="ds04-release" content="DS04-R8.1"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="DS04-TYPO04"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 .ds04-brand{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;}
@@ -2832,7 +2832,18 @@ async function persist(){if(!standalone()||persistAttempt)return;persistAttempt=
 if(secure&&'serviceWorker'in n)n.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer});
 })();
-</script></head>
+</script>
+<style id="typo04">
+:root{--type-label:.875rem;--type-body:1rem;--type-caption:.75rem}
+.slot .bell,.day-nav .date-month,.week-heading-button .date-month,.head-tools button,.week-heading-button .week-range,.slot-number,.ys-subject,.ys-count,.ys-legend,.ys-note,.ys-rest,.ys-period,.ys-asof,.ys-progress,.schedule-dialog[data-st="settings"] .ed-field,.schedule-dialog[data-st="settings"] .st-group legend,.schedule-dialog[data-st] .st-note,.schedule-dialog[data-st="settings"] .ed-error{font-size:var(--type-label);line-height:1.285714}
+.day-nav .abbr,.week-grid .slot-title,.week-heading-button,.week-heading-button small,.ys-summary h2,.ys-annual h2{font-size:var(--type-body);line-height:1.375}
+.week-grid .slot-number,.ys-month,.ys-weekday,.ds04-footer .ds04-build{font-size:var(--type-caption);line-height:1.333333}
+.week-grid .slot-title{white-space:normal;overflow-wrap:anywhere}
+.ys-subject{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.ys-subject-name{overflow-wrap:anywhere}
+.day-nav button,.week-heading-button{height:auto}
+</style>
+</head>
 <body>
 <div class="ios-status-surface" aria-hidden="true"></div>
 <main id="app"></main>
@@ -4684,8 +4695,12 @@ globalThis.Editor = (() => {
     const tooNarrow=rows.some(card=>{const title=card.querySelector('.slot-title'),bell=card.querySelector('.bell-inline');
       if(!title)return false;
       const r=document.createRange();r.selectNodeContents(title);const rects=[...r.getClientRects()];
-      const b=bell?.getBoundingClientRect();const side=card.querySelector('.lesson-side')?.getBoundingClientRect();
-      return rects.length>1||(b&&side&&b.width>side.width+.5);
+      const side=bell?.closest('.lesson-side');
+      if(!side||!side.clientWidth)return rects.length>1;
+      const cs=getComputedStyle(side), tracks=cs.gridTemplateColumns.split(' ');
+      const available=parseFloat(tracks[1]);
+      const bellRange=document.createRange();bellRange.selectNodeContents(bell);
+      return rects.length>1 || bellRange.getBoundingClientRect().width>Math.min(available,side.clientWidth-parseFloat(cs.paddingRight)-parseFloat(cs.paddingLeft)-parseFloat(tracks[0]))+.5;
     });if(tooNarrow)list.dataset.layout='stacked';
   }
   function refresh({restoreSelection=false}={}) {
@@ -4957,7 +4972,7 @@ globalThis.Editor = (() => {
         let rect=label.getBoundingClientRect();if(rect.right>right+.5){label.style.justifySelf='end';rect=label.getBoundingClientRect();}
         let lane=lanes.findIndex(edge=>edge+4<=rect.left);if(lane<0)lane=lanes.length;lanes[lane]=rect.right;label.style.gridRow=String(lane+1);
       }
-      const n=Math.max(1,lanes.length);map.style.gridTemplateRows='repeat('+n+',auto) repeat(7,.76rem)';
+      const n=Math.max(1,lanes.length);map.style.gridTemplateRows='repeat('+n+',auto) repeat(7,minmax(1rem,auto))';
       for(const el of map.querySelectorAll('[data-map-row]'))el.style.gridRow=String(n+Number(el.dataset.mapRow));
     }
   }
