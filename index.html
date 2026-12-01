@@ -1096,15 +1096,7 @@ body:has(#egg-secret[open]){overflow:hidden;}
 .week-arrow{min-width:var(--dg-p-dimension-36px-a0a3565);}}
 @media (orientation:landscape){:root{--inset:var(--dg-layout-inset-landscape);}
 .operational{padding:var(--dg-p-css-value-3px-0-4px-f0836a1);}
-.week-grid{column-gap:var(--dg-week-column-gap);row-gap:var(--week-gap);}
-.week-grid .slot{min-height:var(--week-row,var(--dg-week-row-fallback));}
-@supports (grid-template-rows:subgrid){.week-grid.v04-shared .week-col{display:grid;grid-template-rows:subgrid;grid-row:1/-1;min-width:0;}
-.week-grid.v04-shared .week-col .lesson-list{display:grid;grid-template-rows:subgrid;grid-row:2/-1;row-gap:var(--week-gap);}
-.week-grid.v04-shared .slot,.week-grid.v04-shared .non-school{min-height:0;}}}
-@media (orientation:landscape){.week-grid.v05-fallback{align-items:start;}
-.week-grid.v05-fallback .week-col .lesson-list{row-gap:var(--week-gap);align-content:start;grid-template-columns:minmax(0,1fr);}
-.week-grid.v05-fallback .slot,.week-grid.v05-fallback .non-school{min-height:0;}
-.week-grid.v05-fallback .week-col .lesson-list>.non-school:only-child{align-self:start;}}
+.week-grid .slot{min-height:var(--week-row,var(--dg-week-row-fallback));}}
 .day-nav button,.week-heading-button{color:var(--dg-color-text);font-weight:var(--dg-p-fontWeight-400-26d2286);}
 .week-heading-button{border-bottom-color:transparent;border-radius:var(--dg-p-dimension-6px-7adef6a);}
 .day-nav .day-num,.week-heading-button .day-num,.week-heading-button .abbr{font-weight:var(--dg-p-fontWeight-400-26d2286);}
@@ -1339,7 +1331,7 @@ const Design=Object.freeze({
  number(name){const v=parseFloat(this.value(name));if(!Number.isFinite(v))throw Error('Invalid numeric design token '+name);return v}
 });
 </script>
-<meta name="ds04-release" content="DS04-TYPO04"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="DS04-ENG02-R2"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 .ds04-brand{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;}
@@ -2843,7 +2835,45 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer});
 .ys-subject-name{overflow-wrap:anywhere}
 .day-nav button,.week-heading-button{height:auto}
 </style>
-</head>
+<style id="lc08-geometry">
+/* Actual topology is independent of the semantic week view. */
+.week-grid .slot .subject{grid-template-columns:minmax(max-content,var(--number)) minmax(0,1fr);column-gap:.2em}
+.week-grid.week-matrix{display:grid;grid-template-columns:repeat(var(--days,5),minmax(0,1fr));gap:var(--week-gap) var(--dg-week-column-gap)}
+.week-matrix .week-col{margin-top:0}
+.week-matrix .week-col .lesson-list{grid-template-columns:minmax(0,1fr)}
+.week-matrix .slot[data-empty]{display:flex;visibility:hidden;pointer-events:none}
+.week-matrix.v04-shared .week-col{display:grid;grid-template-rows:subgrid;grid-row:1/-1;min-width:0}
+.week-matrix.v04-shared .week-col .lesson-list{display:grid;grid-template-rows:subgrid;grid-row:2/-1;row-gap:var(--week-gap)}
+.week-matrix.v05-fallback{align-items:start}
+.week-matrix.v05-fallback .week-col .lesson-list{row-gap:var(--week-gap);align-content:start}
+.week-matrix:is(.v04-shared,.v05-fallback) :is(.slot,.non-school){min-height:0}
+.week-matrix.v05-fallback .week-col .lesson-list>.non-school:only-child{align-self:start}
+.week-grid.week-grouped{display:block}
+.week-grouped .week-col+.week-col{margin-block-start:.75rem}
+.week-grouped .lesson-list{display:grid;grid-template-columns:repeat(var(--week-group-columns,1),minmax(0,1fr));grid-template-rows:none}
+.week-grouped .slot[data-empty]{display:none}
+.week-grouped .non-school{grid-column:1/-1}
+/* Measure min-content without arbitrary word splitting; final display can wrap. */
+.week-grid.week-measure :is(.slot-title,.abbr,.date-number,.date-month,.week-range,.non-school){display:inline-block;width:min-content;max-width:none;overflow-wrap:normal;hyphens:none;word-break:normal;flex:none}
+.day-measure .slot-title{display:inline-block;width:max-content;white-space:nowrap;max-width:none}
+/* Separate the actual action footprint from the shared bell reserve. */
+.day-lesson:has(>.drag-zone){--lc-handle-width:calc(var(--dg-icon-standard) + var(--dg-lesson-day-inline-gap));--lc-side-width:max(var(--dg-lesson-drag-width),calc(var(--dg-lesson-day-time-width) + var(--dg-lesson-day-edge-inset) + var(--lc-handle-width)));--lc-side-columns:var(--lc-handle-width) minmax(0,1fr)}
+.lesson-list[data-layout=stacked] .day-lesson{--lc-stack-end-space:0px}
+.lesson-list[data-layout=stacked] .day-lesson:has(>.drag-zone){--lc-side-width:var(--dg-lesson-drag-width);--lc-side-columns:minmax(0,1fr)}
+.day-lesson>.drag-zone.lesson-side{display:grid}
+.day-lesson.schedule-armed .drag-zone svg{opacity:1}
+.ys-map{width:100%;min-width:0}
+.ys-month{max-width:none}
+/* ENG02: the widest required content determines shared equal tracks. */
+.day-nav{display:grid;grid-template-columns:repeat(var(--nav-columns,7),minmax(0,1fr))}
+.day-nav button{min-inline-size:0;max-inline-size:100%}
+.day-nav .abbr,.day-nav .date-number,.day-nav .date-month{max-inline-size:100%;overflow-wrap:anywhere}
+.ys-subject-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--pair-min,8.4rem)),1fr))}
+.ys-subject-grid[data-pairs=stacked] .ys-subject{grid-template-columns:minmax(0,1fr)}
+.ys-subject-grid[data-pairs=stacked] .ys-subject-value{white-space:normal;overflow-wrap:anywhere;max-inline-size:100%}
+.intrinsic-measure{display:inline-block!important;inline-size:max-content!important;max-inline-size:none!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+.intrinsic-measure-word{inline-size:min-content!important;white-space:normal!important}
+</style></head>
 <body>
 <div class="ios-status-surface" aria-hidden="true"></div>
 <main id="app"></main>
@@ -2853,7 +2883,7 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer});
 /* Locale resources compiled into this autonomous document. No I/O, no dependencies. */
 const Locale = (() => {
   'use strict';
-  const catalogs = {"ru":{"app.canceledSuffix":", отменён","app.currentSuffix":", сейчас","app.day":"День","app.edit":"Изменить день","app.editDone":"Готово","app.editSchedule":"Изменить расписание","app.freePosition":"Свободное место","app.jumpNav":"Переход между учебными днями","app.nearest":"К ближайшим занятиям","app.nextWeek":"Следующая неделя","app.noscript":"Чтобы открыть расписание, включите JavaScript в браузере.","app.partialWeek":"Расписание на часть недели не подтверждено","app.preparation":"Подготовка","app.preparationClose":"Закрыть подготовку","app.prevWeek":"Предыдущая неделя","app.rangeFrom":"с {time}","app.rangeUntil":"до {time}","app.renderError":"Изменения сохранены. Не удалось обновить экран. Откройте расписание заново.","app.switchView":"Переключить вид","app.title":"Школьное расписание","app.today":"Сегодня","app.todaySuffix":", сегодня","app.uniformAdvance":"С 15 января — школьная форма обязательна","app.uniformToday":"Сегодня — в школьной форме","app.week":"Неделя","app.weekDays":"Дни недели","aria.editLesson":"Заменить или переместить: {subject}","aria.freePosition":"Свободное место {position}","aria.lesson":"Урок {position}, {subject}","aria.ready":"Готовность: {subject}","aria.schoolPosition":"{slot} (по школьной нумерации)","calendar.rule.2026-10-14.holiday":"Светицховлоба","calendar.rule.2026-11-23.holiday":"Гиоргоба","calendar.rule.2026-12-30.vacation":"Зимние каникулы","calendar.rule.2027-01-01.holiday":"Новый год","calendar.rule.2027-01-02.holiday":"Новогодний праздник","calendar.rule.2027-01-07.holiday":"Рождество","calendar.rule.2027-01-19.holiday":"Крещение","calendar.rule.2027-03-03.holiday":"День матери","calendar.rule.2027-03-08.holiday":"Международный женский день","calendar.rule.2027-03-08.vacation":"Весенние каникулы","calendar.rule.2027-04-09.holiday":"День национального единства","calendar.rule.2027-04-30.holiday":"Великая пятница","calendar.rule.2027-05-01.holiday":"Великая суббота","calendar.rule.2027-05-02.holiday":"Пасха","calendar.rule.2027-05-03.holiday":"Пасхальный понедельник","calendar.rule.2027-05-09.holiday":"День победы над фашизмом","calendar.rule.2027-05-12.holiday":"День апостола Андрея","calendar.rule.2027-05-17.holiday":"День святости семьи и почитания родителей","calendar.rule.2027-05-26.holiday":"День независимости","calendar.rule.2027-06-16.vacation":"Летние каникулы","calendar.rule.2027-08-28.holiday":"Мариамоба","day.event":"Мероприятие","day.off":"Нет занятий","day.weekend":"Выходной","editor.addLesson":"Добавить урок","editor.apply":"Применить","editor.back":"Назад","editor.cancel":"Отмена","editor.cancelDay":"Отменить занятия","editor.cancelDayDetail":"{date}: уроки будут отменены.","editor.cancelEvent":"Отменить мероприятие","editor.cancelLesson":"Отменить урок","editor.clearEventDeparture":"Убрать время выхода","editor.close":"Закрыть","editor.confirmCancel":"Отменить урок?","editor.confirmSubject":"Сохранить урок?","editor.date":"Дата","editor.departure":"Время выхода","editor.departureConflict":"Прежнее время выхода не подходит. Оно сохранено.","editor.departureFormat":"Укажите время выхода (00:00–23:59).","editor.departureHome":"Время выхода к началу смены","editor.departureReferenceHint":"Если уроки начинаются в {time}.","editor.departureRequired":"Укажите время выхода.","editor.departureSaved":"Время выхода сохранено","editor.departureUnverified":"Начало неизвестно. Время выхода указано вручную.","editor.departureWarning":"К этому времени первый урок уже начнётся.","editor.eventDepartureCleared":"Прежнее время выхода больше не подходит и будет удалено.","editor.eventInstead":"Мероприятие вместо занятий","editor.eventStartOptional":"Начало · необязательно","editor.free":"Свободно","editor.freeSchool":"{slot} (по школьной нумерации)","editor.leaveHome":"Выход из дома","editor.lessonHeading":"{subject} · урок {position}","editor.lessonNumber":"Номер урока","editor.moveLesson":"Переместить урок","editor.moveOrSwap":"Переместить или поменять местами","editor.movePosition":"{date}, урок {position}","editor.moveRequired":"Выберите день и номер урока.","editor.moveTarget":"Куда переместить урок","editor.next":"Далее","editor.noFreePositions":"Нет свободных мест для урока. Можно заменить один из уроков.","editor.noLesson":"Нет урока","editor.numbering":"Нумерация уроков","editor.permanentPreview":"Обычное расписание изменится. Изменения на отдельные дни сохранятся. ","editor.position":"Номер урока","editor.positionDetail":"{date} · урок {position} · {subject}","editor.reopenDay":"{date}: уроки вместо мероприятия","editor.replace":"Заменить","editor.replaceLesson":"Заменить урок","editor.save":"Сохранить","editor.saved":"Изменения сохранены","editor.schoolNumbering":"Школьная","editor.scopeOnce":"Только в этот день","editor.scopePermanent":"С этого дня каждую неделю","editor.scopeTwoDates":"Только в эти две даты","editor.settings":"Настройки","editor.settingsSaved":"Настройки сохранены","editor.slot":"{position} · {subject}","editor.slotCanceled":"{position} · {subject} · отменён","editor.studentNumbering":"Ученическая (первый звонок — 1)","editor.swapLessons":"Поменять уроки местами","editor.title":"Название","editor.usualDeparture":"Обычное время выхода","editor.usualDepartureSaved":"Обычное время выхода сохранено","error.activeLessonMissing":"Урок отменён или его здесь нет.","error.bellsInvalid":"Некорректное расписание звонков","error.bellsOrder":"Проверьте порядок и время звонков","error.bellsSchool":"Звонки задаются системным расписанием школы","error.dateInvalid":"Некорректная дата","error.dateRequired":"Укажите корректную дату","error.dayKindInvalid":"Неизвестный тип дня","error.defaultDepartureInvalid":"Некорректное обычное время выхода","error.departureInvalid":"Некорректное время выхода","error.departureOrder":"Время выхода должно быть раньше начала.","error.departureReferenceInvalid":"Укажите время выхода раньше начала смены.","error.departureReferenceUnknown":"Время начала смены неизвестно.","error.departureRequired":"Укажите время выхода","error.departureUnavailable":"В этот день не нужно выходить на занятия.","error.editorPast":"Прошедшая дата доступна только для просмотра.","error.editorPosition":"Выберите номер урока из списка.","error.editorReopen":"Отметьте дни, в которые будут уроки.","error.editorSave":"Не удалось сохранить изменения в этом браузере.","error.editorTitle":"Введите название мероприятия.","error.eventSingleDate":"Мероприятие относится к одной дате.","error.eventTimeInvalid":"Некорректное время мероприятия","error.eventTitleRequired":"Укажите название мероприятия","error.flagInvalid":"Некорректный признак","error.freeSlotRequired":"Выберите свободное место для урока.","error.generic":"Операция не выполнена.","error.labelTooLong":"Слишком длинное название","error.localeInvalid":"Некорректный язык интерфейса","error.moveSourceMissing":"В расписании нет урока, который можно перенести","error.noClassesToCancel":"В этот день нет занятий.","error.numberingInvalid":"Некорректная нумерация","error.otherSlotRequired":"Выберите другое место для урока","error.otherWeekdayRequired":"Для постоянного переноса выберите другой день недели","error.pastDay":"Прошедший день доступен только для просмотра","error.permanentBlocked":"Такое изменение нельзя повторять каждую неделю: на выбранный день уже есть отдельные изменения.","error.positionsInvalid":"Некорректные позиции","error.preferencesInvalid":"Некорректные настройки или готовность","error.preparationClosed":"Отметки подготовки уже нельзя менять","error.readinessDateInvalid":"Некорректная дата готовности","error.readinessInvalid":"Некорректная отметка готовности","error.reopenRequired":"Подтвердите занятия в этот день","error.scheduleInvalid":"Некорректная структура расписания","error.schemaUnsupported":"Неподдерживаемая версия данных","error.settingsInvalid":"Некорректные настройки","error.slotInvalid":"Недопустимая позиция урока","error.slotOccupied":"Здесь уже есть урок. Можно его заменить.","error.storageConcurrent":"Сохранённые данные изменились. Обновите страницу и повторите действие.","error.storageEmpty":"Нет сохранённых данных.","error.storageMalformed":"Некорректные сохранённые данные.","error.storageObject":"Ожидался объект с данными расписания.","error.storagePrepare":"Не удалось подготовить запись. {detail}","error.storageV0Field":"Неподдерживаемое поле версии 0.","error.storageV0Incomplete":"Неполные данные версии 0.","error.storageVersion":"Версия данных расписания не поддерживается.","error.storageWrite":"Изменение не сохранено. Проверьте свободное место и разрешение браузера на хранение данных.","error.subjectInvalid":"Неизвестный предмет или состояние","error.subjectRequired":"Выберите предмет","error.themeInvalid":"Некорректная тема","error.titleRequired":"Укажите название","error.unknownField":"Неизвестное поле в данных","error.unknownOperation":"Неизвестное действие","error.versionInvalid":"Некорректная версия расписания","error.weekdayInvalid":"Некорректный день недели","secret.art":"Символьное искусство","secret.back":"К расписанию","secret.board":"Игровое поле. Управление свайпами или стрелками","secret.box":"Сюрприз в коробке","secret.crab":"Краб","secret.dialog":"Сюрприз","secret.dino":"Динозавр","secret.octopus":"Осьминог","secret.over":"Игра окончена","secret.paused":"Пауза · смахни, чтобы продолжить","secret.ready":"Смахни, чтобы начать · края соединены","secret.retry":"Ещё раз","secret.robot":"Робот","secret.score":"Счёт","secret.snake":"Змейка","secret.toaster":"Тостер","secret.won":"Победа!","settings.language":"Язык интерфейса","settings.language.ka":"ქართული","settings.language.ru":"Русский","settings.language.system":"Как в системе","settings.language.uk":"Українська","settings.theme":"Тема","settings.theme.dark":"Тёмная","settings.theme.light":"Светлая","settings.theme.system":"Как в системе","stats.asOf":"На {date}","stats.break.current":"Сейчас каникулы","stats.break.endUnknown":"Дата окончания пока неизвестна","stats.break.generic":"Каникулы","stats.break.interrupted":"На каникулах есть занятия или мероприятия","stats.break.official":"Официально: {range}","stats.break.partial":"Не все дни каникул подтверждены","stats.break.restSequence":"{interim}, затем {duration}","stats.break.return":"Снова в школу: {date}","stats.break.returnUnknown":"Пока неизвестно, когда снова в школу","stats.break.unknown":"Даты каникул пока неизвестны","stats.break.upcoming":"Ближайшие каникулы","stats.caption.lessons":"Уроки","stats.caption.past":"Позади","stats.caption.remaining":"Впереди","stats.caption.schoolDays":"Учебные дни","stats.caption.untilBreak":"До каникул","stats.caption.untilSummer":"До летних каникул","stats.close":"Закрыть статистику","stats.count.events.few":"{count} дня с мероприятиями","stats.count.events.many":"{count} дней с мероприятиями","stats.count.events.one":"{count} день с мероприятием","stats.count.holidays.few":"{count} праздника","stats.count.holidays.many":"{count} праздников","stats.count.holidays.one":"{count} праздник","stats.count.lessonsPast.few":"{count} урока позади","stats.count.lessonsPast.many":"{count} уроков позади","stats.count.lessonsPast.one":"{count} урок позади","stats.count.lessonsTotal.few":"{count} урока за год","stats.count.lessonsTotal.many":"{count} уроков за год","stats.count.lessonsTotal.one":"{count} урок за год","stats.count.otherOff.few":"{count} других дня без уроков","stats.count.otherOff.many":"{count} других дней без уроков","stats.count.otherOff.one":"{count} другой день без уроков","stats.count.restDays.few":"{count} дня отдыха","stats.count.restDays.many":"{count} дней отдыха","stats.count.restDays.one":"{count} день отдыха","stats.count.restRemaining.few":"Осталось {count} дня отдыха","stats.count.restRemaining.many":"Осталось {count} дней отдыха","stats.count.restRemaining.one":"Остался {count} день отдыха","stats.count.schoolDays.few":"{count} учебных дня","stats.count.schoolDays.many":"{count} учебных дней","stats.count.schoolDays.one":"{count} учебный день","stats.count.schoolPast.few":"{count} учебных дня позади","stats.count.schoolPast.many":"{count} учебных дней позади","stats.count.schoolPast.one":"{count} учебный день позади","stats.count.schoolRemaining.few":"{count} учебных дня впереди","stats.count.schoolRemaining.many":"{count} учебных дней впереди","stats.count.schoolRemaining.one":"{count} учебный день впереди","stats.count.untilBreak.few":"{count} учебных дня до каникул","stats.count.untilBreak.many":"{count} учебных дней до каникул","stats.count.untilBreak.one":"{count} учебный день до каникул","stats.count.untilSummer.few":"До летних каникул {count} учебных дня","stats.count.untilSummer.many":"До летних каникул {count} учебных дней","stats.count.untilSummer.one":"До летних каникул {count} учебный день","stats.count.vacationDays.few":"{count} дня каникул","stats.count.vacationDays.many":"{count} дней каникул","stats.count.vacationDays.one":"{count} день каникул","stats.count.weekendPairs.few":"{count} пары выходных","stats.count.weekendPairs.many":"{count} пар выходных","stats.count.weekendPairs.one":"{count} пара выходных","stats.count.weekends.few":"{count} выходных","stats.count.weekends.many":"{count} выходных","stats.count.weekends.one":"{count} выходной","stats.legend.past":"Позади","stats.legend.remaining":"Впереди","stats.legend.weekend":"Выходной","stats.map.day":"{date}: {kind}","stats.map.dayFlags":"{date}: {kind}; {flags}","stats.map.event":"Мероприятие","stats.map.holiday":"Праздник","stats.map.other":"День без уроков","stats.map.overlap":"Праздник на каникулах","stats.map.past":"Учебный день позади","stats.map.remaining":"Учебный день впереди","stats.map.scheduledRest":"Уроки или мероприятие в день отдыха","stats.map.summary":"Учебных дней позади: {past}; впереди: {remaining}.","stats.map.title":"Календарь учебного года","stats.map.today":"Сегодня","stats.map.unknown":"Нет данных о дне","stats.map.vacation":"Каникулы","stats.map.weekend":"Обычный выходной","stats.open":"Статистика","stats.period.progress":"{percent}% пути до каникул позади","stats.progress.compact":"{percent}% позади","stats.range.months":"{start} — {end}","stats.range.sameMonth":"{startDay}–{end}","stats.range.years":"{start} {startYear} — {end} {endYear}","stats.scheduleBasis":"По расписанию","stats.subject.title":"Уроки по предметам · прошло / всего","stats.subject.total":"{past} / {total}","stats.title":"Учебный год","stats.year.before":"Учебный год ещё не начался","stats.year.completed":"Учебный год завершён","stats.year.halfEqual":"Половина учебного года позади","stats.year.halfMore":"Больше половины учебного года позади","stats.year.partial":"Не все даты подтверждены. Учтены только известные дни.","stats.year.progress":"{percent}% учебного года позади","stats.year.summer":"Летние каникулы с {date}","stats.year.summerUnknown":"Начало летних каникул пока неизвестно","stats.year.unknown":"Календарь учебного года пока неизвестен","subject.art":"Искусство","subject.en":"English","subject.history":"История","subject.it":"Информатика","subject.ka":"ქართული","subject.lit":"Литература","subject.math":"Математика","subject.music":"Музыка","subject.nature":"Природа","subject.ru":"Русский","timer.departure":"до выхода","timer.departure_at":"Выход в {time}","timer.event_at":"Начало в {time}","timer.event_start":"до начала","timer.first_lesson":"до первого урока","timer.leave":"Время выхода · {time}","timer.lesson_end":"до конца урока","timer.next_lesson":"до следующего урока: {subject}","timer.next_school_date":"Занятия {date}","timer.prepare":"Подготовка к занятиям {date}","timer.tomorrow":"Завтра в школу","timer.uncertain_calendar":"Дата следующих занятий не подтверждена","timer.uncertain_time":"Время уроков неизвестно","timer.uncertain_today":"Расписание не подтверждено","timer.vacation_days":"до школы","unit.day.few":"дня","unit.day.many":"дней","unit.day.one":"день","unit.hour.few":"часа","unit.hour.many":"часов","unit.hour.one":"час","unit.minute.few":"минуты","unit.minute.many":"минут","unit.minute.one":"минута","warning.storageUnavailable":"Нет доступа к сохранённым данным. Показано исходное расписание. Изменения могут не сохраниться.","warning.storageUnreadable":"Открыто базовое расписание: сохранённые данные не читаются."},"ka":{"app.canceledSuffix":", გაუქმებულია","app.currentSuffix":", ახლა","app.day":"დღე","app.edit":"დღის შეცვლა","app.editDone":"მზადაა","app.editSchedule":"განრიგის შეცვლა","app.freePosition":"თავისუფალი ადგილი","app.jumpNav":"სასწავლო დღეებს შორის გადასვლა","app.nearest":"უახლოეს გაკვეთილებზე გადასვლა","app.nextWeek":"შემდეგი კვირა","app.noscript":"განრიგის გასახსნელად ჩართეთ JavaScript ბრაუზერში.","app.partialWeek":"კვირის განრიგი ნაწილობრივ დაუდასტურებელია","app.preparation":"მომზადება","app.preparationClose":"მომზადების დახურვა","app.prevWeek":"წინა კვირა","app.rangeFrom":"{time}-დან","app.rangeUntil":"{time}-მდე","app.renderError":"ცვლილებები შენახულია, მაგრამ ეკრანი ვერ განახლდა. განრიგი ხელახლა გახსენით.","app.switchView":"ხედის შეცვლა","app.title":"გაკვეთილების განრიგი","app.today":"დღეს","app.todaySuffix":", დღეს","app.uniformAdvance":"15 იანვრიდან სასკოლო ფორმა სავალდებულოა","app.uniformToday":"დღეს — სასკოლო ფორმით","app.week":"კვირა","app.weekDays":"კვირის დღეები","aria.editLesson":"შეცვლა ან გადატანა: {subject}","aria.freePosition":"თავისუფალი ადგილი {position}","aria.lesson":"გაკვეთილი {position}, {subject}","aria.ready":"მზადყოფნა: {subject}","aria.schoolPosition":"{slot} (სკოლის ნუმერაციით)","calendar.abbr.0":"კვი","calendar.abbr.1":"ორშ","calendar.abbr.2":"სამ","calendar.abbr.3":"ოთხ","calendar.abbr.4":"ხუთ","calendar.abbr.5":"პარ","calendar.abbr.6":"შაბ","calendar.month.1":"იან","calendar.month.10":"ოქტ","calendar.month.11":"ნოე","calendar.month.12":"დეკ","calendar.month.2":"თებ","calendar.month.3":"მარ","calendar.month.4":"აპრ","calendar.month.5":"მაი","calendar.month.6":"ივნ","calendar.month.7":"ივლ","calendar.month.8":"აგვ","calendar.month.9":"სექ","calendar.monthGen.1":"იანვრის","calendar.monthGen.10":"ოქტომბრის","calendar.monthGen.11":"ნოემბრის","calendar.monthGen.12":"დეკემბრის","calendar.monthGen.2":"თებერვლის","calendar.monthGen.3":"მარტის","calendar.monthGen.4":"აპრილის","calendar.monthGen.5":"მაისის","calendar.monthGen.6":"ივნისის","calendar.monthGen.7":"ივლისის","calendar.monthGen.8":"აგვისტოს","calendar.monthGen.9":"სექტემბრის","calendar.monthLong.1":"იანვარი","calendar.monthLong.10":"ოქტომბერი","calendar.monthLong.11":"ნოემბერი","calendar.monthLong.12":"დეკემბერი","calendar.monthLong.2":"თებერვალი","calendar.monthLong.3":"მარტი","calendar.monthLong.4":"აპრილი","calendar.monthLong.5":"მაისი","calendar.monthLong.6":"ივნისი","calendar.monthLong.7":"ივლისი","calendar.monthLong.8":"აგვისტო","calendar.monthLong.9":"სექტემბერი","calendar.pattern.date":"{weekday}, {day} {month}","calendar.pattern.editor":"{weekday}, {day} {month}","calendar.pattern.monthDay":"{day} {month}","calendar.pattern.prepareDate":"{day} {monthGen}","calendar.rule.2026-10-14.holiday":"სვეტიცხოვლობა","calendar.rule.2026-11-23.holiday":"გიორგობა","calendar.rule.2026-12-30.vacation":"ზამთრის არდადეგები","calendar.rule.2027-01-01.holiday":"ახალი წელი","calendar.rule.2027-01-02.holiday":"ახალი წლის დღესასწაული","calendar.rule.2027-01-07.holiday":"შობა","calendar.rule.2027-01-19.holiday":"ნათლისღება","calendar.rule.2027-03-03.holiday":"დედის დღე","calendar.rule.2027-03-08.holiday":"ქალთა საერთაშორისო დღე","calendar.rule.2027-03-08.vacation":"გაზაფხულის არდადეგები","calendar.rule.2027-04-09.holiday":"ეროვნული ერთიანობის დღე","calendar.rule.2027-04-30.holiday":"დიდი პარასკევი","calendar.rule.2027-05-01.holiday":"დიდი შაბათი","calendar.rule.2027-05-02.holiday":"აღდგომა","calendar.rule.2027-05-03.holiday":"აღდგომის ორშაბათი","calendar.rule.2027-05-09.holiday":"ფაშიზმზე გამარჯვების დღე","calendar.rule.2027-05-12.holiday":"ანდრია მოციქულის ხსენების დღე","calendar.rule.2027-05-17.holiday":"ოჯახის სიწმინდისა და მშობლების პატივისცემის დღე","calendar.rule.2027-05-26.holiday":"დამოუკიდებლობის დღე","calendar.rule.2027-06-16.vacation":"ზაფხულის არდადეგები","calendar.rule.2027-08-28.holiday":"მარიამობა","calendar.weekday.0":"კვირა","calendar.weekday.1":"ორშაბათი","calendar.weekday.2":"სამშაბათი","calendar.weekday.3":"ოთხშაბათი","calendar.weekday.4":"ხუთშაბათი","calendar.weekday.5":"პარასკევი","calendar.weekday.6":"შაბათი","day.event":"ღონისძიება","day.off":"გაკვეთილები არ არის","day.weekend":"დასვენების დღე","editor.addLesson":"გაკვეთილის დამატება","editor.apply":"გამოყენება","editor.back":"უკან","editor.cancel":"გაუქმება","editor.cancelDay":"გაკვეთილების გაუქმება","editor.cancelDayDetail":"{date} — გაკვეთილები გაუქმდება.","editor.cancelEvent":"ღონისძიების გაუქმება","editor.cancelLesson":"გაკვეთილის გაუქმება","editor.clearEventDeparture":"გასვლის დროის გაუქმება","editor.close":"დახურვა","editor.confirmCancel":"გაუქმდეს გაკვეთილი?","editor.confirmSubject":"შეინახოს გაკვეთილი?","editor.date":"თარიღი","editor.departure":"გასვლის დრო","editor.departureConflict":"გასვლის ძველი დრო აღარ გამოდგება. ის შენახულია.","editor.departureFormat":"მიუთითეთ გასვლის დრო (00:00–23:59).","editor.departureHome":"სახლიდან გასვლის დრო ცვლის დასაწყისისთვის","editor.departureReferenceHint":"თუ გაკვეთილები {time}-ზე იწყება.","editor.departureRequired":"მიუთითეთ გასვლის დრო.","editor.departureSaved":"გასვლის დრო შენახულია","editor.departureUnverified":"დაწყების დრო უცნობია. გასვლის დრო ხელითაა მითითებული.","editor.departureWarning":"ამ დროისთვის პირველი გაკვეთილი უკვე დაწყებული იქნება.","editor.eventDepartureCleared":"ძველი გასვლის დრო აღარ გამოდგება და წაიშლება.","editor.eventInstead":"ღონისძიება გაკვეთილების ნაცვლად","editor.eventStartOptional":"დაწყების დრო · არასავალდებულო","editor.free":"თავისუფალია","editor.freeSchool":"{slot} (სკოლის ნუმერაციით)","editor.leaveHome":"სახლიდან გასვლა","editor.lessonHeading":"{subject} · გაკვეთილი {position}","editor.lessonNumber":"გაკვეთილის ნომერი","editor.moveLesson":"გაკვეთილის გადატანა","editor.moveOrSwap":"გადატანა ან ადგილების გაცვლა","editor.movePosition":"{date}, გაკვეთილი {position}","editor.moveRequired":"აირჩიეთ დღე და გაკვეთილის ნომერი.","editor.moveTarget":"სად გადავიტანოთ გაკვეთილი","editor.next":"შემდეგი","editor.noFreePositions":"გაკვეთილისთვის თავისუფალი ადგილი არ არის. შეგიძლიათ ერთ-ერთი გაკვეთილი შეცვალოთ.","editor.noLesson":"გაკვეთილი არ არის","editor.numbering":"გაკვეთილების ნუმერაცია","editor.permanentPreview":"ჩვეული განრიგი შეიცვლება. ცალკეული დღეების ცვლილებები შენარჩუნდება. ","editor.position":"გაკვეთილის ნომერი","editor.positionDetail":"{date} · გაკვეთილი {position} · {subject}","editor.reopenDay":"{date}: გაკვეთილები ღონისძიების ნაცვლად","editor.replace":"შეცვლა","editor.replaceLesson":"გაკვეთილის შეცვლა","editor.save":"შენახვა","editor.saved":"ცვლილებები შენახულია","editor.schoolNumbering":"სკოლის მიხედვით","editor.scopeOnce":"მხოლოდ ამ დღეს","editor.scopePermanent":"ამ დღიდან ყოველ კვირას","editor.scopeTwoDates":"მხოლოდ ამ ორ დღეს","editor.settings":"პარამეტრები","editor.settingsSaved":"პარამეტრები შენახულია","editor.slot":"{position} · {subject}","editor.slotCanceled":"{position} · {subject} · გაუქმებულია","editor.studentNumbering":"მოსწავლის მიხედვით (პირველი ზარი — 1)","editor.swapLessons":"გაკვეთილების ადგილების გაცვლა","editor.title":"სახელი","editor.usualDeparture":"გასვლის ჩვეული დრო","editor.usualDepartureSaved":"გასვლის ჩვეული დრო შენახულია","error.activeLessonMissing":"გაკვეთილი გაუქმებულია ან აქ არ არის.","error.bellsInvalid":"ზარების განრიგი არასწორია","error.bellsOrder":"შეამოწმეთ ზარების თანმიმდევრობა და დრო","error.bellsSchool":"ზარების დროს სკოლის განრიგი განსაზღვრავს","error.dateInvalid":"არასწორი თარიღი","error.dateRequired":"მიუთითეთ სწორი თარიღი","error.dayKindInvalid":"დღის უცნობი ტიპი","error.defaultDepartureInvalid":"გასვლის ჩვეული დრო არასწორია","error.departureInvalid":"გასვლის დრო არასწორია","error.departureOrder":"გასვლის დრო დაწყებამდე უნდა იყოს.","error.departureReferenceInvalid":"მიუთითეთ ცვლის დაწყებამდე დრო.","error.departureReferenceUnknown":"ცვლის დაწყების დრო უცნობია.","error.departureRequired":"მიუთითეთ გასვლის დრო","error.departureUnavailable":"ამ დღეს გაკვეთილებზე გასვლა არ არის საჭირო.","error.editorPast":"გასული დღის განრიგი მხოლოდ სანახავადაა ხელმისაწვდომი.","error.editorPosition":"აირჩიეთ გაკვეთილის ნომერი სიიდან.","error.editorReopen":"მონიშნეთ დღეები, როდესაც გაკვეთილები ჩატარდება.","error.editorSave":"ამ ბრაუზერში ცვლილებები ვერ შეინახა.","error.editorTitle":"შეიყვანეთ ღონისძიების სახელწოდება.","error.eventSingleDate":"ღონისძიება ერთ თარიღს ეხება","error.eventTimeInvalid":"ღონისძიების დრო არასწორია","error.eventTitleRequired":"მიუთითეთ ღონისძიების სახელწოდება","error.flagInvalid":"არასწორი ნიშანი","error.freeSlotRequired":"აირჩიეთ გაკვეთილის თავისუფალი ადგილი","error.generic":"მოქმედება ვერ შესრულდა.","error.labelTooLong":"სახელწოდება ზედმეტად გრძელია","error.localeInvalid":"ინტერფეისის ენა არასწორია","error.moveSourceMissing":"განრიგში გადასატანი გაკვეთილი არ არის","error.noClassesToCancel":"ამ დღეს გაკვეთილები არ არის.","error.numberingInvalid":"ნუმერაცია არასწორია","error.otherSlotRequired":"აირჩიეთ გაკვეთილისთვის სხვა ადგილი","error.otherWeekdayRequired":"მუდმივი გადატანისთვის აირჩიეთ კვირის სხვა დღე","error.pastDay":"გასული დღე მხოლოდ სანახავადაა ხელმისაწვდომი","error.permanentBlocked":"ეს ცვლილება ყოველ კვირას ვერ განმეორდება: არჩეული დღის განრიგი უკვე ცალკე შეიცვალა.","error.positionsInvalid":"არასწორი ადგილები","error.preferencesInvalid":"პარამეტრები ან მზადყოფნის მონაცემები არასწორია","error.preparationClosed":"მომზადების აღნიშვნების შეცვლა აღარ შეიძლება","error.readinessDateInvalid":"მზადყოფნის თარიღი არასწორია","error.readinessInvalid":"მზადყოფნის აღნიშვნა არასწორია","error.reopenRequired":"დაადასტურეთ გაკვეთილების ჩატარება ამ დღეს","error.scheduleInvalid":"განრიგის სტრუქტურა არასწორია","error.schemaUnsupported":"მონაცემთა ვერსია არ არის მხარდაჭერილი","error.settingsInvalid":"პარამეტრები არასწორია","error.slotInvalid":"გაკვეთილის ადგილი არასწორია","error.slotOccupied":"აქ უკვე არის გაკვეთილი. შეგიძლიათ შეცვალოთ ის.","error.storageConcurrent":"შენახული მონაცემები შეიცვალა. განაახლეთ გვერდი და გაიმეორეთ მოქმედება.","error.storageEmpty":"შენახული მონაცემები არ არის.","error.storageMalformed":"შენახული მონაცემები არასწორია.","error.storageObject":"მოსალოდნელი იყო განრიგის მონაცემთა ობიექტი.","error.storagePrepare":"ჩანაწერი ვერ მომზადდა. {detail}","error.storageV0Field":"ვერსია 0-ის ველი არ არის მხარდაჭერილი.","error.storageV0Incomplete":"ვერსია 0-ის მონაცემები არასრულია.","error.storageVersion":"განრიგის მონაცემთა ვერსია არ არის მხარდაჭერილი.","error.storageWrite":"ცვლილება არ შენახულა. შეამოწმეთ თავისუფალი სივრცე და ბრაუზერში მონაცემების შენახვის ნებართვა.","error.subjectInvalid":"უცნობი საგანი ან მდგომარეობა","error.subjectRequired":"აირჩიეთ საგანი","error.themeInvalid":"თემა არასწორია","error.titleRequired":"მიუთითეთ სახელწოდება","error.unknownField":"უცნობი ველი მონაცემებში","error.unknownOperation":"უცნობი მოქმედება","error.versionInvalid":"განრიგის ვერსია არასწორია","error.weekdayInvalid":"კვირის დღე არასწორია","secret.art":"სიმბოლოებით შექმნილი ხელოვნება","secret.back":"განრიგზე დაბრუნება","secret.board":"სათამაშო დაფა. მართვა თითის გასმით ან ისრებით","secret.box":"სიურპრიზი ყუთში","secret.crab":"კიბორჩხალა","secret.dialog":"სიურპრიზი","secret.dino":"დინოზავრი","secret.octopus":"რვაფეხა","secret.over":"თამაში დასრულდა","secret.paused":"პაუზა · გასვი თითი გასაგრძელებლად","secret.ready":"გასვი თითი დასაწყებად · კიდეები შეერთებულია","secret.retry":"კიდევ ერთხელ","secret.robot":"რობოტი","secret.score":"ქულა","secret.snake":"გველი","secret.toaster":"ტოსტერი","secret.won":"გამარჯვება!","settings.language":"ინტერფეისის ენა","settings.language.ka":"ქართული","settings.language.ru":"Русский","settings.language.system":"სისტემის მიხედვით","settings.language.uk":"Українська","settings.theme":"თემა","settings.theme.dark":"მუქი","settings.theme.light":"ღია","settings.theme.system":"სისტემის მიხედვით","stats.asOf":"მონაცემები: {date}","stats.break.current":"ახლა არდადეგებია","stats.break.endUnknown":"არდადეგების დასრულების თარიღი ჯერ უცნობია","stats.break.generic":"არდადეგები","stats.break.interrupted":"არდადეგებზე გაკვეთილები ან ღონისძიებებია დაგეგმილი","stats.break.official":"ოფიციალურად: {range}","stats.break.partial":"არდადეგების ყველა დღე დადასტურებული არ არის","stats.break.restSequence":"{interim}, შემდეგ {duration}","stats.break.return":"სკოლაში დაბრუნება: {date}","stats.break.returnUnknown":"სკოლაში დაბრუნების თარიღი ჯერ უცნობია","stats.break.unknown":"არდადეგების თარიღები ჯერ უცნობია","stats.break.upcoming":"უახლოესი არდადეგები","stats.caption.lessons":"გაკვეთილები","stats.caption.past":"გასული","stats.caption.remaining":"დარჩენილი","stats.caption.schoolDays":"სასწავლო დღეები","stats.caption.untilBreak":"არდადეგებამდე","stats.caption.untilSummer":"ზაფხულის არდადეგებამდე","stats.close":"სტატისტიკის დახურვა","stats.count.events.one":"{count} დღე ღონისძიებით","stats.count.events.other":"{count} დღე ღონისძიებით","stats.count.holidays.one":"{count} სადღესასწაულო დღე","stats.count.holidays.other":"{count} სადღესასწაულო დღე","stats.count.lessonsPast.one":"უკვე გასულია {count} გაკვეთილი","stats.count.lessonsPast.other":"უკვე გასულია {count} გაკვეთილი","stats.count.lessonsTotal.one":"{count} გაკვეთილი სასწავლო წელს","stats.count.lessonsTotal.other":"{count} გაკვეთილი სასწავლო წელს","stats.count.otherOff.one":"{count} სხვა დღე გაკვეთილების გარეშე","stats.count.otherOff.other":"{count} სხვა დღე გაკვეთილების გარეშე","stats.count.restDays.one":"{count} დასვენების დღე","stats.count.restDays.other":"{count} დასვენების დღე","stats.count.restRemaining.one":"დარჩა {count} დასვენების დღე","stats.count.restRemaining.other":"დარჩა {count} დასვენების დღე","stats.count.schoolDays.one":"{count} სასწავლო დღე","stats.count.schoolDays.other":"{count} სასწავლო დღე","stats.count.schoolPast.one":"{count} სასწავლო დღე გავიდა","stats.count.schoolPast.other":"{count} სასწავლო დღე გავიდა","stats.count.schoolRemaining.one":"წინ არის {count} სასწავლო დღე","stats.count.schoolRemaining.other":"წინ არის {count} სასწავლო დღე","stats.count.untilBreak.one":"{count} სასწავლო დღე არდადეგებამდე","stats.count.untilBreak.other":"{count} სასწავლო დღე არდადეგებამდე","stats.count.untilSummer.one":"ზაფხულის არდადეგებამდე {count} სასწავლო დღეა","stats.count.untilSummer.other":"ზაფხულის არდადეგებამდე {count} სასწავლო დღეა","stats.count.vacationDays.one":"{count} დღე არდადეგებზე","stats.count.vacationDays.other":"{count} დღე არდადეგებზე","stats.count.weekendPairs.one":"{count} სრული შაბათ-კვირა","stats.count.weekendPairs.other":"{count} სრული შაბათ-კვირა","stats.count.weekends.one":"შაბათ-კვირის {count} დღე","stats.count.weekends.other":"შაბათ-კვირის {count} დღე","stats.legend.past":"გავლილი","stats.legend.remaining":"წინ","stats.legend.weekend":"დასვენების დღე","stats.map.day":"{date}: {kind}","stats.map.dayFlags":"{date}: {kind}; {flags}","stats.map.event":"ღონისძიება","stats.map.holiday":"სადღესასწაულო დღე","stats.map.other":"დღე გაკვეთილების გარეშე","stats.map.overlap":"სადღესასწაულო დღე არდადეგებზე","stats.map.past":"გასული სასწავლო დღე","stats.map.remaining":"დარჩენილი სასწავლო დღე","stats.map.scheduledRest":"გაკვეთილები ან ღონისძიება დასვენების დღეს","stats.map.summary":"გასული სასწავლო დღეები: {past}; დარჩენილი: {remaining}.","stats.map.title":"სასწავლო წლის კალენდარი","stats.map.today":"დღეს","stats.map.unknown":"დღის შესახებ მონაცემები არ არის","stats.map.vacation":"არდადეგები","stats.map.weekend":"შაბათ-კვირა","stats.open":"სტატისტიკა","stats.period.progress":"არდადეგებამდე გზის {percent}% უკვე გავლილია","stats.progress.compact":"{percent}% გავლილია","stats.range.months":"{start} — {end}","stats.range.sameMonth":"{startDay}–{end}","stats.range.years":"{startYear} წლის {start} — {endYear} წლის {end}","stats.scheduleBasis":"განრიგის მიხედვით","stats.subject.title":"გაკვეთილები საგნების მიხედვით · გასული / სულ","stats.subject.total":"{past} / {total}","stats.title":"სასწავლო წელი","stats.year.before":"სასწავლო წელი ჯერ არ დაწყებულა","stats.year.completed":"სასწავლო წელი დასრულდა","stats.year.halfEqual":"სასწავლო წლის ნახევარი უკვე გავიდა","stats.year.halfMore":"სასწავლო წლის ნახევარზე მეტი უკვე გავიდა","stats.year.partial":"ყველა თარიღი დადასტურებული არ არის. გათვალისწინებულია მხოლოდ ცნობილი დღეები.","stats.year.progress":"სასწავლო წლის {percent}% უკვე გავიდა","stats.year.summer":"ზაფხულის არდადეგები იწყება {date}","stats.year.summerUnknown":"ზაფხულის არდადეგების დაწყების თარიღი ჯერ უცნობია","stats.year.unknown":"სასწავლო წლის კალენდარი ჯერ უცნობია","subject.art":"ხელოვნება","subject.en":"English","subject.history":"ისტორია","subject.it":"ინფორმატიკა","subject.ka":"ქართული","subject.lit":"ლიტერატურა","subject.math":"მათემატიკა","subject.music":"მუსიკა","subject.nature":"ბუნებისმეტყველება","subject.ru":"Русский","timer.departure":"გასვლამდე","timer.departure_at":"გასვლა — {time}","timer.event_at":"დაწყება — {time}","timer.event_start":"დაწყებამდე","timer.first_lesson":"პირველ გაკვეთილამდე","timer.leave":"გასვლის დრო · {time}","timer.lesson_end":"გაკვეთილის დასრულებამდე","timer.next_lesson":"შემდეგ გაკვეთილამდე: {subject}","timer.next_school_date":"გაკვეთილები — {date}","timer.prepare":"{date} გაკვეთილებისთვის მომზადება","timer.tomorrow":"ხვალ სკოლაში","timer.uncertain_calendar":"შემდეგი გაკვეთილების თარიღი დაუდასტურებელია","timer.uncertain_time":"გაკვეთილების დრო უცნობია","timer.uncertain_today":"განრიგი დაუდასტურებელია","timer.vacation_days":"სკოლამდე","unit.day.one":"დღე","unit.day.other":"დღე","unit.hour.one":"საათი","unit.hour.other":"საათი","unit.minute.one":"წუთი","unit.minute.other":"წუთი","warning.storageUnavailable":"შენახულ მონაცემებზე წვდომა ვერ მოხერხდა. ნაჩვენებია საწყისი განრიგი. ცვლილებები შესაძლოა არ შეინახოს.","warning.storageUnreadable":"გახსნილია საწყისი განრიგი: შენახული მონაცემები ვერ იკითხება."},"uk":{"app.canceledSuffix":", скасовано","app.currentSuffix":", зараз","app.day":"День","app.edit":"Змінити день","app.editDone":"Готово","app.editSchedule":"Змінити розклад","app.freePosition":"Вільне місце","app.jumpNav":"Перехід між навчальними днями","app.nearest":"До найближчих занять","app.nextWeek":"Наступний тиждень","app.noscript":"Щоб відкрити розклад, увімкніть JavaScript у браузері.","app.partialWeek":"Розклад на частину тижня не підтверджено","app.preparation":"Підготовка","app.preparationClose":"Закрити підготовку","app.prevWeek":"Попередній тиждень","app.rangeFrom":"з {time}","app.rangeUntil":"до {time}","app.renderError":"Зміни збережено. Не вдалося оновити екран. Відкрийте розклад ще раз.","app.switchView":"Змінити вигляд","app.title":"Шкільний розклад","app.today":"Сьогодні","app.todaySuffix":", сьогодні","app.uniformAdvance":"З 15 січня шкільна форма обов’язкова","app.uniformToday":"Сьогодні — у шкільній формі","app.week":"Тиждень","app.weekDays":"Дні тижня","aria.editLesson":"Замінити або перемістити: {subject}","aria.freePosition":"Вільне місце {position}","aria.lesson":"Урок {position}, {subject}","aria.ready":"Готовність: {subject}","aria.schoolPosition":"{slot} (за шкільною нумерацією)","calendar.abbr.0":"нд","calendar.abbr.1":"пн","calendar.abbr.2":"вт","calendar.abbr.3":"ср","calendar.abbr.4":"чт","calendar.abbr.5":"пт","calendar.abbr.6":"сб","calendar.month.1":"січ.","calendar.month.10":"жовт.","calendar.month.11":"лист.","calendar.month.12":"груд.","calendar.month.2":"лют.","calendar.month.3":"бер.","calendar.month.4":"квіт.","calendar.month.5":"трав.","calendar.month.6":"черв.","calendar.month.7":"лип.","calendar.month.8":"серп.","calendar.month.9":"вер.","calendar.monthGen.1":"січня","calendar.monthGen.10":"жовтня","calendar.monthGen.11":"листопада","calendar.monthGen.12":"грудня","calendar.monthGen.2":"лютого","calendar.monthGen.3":"березня","calendar.monthGen.4":"квітня","calendar.monthGen.5":"травня","calendar.monthGen.6":"червня","calendar.monthGen.7":"липня","calendar.monthGen.8":"серпня","calendar.monthGen.9":"вересня","calendar.monthLong.1":"січень","calendar.monthLong.10":"жовтень","calendar.monthLong.11":"листопад","calendar.monthLong.12":"грудень","calendar.monthLong.2":"лютий","calendar.monthLong.3":"березень","calendar.monthLong.4":"квітень","calendar.monthLong.5":"травень","calendar.monthLong.6":"червень","calendar.monthLong.7":"липень","calendar.monthLong.8":"серпень","calendar.monthLong.9":"вересень","calendar.pattern.date":"{weekday}, {day} {monthGen}","calendar.pattern.editor":"{weekday}, {day} {monthGen}","calendar.pattern.monthDay":"{day} {monthGen}","calendar.pattern.prepareDate":"{day} {monthGen}","calendar.rule.2026-10-14.holiday":"Светіцховлоба","calendar.rule.2026-11-23.holiday":"Гіоргоба","calendar.rule.2026-12-30.vacation":"Зимові канікули","calendar.rule.2027-01-01.holiday":"Новий рік","calendar.rule.2027-01-02.holiday":"Новорічне свято","calendar.rule.2027-01-07.holiday":"Різдво","calendar.rule.2027-01-19.holiday":"Хрещення Господнє","calendar.rule.2027-03-03.holiday":"День матері","calendar.rule.2027-03-08.holiday":"Міжнародний жіночий день","calendar.rule.2027-03-08.vacation":"Весняні канікули","calendar.rule.2027-04-09.holiday":"День національної єдності","calendar.rule.2027-04-30.holiday":"Велика п’ятниця","calendar.rule.2027-05-01.holiday":"Велика субота","calendar.rule.2027-05-02.holiday":"Великдень","calendar.rule.2027-05-03.holiday":"Великодній понеділок","calendar.rule.2027-05-09.holiday":"День перемоги над фашизмом","calendar.rule.2027-05-12.holiday":"День апостола Андрія","calendar.rule.2027-05-17.holiday":"День святості сім’ї та пошани до батьків","calendar.rule.2027-05-26.holiday":"День незалежності","calendar.rule.2027-06-16.vacation":"Літні канікули","calendar.rule.2027-08-28.holiday":"Маріамоба","calendar.weekday.0":"неділя","calendar.weekday.1":"понеділок","calendar.weekday.2":"вівторок","calendar.weekday.3":"середа","calendar.weekday.4":"четвер","calendar.weekday.5":"п’ятниця","calendar.weekday.6":"субота","day.event":"Захід","day.off":"Немає занять","day.weekend":"Вихідний","editor.addLesson":"Додати урок","editor.apply":"Застосувати","editor.back":"Назад","editor.cancel":"Скасувати","editor.cancelDay":"Скасувати заняття","editor.cancelDayDetail":"{date}: уроки буде скасовано.","editor.cancelEvent":"Скасувати захід","editor.cancelLesson":"Скасувати урок","editor.clearEventDeparture":"Прибрати час виходу","editor.close":"Закрити","editor.confirmCancel":"Скасувати урок?","editor.confirmSubject":"Зберегти урок?","editor.date":"Дата","editor.departure":"Час виходу","editor.departureConflict":"Попередній час виходу не підходить. Його збережено.","editor.departureFormat":"Укажіть час виходу (00:00–23:59).","editor.departureHome":"Час виходу до початку зміни","editor.departureReferenceHint":"Якщо уроки починаються о {time}.","editor.departureRequired":"Укажіть час виходу.","editor.departureSaved":"Час виходу збережено","editor.departureUnverified":"Початок невідомий. Час виходу вказано вручну.","editor.departureWarning":"На цей час перший урок уже розпочнеться.","editor.eventDepartureCleared":"Попередній час виходу більше не підходить і буде видалено.","editor.eventInstead":"Захід замість занять","editor.eventStartOptional":"Початок · необов’язково","editor.free":"Вільно","editor.freeSchool":"{slot} (за шкільною нумерацією)","editor.leaveHome":"Вихід з дому","editor.lessonHeading":"{subject} · урок {position}","editor.lessonNumber":"Номер уроку","editor.moveLesson":"Перемістити урок","editor.moveOrSwap":"Перемістити або поміняти місцями","editor.movePosition":"{date}, урок {position}","editor.moveRequired":"Виберіть день і номер уроку.","editor.moveTarget":"Куди перемістити урок","editor.next":"Далі","editor.noFreePositions":"Немає вільного місця для уроку. Можна замінити один з уроків.","editor.noLesson":"Немає уроку","editor.numbering":"Нумерація уроків","editor.permanentPreview":"Звичайний розклад зміниться. Зміни на окремі дні збережуться. ","editor.position":"Номер уроку","editor.positionDetail":"{date} · урок {position} · {subject}","editor.reopenDay":"{date}: уроки замість заходу","editor.replace":"Замінити","editor.replaceLesson":"Замінити урок","editor.save":"Зберегти","editor.saved":"Зміни збережено","editor.schoolNumbering":"Шкільна","editor.scopeOnce":"Лише цього дня","editor.scopePermanent":"Із цього дня щотижня","editor.scopeTwoDates":"Лише на ці дві дати","editor.settings":"Налаштування","editor.settingsSaved":"Налаштування збережено","editor.slot":"{position} · {subject}","editor.slotCanceled":"{position} · {subject} · скасовано","editor.studentNumbering":"Учнівська (перший дзвінок — 1)","editor.swapLessons":"Поміняти уроки місцями","editor.title":"Назва","editor.usualDeparture":"Звичайний час виходу","editor.usualDepartureSaved":"Звичайний час виходу збережено","error.activeLessonMissing":"Урок скасовано або його тут немає.","error.bellsInvalid":"Неправильний розклад дзвінків","error.bellsOrder":"Перевірте порядок і час дзвінків","error.bellsSchool":"Час дзвінків визначає розклад школи","error.dateInvalid":"Неправильна дата","error.dateRequired":"Укажіть правильну дату","error.dayKindInvalid":"Невідомий тип дня","error.defaultDepartureInvalid":"Неправильний звичайний час виходу","error.departureInvalid":"Неправильний час виходу","error.departureOrder":"Час виходу має бути раніше початку.","error.departureReferenceInvalid":"Укажіть час виходу до початку зміни.","error.departureReferenceUnknown":"Час початку зміни невідомий.","error.departureRequired":"Укажіть час виходу","error.departureUnavailable":"Цього дня не потрібно виходити на заняття.","error.editorPast":"Розклад минулого дня можна лише переглядати.","error.editorPosition":"Виберіть номер уроку зі списку.","error.editorReopen":"Позначте дні, у які будуть уроки.","error.editorSave":"Не вдалося зберегти зміни в цьому браузері.","error.editorTitle":"Введіть назву заходу.","error.eventSingleDate":"Захід стосується однієї дати","error.eventTimeInvalid":"Неправильний час заходу","error.eventTitleRequired":"Укажіть назву заходу","error.flagInvalid":"Неправильна ознака","error.freeSlotRequired":"Виберіть вільне місце для уроку.","error.generic":"Дію не виконано.","error.labelTooLong":"Надто довга назва","error.localeInvalid":"Неприпустима мова інтерфейсу","error.moveSourceMissing":"У розкладі немає уроку, який можна перенести","error.noClassesToCancel":"Цього дня занять немає.","error.numberingInvalid":"Неправильна нумерація","error.otherSlotRequired":"Виберіть інше місце для уроку","error.otherWeekdayRequired":"Для постійного перенесення виберіть інший день тижня","error.pastDay":"Розклад минулого дня можна лише переглядати","error.permanentBlocked":"Цю зміну не можна повторювати щотижня: розклад на вибраний день уже змінено окремо.","error.positionsInvalid":"Неправильні позиції","error.preferencesInvalid":"Неправильні налаштування або дані про готовність","error.preparationClosed":"Позначки підготовки вже не можна змінювати","error.readinessDateInvalid":"Неправильна дата готовності","error.readinessInvalid":"Неправильна позначка готовності","error.reopenRequired":"Підтвердьте заняття цього дня","error.scheduleInvalid":"Неправильна структура розкладу","error.schemaUnsupported":"Версія даних не підтримується.","error.settingsInvalid":"Неправильні налаштування","error.slotInvalid":"Неприпустима позиція уроку","error.slotOccupied":"Тут уже є урок. Можна його замінити.","error.storageConcurrent":"Збережені дані змінилися. Оновіть сторінку й повторіть дію.","error.storageEmpty":"Немає збережених даних.","error.storageMalformed":"Пошкоджені або неправильні збережені дані.","error.storageObject":"Очікувався об’єкт із даними розкладу.","error.storagePrepare":"Не вдалося підготувати дані до збереження. {detail}","error.storageV0Field":"Поле версії 0 не підтримується.","error.storageV0Incomplete":"Неповні дані версії 0.","error.storageVersion":"Версія даних розкладу не підтримується.","error.storageWrite":"Зміну не збережено. Перевірте вільне місце та дозвіл браузера на зберігання даних.","error.subjectInvalid":"Невідомий предмет або стан","error.subjectRequired":"Виберіть предмет","error.themeInvalid":"Неприпустима тема","error.titleRequired":"Укажіть назву","error.unknownField":"Невідоме поле в даних","error.unknownOperation":"Невідома дія","error.versionInvalid":"Неправильна версія розкладу","error.weekdayInvalid":"Неправильний день тижня","secret.art":"Символьне мистецтво","secret.back":"До розкладу","secret.board":"Ігрове поле. Керування рухами пальця або стрілками","secret.box":"Сюрприз у коробці","secret.crab":"Краб","secret.dialog":"Сюрприз","secret.dino":"Динозавр","secret.octopus":"Восьминіг","secret.over":"Гру завершено","secret.paused":"Пауза · проведи пальцем, щоб продовжити","secret.ready":"Проведи пальцем, щоб почати · краї з’єднані","secret.retry":"Ще раз","secret.robot":"Робот","secret.score":"Рахунок","secret.snake":"Змійка","secret.toaster":"Тостер","secret.won":"Перемога!","settings.language":"Мова інтерфейсу","settings.language.ka":"ქართული","settings.language.ru":"Русский","settings.language.system":"Як у системі","settings.language.uk":"Українська","settings.theme":"Тема","settings.theme.dark":"Темна","settings.theme.light":"Світла","settings.theme.system":"Як у системі","stats.asOf":"Станом на {date}","stats.break.current":"Зараз канікули","stats.break.endUnknown":"Дата закінчення поки невідома","stats.break.generic":"Канікули","stats.break.interrupted":"На канікулах є заняття або заходи","stats.break.official":"Офіційно: {range}","stats.break.partial":"Не всі дні канікул підтверджено","stats.break.restSequence":"{interim}, потім {duration}","stats.break.return":"Знову до школи: {date}","stats.break.returnUnknown":"Поки невідомо, коли знову до школи","stats.break.unknown":"Дати канікул поки невідомі","stats.break.upcoming":"Найближчі канікули","stats.caption.lessons":"Уроки","stats.caption.past":"Позаду","stats.caption.remaining":"Попереду","stats.caption.schoolDays":"Навчальні дні","stats.caption.untilBreak":"До канікул","stats.caption.untilSummer":"До літніх канікул","stats.close":"Закрити статистику","stats.count.events.few":"{count} дні із заходами","stats.count.events.many":"{count} днів із заходами","stats.count.events.one":"{count} день із заходом","stats.count.holidays.few":"{count} свята","stats.count.holidays.many":"{count} свят","stats.count.holidays.one":"{count} свято","stats.count.lessonsPast.few":"{count} уроки позаду","stats.count.lessonsPast.many":"{count} уроків позаду","stats.count.lessonsPast.one":"{count} урок позаду","stats.count.lessonsTotal.few":"{count} уроки за рік","stats.count.lessonsTotal.many":"{count} уроків за рік","stats.count.lessonsTotal.one":"{count} урок за рік","stats.count.otherOff.few":"{count} інші дні без уроків","stats.count.otherOff.many":"{count} інших днів без уроків","stats.count.otherOff.one":"{count} інший день без уроків","stats.count.restDays.few":"{count} дні відпочинку","stats.count.restDays.many":"{count} днів відпочинку","stats.count.restDays.one":"{count} день відпочинку","stats.count.restRemaining.few":"Залишилося {count} дні відпочинку","stats.count.restRemaining.many":"Залишилося {count} днів відпочинку","stats.count.restRemaining.one":"Залишився {count} день відпочинку","stats.count.schoolDays.few":"{count} навчальні дні","stats.count.schoolDays.many":"{count} навчальних днів","stats.count.schoolDays.one":"{count} навчальний день","stats.count.schoolPast.few":"{count} навчальні дні позаду","stats.count.schoolPast.many":"{count} навчальних днів позаду","stats.count.schoolPast.one":"{count} навчальний день позаду","stats.count.schoolRemaining.few":"{count} навчальні дні попереду","stats.count.schoolRemaining.many":"{count} навчальних днів попереду","stats.count.schoolRemaining.one":"{count} навчальний день попереду","stats.count.untilBreak.few":"{count} навчальні дні до канікул","stats.count.untilBreak.many":"{count} навчальних днів до канікул","stats.count.untilBreak.one":"{count} навчальний день до канікул","stats.count.untilSummer.few":"До літа {count} навчальні дні","stats.count.untilSummer.many":"До літа {count} навчальних днів","stats.count.untilSummer.one":"До літа {count} навчальний день","stats.count.vacationDays.few":"{count} дні канікул","stats.count.vacationDays.many":"{count} днів канікул","stats.count.vacationDays.one":"{count} день канікул","stats.count.weekendPairs.few":"{count} пари вихідних","stats.count.weekendPairs.many":"{count} пар вихідних","stats.count.weekendPairs.one":"{count} пара вихідних","stats.count.weekends.few":"{count} вихідні","stats.count.weekends.many":"{count} вихідних","stats.count.weekends.one":"{count} вихідний","stats.legend.past":"Позаду","stats.legend.remaining":"Попереду","stats.legend.weekend":"Вихідний","stats.map.day":"{date}: {kind}","stats.map.dayFlags":"{date}: {kind}; {flags}","stats.map.event":"Захід","stats.map.holiday":"Свято","stats.map.other":"День без уроків","stats.map.overlap":"Свято під час канікул","stats.map.past":"Навчальний день позаду","stats.map.remaining":"Навчальний день попереду","stats.map.scheduledRest":"Уроки або захід у день відпочинку","stats.map.summary":"Навчальних днів позаду: {past}; попереду: {remaining}.","stats.map.title":"Календар навчального року","stats.map.today":"Сьогодні","stats.map.unknown":"Немає даних про день","stats.map.vacation":"Канікули","stats.map.weekend":"Звичайний вихідний","stats.open":"Статистика","stats.period.progress":"{percent}% шляху до канікул позаду","stats.progress.compact":"{percent}% позаду","stats.range.months":"{start} — {end}","stats.range.sameMonth":"{startDay}–{end}","stats.range.years":"{start} {startYear} — {end} {endYear}","stats.scheduleBasis":"За розкладом","stats.subject.title":"Уроки за предметами · минуло / усього","stats.subject.total":"{past} / {total}","stats.title":"Навчальний рік","stats.year.before":"Навчальний рік ще не почався","stats.year.completed":"Навчальний рік завершено","stats.year.halfEqual":"Половина навчального року позаду","stats.year.halfMore":"Більше половини навчального року позаду","stats.year.partial":"Не всі дати підтверджено. Враховано лише відомі дні.","stats.year.progress":"{percent}% навчального року позаду","stats.year.summer":"Літні канікули з {date}","stats.year.summerUnknown":"Початок літніх канікул поки невідомий","stats.year.unknown":"Календар навчального року поки невідомий","subject.art":"Мистецтво","subject.en":"English","subject.history":"Історія","subject.it":"Інформатика","subject.ka":"ქართული","subject.lit":"Література","subject.math":"Математика","subject.music":"Музика","subject.nature":"Природа","subject.ru":"Русский","timer.departure":"до виходу","timer.departure_at":"Вихід о {time}","timer.event_at":"Початок о {time}","timer.event_start":"до початку","timer.first_lesson":"до першого уроку","timer.leave":"Час виходу · {time}","timer.lesson_end":"до кінця уроку","timer.next_lesson":"до наступного уроку: {subject}","timer.next_school_date":"Заняття {date}","timer.prepare":"Підготовка до занять {date}","timer.tomorrow":"Завтра до школи","timer.uncertain_calendar":"Дату наступних занять не підтверджено","timer.uncertain_time":"Час уроків невідомий","timer.uncertain_today":"Розклад не підтверджено","timer.vacation_days":"до школи","unit.day.few":"дні","unit.day.many":"днів","unit.day.one":"день","unit.hour.few":"години","unit.hour.many":"годин","unit.hour.one":"година","unit.minute.few":"хвилини","unit.minute.many":"хвилин","unit.minute.one":"хвилина","warning.storageUnavailable":"Не вдалося отримати доступ до збережених даних. Показано початковий розклад. Зміни можуть не зберегтися.","warning.storageUnreadable":"Відкрито базовий розклад: не вдалося прочитати збережені дані."}};
+  const catalogs = {"ru":{"app.canceledSuffix":", отменён","app.currentSuffix":", сейчас","app.day":"День","app.edit":"Изменить день","app.editDone":"Готово","app.editSchedule":"Изменить расписание","app.freePosition":"Свободное место","app.jumpNav":"Переход между учебными днями","app.nearest":"К ближайшим занятиям","app.nextWeek":"Следующая неделя","app.noscript":"Чтобы открыть расписание, включите JavaScript в браузере.","app.partialWeek":"Расписание на часть недели не подтверждено","app.preparation":"Подготовка","app.preparationClose":"Закрыть подготовку","app.prevWeek":"Предыдущая неделя","app.rangeFrom":"с {time}","app.rangeUntil":"до {time}","app.renderError":"Изменения сохранены. Не удалось обновить экран. Откройте расписание заново.","app.switchView":"Переключить вид","app.title":"Школьное расписание","app.today":"Сегодня","app.todaySuffix":", сегодня","app.uniformAdvance":"С 15 января — школьная форма обязательна","app.uniformToday":"Сегодня — в школьной форме","app.week":"Неделя","app.weekDays":"Дни недели","aria.editLesson":"Заменить или переместить: {subject}","aria.freePosition":"Свободное место {position}","aria.lesson":"Урок {position}, {subject}","aria.ready":"Готовность: {subject}","aria.schoolPosition":"{slot} (по школьной нумерации)","calendar.rule.2026-10-14.holiday":"Светицховлоба","calendar.rule.2026-11-23.holiday":"Гиоргоба","calendar.rule.2026-12-30.vacation":"Зимние каникулы","calendar.rule.2027-01-01.holiday":"Новый год","calendar.rule.2027-01-02.holiday":"Новогодний праздник","calendar.rule.2027-01-07.holiday":"Рождество","calendar.rule.2027-01-19.holiday":"Крещение","calendar.rule.2027-03-03.holiday":"День матери","calendar.rule.2027-03-08.holiday":"Международный женский день","calendar.rule.2027-03-08.vacation":"Весенние каникулы","calendar.rule.2027-04-09.holiday":"День национального единства","calendar.rule.2027-04-30.holiday":"Великая пятница","calendar.rule.2027-05-01.holiday":"Великая суббота","calendar.rule.2027-05-02.holiday":"Пасха","calendar.rule.2027-05-03.holiday":"Пасхальный понедельник","calendar.rule.2027-05-09.holiday":"День победы над фашизмом","calendar.rule.2027-05-12.holiday":"День апостола Андрея","calendar.rule.2027-05-17.holiday":"День святости семьи и почитания родителей","calendar.rule.2027-05-26.holiday":"День независимости","calendar.rule.2027-06-16.vacation":"Летние каникулы","calendar.rule.2027-08-28.holiday":"Мариамоба","day.event":"Мероприятие","day.off":"Нет занятий","day.weekend":"Выходной","editor.addLesson":"Добавить урок","editor.apply":"Применить","editor.back":"Назад","editor.cancel":"Отмена","editor.cancelDay":"Отменить занятия","editor.cancelDayDetail":"{date}: уроки будут отменены.","editor.cancelEvent":"Отменить мероприятие","editor.cancelLesson":"Отменить урок","editor.clearEventDeparture":"Убрать время выхода","editor.close":"Закрыть","editor.confirmCancel":"Отменить урок?","editor.confirmSubject":"Сохранить урок?","editor.date":"Дата","editor.departure":"Время выхода","editor.departureConflict":"Прежнее время выхода не подходит. Оно сохранено.","editor.departureFormat":"Укажите время выхода (00:00–23:59).","editor.departureHome":"Время выхода к началу смены","editor.departureReferenceHint":"Если уроки начинаются в {time}.","editor.departureRequired":"Укажите время выхода.","editor.departureSaved":"Время выхода сохранено","editor.departureUnverified":"Начало неизвестно. Время выхода указано вручную.","editor.departureWarning":"К этому времени первый урок уже начнётся.","editor.eventDepartureCleared":"Прежнее время выхода больше не подходит и будет удалено.","editor.eventInstead":"Мероприятие вместо занятий","editor.eventStartOptional":"Начало · необязательно","editor.free":"Свободно","editor.freeSchool":"{slot} (по школьной нумерации)","editor.leaveHome":"Выход из дома","editor.lessonHeading":"{subject} · урок {position}","editor.lessonNumber":"Номер урока","editor.moveLesson":"Переместить урок","editor.moveOrSwap":"Переместить или поменять местами","editor.movePosition":"{date}, урок {position}","editor.moveRequired":"Выберите день и номер урока.","editor.moveTarget":"Куда переместить урок","editor.next":"Далее","editor.noFreePositions":"Нет свободных мест для урока. Можно заменить один из уроков.","editor.noLesson":"Нет урока","editor.numbering":"Нумерация уроков","editor.permanentPreview":"Обычное расписание изменится. Изменения на отдельные дни сохранятся. ","editor.position":"Номер урока","editor.positionDetail":"{date} · урок {position} · {subject}","editor.reopenDay":"{date}: уроки вместо мероприятия","editor.replace":"Заменить","editor.replaceLesson":"Заменить урок","editor.save":"Сохранить","editor.saved":"Изменения сохранены","editor.schoolNumbering":"Школьная","editor.scopeOnce":"Только в этот день","editor.scopePermanent":"С этого дня каждую неделю","editor.scopeTwoDates":"Только в эти две даты","editor.settings":"Настройки","editor.settingsSaved":"Настройки сохранены","editor.slot":"{position} · {subject}","editor.slotCanceled":"{position} · {subject} · отменён","editor.studentNumbering":"Ученическая (первый звонок — 1)","editor.swapLessons":"Поменять уроки местами","editor.title":"Название","editor.usualDeparture":"Обычное время выхода","editor.usualDepartureSaved":"Обычное время выхода сохранено","error.activeLessonMissing":"Урок отменён или его здесь нет.","error.bellsInvalid":"Некорректное расписание звонков","error.bellsOrder":"Проверьте порядок и время звонков","error.bellsSchool":"Звонки задаются системным расписанием школы","error.dateInvalid":"Некорректная дата","error.dateRequired":"Укажите корректную дату","error.dayKindInvalid":"Неизвестный тип дня","error.defaultDepartureInvalid":"Некорректное обычное время выхода","error.departureInvalid":"Некорректное время выхода","error.departureOrder":"Время выхода должно быть раньше начала.","error.departureReferenceInvalid":"Укажите время выхода раньше начала смены.","error.departureReferenceUnknown":"Время начала смены неизвестно.","error.departureRequired":"Укажите время выхода","error.departureUnavailable":"В этот день не нужно выходить на занятия.","error.editorPast":"Прошедшая дата доступна только для просмотра.","error.editorPosition":"Выберите номер урока из списка.","error.editorReopen":"Отметьте дни, в которые будут уроки.","error.editorSave":"Не удалось сохранить изменения в этом браузере.","error.editorTitle":"Введите название мероприятия.","error.eventSingleDate":"Мероприятие относится к одной дате.","error.eventTimeInvalid":"Некорректное время мероприятия","error.eventTitleRequired":"Укажите название мероприятия","error.flagInvalid":"Некорректный признак","error.freeSlotRequired":"Выберите свободное место для урока.","error.generic":"Операция не выполнена.","error.labelTooLong":"Слишком длинное название","error.localeInvalid":"Некорректный язык интерфейса","error.moveSourceMissing":"В расписании нет урока, который можно перенести","error.noClassesToCancel":"В этот день нет занятий.","error.numberingInvalid":"Некорректная нумерация","error.otherSlotRequired":"Выберите другое место для урока","error.otherWeekdayRequired":"Для постоянного переноса выберите другой день недели","error.pastDay":"Прошедший день доступен только для просмотра","error.permanentBlocked":"Такое изменение нельзя повторять каждую неделю: на выбранный день уже есть отдельные изменения.","error.positionsInvalid":"Некорректные позиции","error.preferencesInvalid":"Некорректные настройки или готовность","error.preparationClosed":"Отметки подготовки уже нельзя менять","error.readinessDateInvalid":"Некорректная дата готовности","error.readinessInvalid":"Некорректная отметка готовности","error.reopenRequired":"Подтвердите занятия в этот день","error.scheduleInvalid":"Некорректная структура расписания","error.schemaUnsupported":"Неподдерживаемая версия данных","error.settingsInvalid":"Некорректные настройки","error.slotInvalid":"Недопустимая позиция урока","error.slotOccupied":"Здесь уже есть урок. Можно его заменить.","error.storageConcurrent":"Данные изменились в другом окне. Закройте редактор и повторите действие после обновления расписания.","error.storageEmpty":"Нет сохранённых данных.","error.storageMalformed":"Некорректные сохранённые данные.","error.storageObject":"Ожидался объект с данными расписания.","error.storagePrepare":"Не удалось подготовить запись. {detail}","error.storageV0Field":"Неподдерживаемое поле версии 0.","error.storageV0Incomplete":"Неполные данные версии 0.","error.storageVersion":"Версия данных расписания не поддерживается.","error.storageWrite":"Изменение не сохранено. Проверьте свободное место и разрешение браузера на хранение данных.","error.subjectInvalid":"Неизвестный предмет или состояние","error.subjectRequired":"Выберите предмет","error.themeInvalid":"Некорректная тема","error.titleRequired":"Укажите название","error.unknownField":"Неизвестное поле в данных","error.unknownOperation":"Неизвестное действие","error.versionInvalid":"Некорректная версия расписания","error.weekdayInvalid":"Некорректный день недели","secret.art":"Символьное искусство","secret.back":"К расписанию","secret.board":"Игровое поле. Управление свайпами или стрелками","secret.box":"Сюрприз в коробке","secret.crab":"Краб","secret.dialog":"Сюрприз","secret.dino":"Динозавр","secret.octopus":"Осьминог","secret.over":"Игра окончена","secret.paused":"Пауза · смахни, чтобы продолжить","secret.ready":"Смахни, чтобы начать · края соединены","secret.retry":"Ещё раз","secret.robot":"Робот","secret.score":"Счёт","secret.snake":"Змейка","secret.toaster":"Тостер","secret.won":"Победа!","settings.language":"Язык интерфейса","settings.language.ka":"ქართული","settings.language.ru":"Русский","settings.language.system":"Как в системе","settings.language.uk":"Українська","settings.theme":"Тема","settings.theme.dark":"Тёмная","settings.theme.light":"Светлая","settings.theme.system":"Как в системе","stats.asOf":"На {date}","stats.break.current":"Сейчас каникулы","stats.break.endUnknown":"Дата окончания пока неизвестна","stats.break.generic":"Каникулы","stats.break.interrupted":"На каникулах есть занятия или мероприятия","stats.break.official":"Официально: {range}","stats.break.partial":"Не все дни каникул подтверждены","stats.break.restSequence":"{interim}, затем {duration}","stats.break.return":"Снова в школу: {date}","stats.break.returnUnknown":"Пока неизвестно, когда снова в школу","stats.break.unknown":"Даты каникул пока неизвестны","stats.break.upcoming":"Ближайшие каникулы","stats.caption.lessons":"Уроки","stats.caption.past":"Позади","stats.caption.remaining":"Впереди","stats.caption.schoolDays":"Учебные дни","stats.caption.untilBreak":"До каникул","stats.caption.untilSummer":"До летних каникул","stats.close":"Закрыть статистику","stats.count.events.few":"{count} дня с мероприятиями","stats.count.events.many":"{count} дней с мероприятиями","stats.count.events.one":"{count} день с мероприятием","stats.count.holidays.few":"{count} праздника","stats.count.holidays.many":"{count} праздников","stats.count.holidays.one":"{count} праздник","stats.count.lessonsPast.few":"{count} урока позади","stats.count.lessonsPast.many":"{count} уроков позади","stats.count.lessonsPast.one":"{count} урок позади","stats.count.lessonsTotal.few":"{count} урока за год","stats.count.lessonsTotal.many":"{count} уроков за год","stats.count.lessonsTotal.one":"{count} урок за год","stats.count.otherOff.few":"{count} других дня без уроков","stats.count.otherOff.many":"{count} других дней без уроков","stats.count.otherOff.one":"{count} другой день без уроков","stats.count.restDays.few":"{count} дня отдыха","stats.count.restDays.many":"{count} дней отдыха","stats.count.restDays.one":"{count} день отдыха","stats.count.restRemaining.few":"Осталось {count} дня отдыха","stats.count.restRemaining.many":"Осталось {count} дней отдыха","stats.count.restRemaining.one":"Остался {count} день отдыха","stats.count.schoolDays.few":"{count} учебных дня","stats.count.schoolDays.many":"{count} учебных дней","stats.count.schoolDays.one":"{count} учебный день","stats.count.schoolPast.few":"{count} учебных дня позади","stats.count.schoolPast.many":"{count} учебных дней позади","stats.count.schoolPast.one":"{count} учебный день позади","stats.count.schoolRemaining.few":"{count} учебных дня впереди","stats.count.schoolRemaining.many":"{count} учебных дней впереди","stats.count.schoolRemaining.one":"{count} учебный день впереди","stats.count.untilBreak.few":"{count} учебных дня до каникул","stats.count.untilBreak.many":"{count} учебных дней до каникул","stats.count.untilBreak.one":"{count} учебный день до каникул","stats.count.untilSummer.few":"До летних каникул {count} учебных дня","stats.count.untilSummer.many":"До летних каникул {count} учебных дней","stats.count.untilSummer.one":"До летних каникул {count} учебный день","stats.count.vacationDays.few":"{count} дня каникул","stats.count.vacationDays.many":"{count} дней каникул","stats.count.vacationDays.one":"{count} день каникул","stats.count.weekendPairs.few":"{count} пары выходных","stats.count.weekendPairs.many":"{count} пар выходных","stats.count.weekendPairs.one":"{count} пара выходных","stats.count.weekends.few":"{count} выходных","stats.count.weekends.many":"{count} выходных","stats.count.weekends.one":"{count} выходной","stats.legend.past":"Позади","stats.legend.remaining":"Впереди","stats.legend.weekend":"Выходной","stats.map.day":"{date}: {kind}","stats.map.dayFlags":"{date}: {kind}; {flags}","stats.map.event":"Мероприятие","stats.map.holiday":"Праздник","stats.map.other":"День без уроков","stats.map.overlap":"Праздник на каникулах","stats.map.past":"Учебный день позади","stats.map.remaining":"Учебный день впереди","stats.map.scheduledRest":"Уроки или мероприятие в день отдыха","stats.map.summary":"Учебных дней позади: {past}; впереди: {remaining}.","stats.map.title":"Календарь учебного года","stats.map.today":"Сегодня","stats.map.unknown":"Нет данных о дне","stats.map.vacation":"Каникулы","stats.map.weekend":"Обычный выходной","stats.open":"Статистика","stats.period.progress":"{percent}% пути до каникул позади","stats.progress.compact":"{percent}% позади","stats.range.months":"{start} — {end}","stats.range.sameMonth":"{startDay}–{end}","stats.range.years":"{start} {startYear} — {end} {endYear}","stats.scheduleBasis":"По расписанию","stats.subject.title":"Уроки по предметам · прошло / всего","stats.subject.total":"{past} / {total}","stats.title":"Учебный год","stats.year.before":"Учебный год ещё не начался","stats.year.completed":"Учебный год завершён","stats.year.halfEqual":"Половина учебного года позади","stats.year.halfMore":"Больше половины учебного года позади","stats.year.partial":"Не все даты подтверждены. Учтены только известные дни.","stats.year.progress":"{percent}% учебного года позади","stats.year.summer":"Летние каникулы с {date}","stats.year.summerUnknown":"Начало летних каникул пока неизвестно","stats.year.unknown":"Календарь учебного года пока неизвестен","subject.art":"Искусство","subject.en":"English","subject.history":"История","subject.it":"Информатика","subject.ka":"ქართული","subject.lit":"Литература","subject.math":"Математика","subject.music":"Музыка","subject.nature":"Природа","subject.ru":"Русский","timer.departure":"до выхода","timer.departure_at":"Выход в {time}","timer.event_at":"Начало в {time}","timer.event_start":"до начала","timer.first_lesson":"до первого урока","timer.leave":"Время выхода · {time}","timer.lesson_end":"до конца урока","timer.next_lesson":"до следующего урока: {subject}","timer.next_school_date":"Занятия {date}","timer.prepare":"Подготовка к занятиям {date}","timer.tomorrow":"Завтра в школу","timer.uncertain_calendar":"Дата следующих занятий не подтверждена","timer.uncertain_time":"Время уроков неизвестно","timer.uncertain_today":"Расписание не подтверждено","timer.vacation_days":"до школы","unit.day.few":"дня","unit.day.many":"дней","unit.day.one":"день","unit.hour.few":"часа","unit.hour.many":"часов","unit.hour.one":"час","unit.minute.few":"минуты","unit.minute.many":"минут","unit.minute.one":"минута","warning.storageUnavailable":"Нет доступа к сохранённым данным. Показано исходное расписание. Изменения могут не сохраниться.","warning.storageUnreadable":"Открыто базовое расписание: сохранённые данные не читаются.","error.storageLockUnavailable":"Безопасное сохранение недоступно. Откройте расписание в актуальном браузере.","app.saving":"Сохранение…"},"ka":{"app.canceledSuffix":", გაუქმებულია","app.currentSuffix":", ახლა","app.day":"დღე","app.edit":"დღის შეცვლა","app.editDone":"მზადაა","app.editSchedule":"განრიგის შეცვლა","app.freePosition":"თავისუფალი ადგილი","app.jumpNav":"სასწავლო დღეებს შორის გადასვლა","app.nearest":"უახლოეს გაკვეთილებზე გადასვლა","app.nextWeek":"შემდეგი კვირა","app.noscript":"განრიგის გასახსნელად ჩართეთ JavaScript ბრაუზერში.","app.partialWeek":"კვირის განრიგი ნაწილობრივ დაუდასტურებელია","app.preparation":"მომზადება","app.preparationClose":"მომზადების დახურვა","app.prevWeek":"წინა კვირა","app.rangeFrom":"{time}-დან","app.rangeUntil":"{time}-მდე","app.renderError":"ცვლილებები შენახულია, მაგრამ ეკრანი ვერ განახლდა. განრიგი ხელახლა გახსენით.","app.switchView":"ხედის შეცვლა","app.title":"გაკვეთილების განრიგი","app.today":"დღეს","app.todaySuffix":", დღეს","app.uniformAdvance":"15 იანვრიდან სასკოლო ფორმა სავალდებულოა","app.uniformToday":"დღეს — სასკოლო ფორმით","app.week":"კვირა","app.weekDays":"კვირის დღეები","aria.editLesson":"შეცვლა ან გადატანა: {subject}","aria.freePosition":"თავისუფალი ადგილი {position}","aria.lesson":"გაკვეთილი {position}, {subject}","aria.ready":"მზადყოფნა: {subject}","aria.schoolPosition":"{slot} (სკოლის ნუმერაციით)","calendar.abbr.0":"კვი","calendar.abbr.1":"ორშ","calendar.abbr.2":"სამ","calendar.abbr.3":"ოთხ","calendar.abbr.4":"ხუთ","calendar.abbr.5":"პარ","calendar.abbr.6":"შაბ","calendar.month.1":"იან","calendar.month.10":"ოქტ","calendar.month.11":"ნოე","calendar.month.12":"დეკ","calendar.month.2":"თებ","calendar.month.3":"მარ","calendar.month.4":"აპრ","calendar.month.5":"მაი","calendar.month.6":"ივნ","calendar.month.7":"ივლ","calendar.month.8":"აგვ","calendar.month.9":"სექ","calendar.monthGen.1":"იანვრის","calendar.monthGen.10":"ოქტომბრის","calendar.monthGen.11":"ნოემბრის","calendar.monthGen.12":"დეკემბრის","calendar.monthGen.2":"თებერვლის","calendar.monthGen.3":"მარტის","calendar.monthGen.4":"აპრილის","calendar.monthGen.5":"მაისის","calendar.monthGen.6":"ივნისის","calendar.monthGen.7":"ივლისის","calendar.monthGen.8":"აგვისტოს","calendar.monthGen.9":"სექტემბრის","calendar.monthLong.1":"იანვარი","calendar.monthLong.10":"ოქტომბერი","calendar.monthLong.11":"ნოემბერი","calendar.monthLong.12":"დეკემბერი","calendar.monthLong.2":"თებერვალი","calendar.monthLong.3":"მარტი","calendar.monthLong.4":"აპრილი","calendar.monthLong.5":"მაისი","calendar.monthLong.6":"ივნისი","calendar.monthLong.7":"ივლისი","calendar.monthLong.8":"აგვისტო","calendar.monthLong.9":"სექტემბერი","calendar.pattern.date":"{weekday}, {day} {month}","calendar.pattern.editor":"{weekday}, {day} {month}","calendar.pattern.monthDay":"{day} {month}","calendar.pattern.prepareDate":"{day} {monthGen}","calendar.rule.2026-10-14.holiday":"სვეტიცხოვლობა","calendar.rule.2026-11-23.holiday":"გიორგობა","calendar.rule.2026-12-30.vacation":"ზამთრის არდადეგები","calendar.rule.2027-01-01.holiday":"ახალი წელი","calendar.rule.2027-01-02.holiday":"ახალი წლის დღესასწაული","calendar.rule.2027-01-07.holiday":"შობა","calendar.rule.2027-01-19.holiday":"ნათლისღება","calendar.rule.2027-03-03.holiday":"დედის დღე","calendar.rule.2027-03-08.holiday":"ქალთა საერთაშორისო დღე","calendar.rule.2027-03-08.vacation":"გაზაფხულის არდადეგები","calendar.rule.2027-04-09.holiday":"ეროვნული ერთიანობის დღე","calendar.rule.2027-04-30.holiday":"დიდი პარასკევი","calendar.rule.2027-05-01.holiday":"დიდი შაბათი","calendar.rule.2027-05-02.holiday":"აღდგომა","calendar.rule.2027-05-03.holiday":"აღდგომის ორშაბათი","calendar.rule.2027-05-09.holiday":"ფაშიზმზე გამარჯვების დღე","calendar.rule.2027-05-12.holiday":"ანდრია მოციქულის ხსენების დღე","calendar.rule.2027-05-17.holiday":"ოჯახის სიწმინდისა და მშობლების პატივისცემის დღე","calendar.rule.2027-05-26.holiday":"დამოუკიდებლობის დღე","calendar.rule.2027-06-16.vacation":"ზაფხულის არდადეგები","calendar.rule.2027-08-28.holiday":"მარიამობა","calendar.weekday.0":"კვირა","calendar.weekday.1":"ორშაბათი","calendar.weekday.2":"სამშაბათი","calendar.weekday.3":"ოთხშაბათი","calendar.weekday.4":"ხუთშაბათი","calendar.weekday.5":"პარასკევი","calendar.weekday.6":"შაბათი","day.event":"ღონისძიება","day.off":"გაკვეთილები არ არის","day.weekend":"დასვენების დღე","editor.addLesson":"გაკვეთილის დამატება","editor.apply":"გამოყენება","editor.back":"უკან","editor.cancel":"გაუქმება","editor.cancelDay":"გაკვეთილების გაუქმება","editor.cancelDayDetail":"{date} — გაკვეთილები გაუქმდება.","editor.cancelEvent":"ღონისძიების გაუქმება","editor.cancelLesson":"გაკვეთილის გაუქმება","editor.clearEventDeparture":"გასვლის დროის გაუქმება","editor.close":"დახურვა","editor.confirmCancel":"გაუქმდეს გაკვეთილი?","editor.confirmSubject":"შეინახოს გაკვეთილი?","editor.date":"თარიღი","editor.departure":"გასვლის დრო","editor.departureConflict":"გასვლის ძველი დრო აღარ გამოდგება. ის შენახულია.","editor.departureFormat":"მიუთითეთ გასვლის დრო (00:00–23:59).","editor.departureHome":"სახლიდან გასვლის დრო ცვლის დასაწყისისთვის","editor.departureReferenceHint":"თუ გაკვეთილები {time}-ზე იწყება.","editor.departureRequired":"მიუთითეთ გასვლის დრო.","editor.departureSaved":"გასვლის დრო შენახულია","editor.departureUnverified":"დაწყების დრო უცნობია. გასვლის დრო ხელითაა მითითებული.","editor.departureWarning":"ამ დროისთვის პირველი გაკვეთილი უკვე დაწყებული იქნება.","editor.eventDepartureCleared":"ძველი გასვლის დრო აღარ გამოდგება და წაიშლება.","editor.eventInstead":"ღონისძიება გაკვეთილების ნაცვლად","editor.eventStartOptional":"დაწყების დრო · არასავალდებულო","editor.free":"თავისუფალია","editor.freeSchool":"{slot} (სკოლის ნუმერაციით)","editor.leaveHome":"სახლიდან გასვლა","editor.lessonHeading":"{subject} · გაკვეთილი {position}","editor.lessonNumber":"გაკვეთილის ნომერი","editor.moveLesson":"გაკვეთილის გადატანა","editor.moveOrSwap":"გადატანა ან ადგილების გაცვლა","editor.movePosition":"{date}, გაკვეთილი {position}","editor.moveRequired":"აირჩიეთ დღე და გაკვეთილის ნომერი.","editor.moveTarget":"სად გადავიტანოთ გაკვეთილი","editor.next":"შემდეგი","editor.noFreePositions":"გაკვეთილისთვის თავისუფალი ადგილი არ არის. შეგიძლიათ ერთ-ერთი გაკვეთილი შეცვალოთ.","editor.noLesson":"გაკვეთილი არ არის","editor.numbering":"გაკვეთილების ნუმერაცია","editor.permanentPreview":"ჩვეული განრიგი შეიცვლება. ცალკეული დღეების ცვლილებები შენარჩუნდება. ","editor.position":"გაკვეთილის ნომერი","editor.positionDetail":"{date} · გაკვეთილი {position} · {subject}","editor.reopenDay":"{date}: გაკვეთილები ღონისძიების ნაცვლად","editor.replace":"შეცვლა","editor.replaceLesson":"გაკვეთილის შეცვლა","editor.save":"შენახვა","editor.saved":"ცვლილებები შენახულია","editor.schoolNumbering":"სკოლის მიხედვით","editor.scopeOnce":"მხოლოდ ამ დღეს","editor.scopePermanent":"ამ დღიდან ყოველ კვირას","editor.scopeTwoDates":"მხოლოდ ამ ორ დღეს","editor.settings":"პარამეტრები","editor.settingsSaved":"პარამეტრები შენახულია","editor.slot":"{position} · {subject}","editor.slotCanceled":"{position} · {subject} · გაუქმებულია","editor.studentNumbering":"მოსწავლის მიხედვით (პირველი ზარი — 1)","editor.swapLessons":"გაკვეთილების ადგილების გაცვლა","editor.title":"სახელი","editor.usualDeparture":"გასვლის ჩვეული დრო","editor.usualDepartureSaved":"გასვლის ჩვეული დრო შენახულია","error.activeLessonMissing":"გაკვეთილი გაუქმებულია ან აქ არ არის.","error.bellsInvalid":"ზარების განრიგი არასწორია","error.bellsOrder":"შეამოწმეთ ზარების თანმიმდევრობა და დრო","error.bellsSchool":"ზარების დროს სკოლის განრიგი განსაზღვრავს","error.dateInvalid":"არასწორი თარიღი","error.dateRequired":"მიუთითეთ სწორი თარიღი","error.dayKindInvalid":"დღის უცნობი ტიპი","error.defaultDepartureInvalid":"გასვლის ჩვეული დრო არასწორია","error.departureInvalid":"გასვლის დრო არასწორია","error.departureOrder":"გასვლის დრო დაწყებამდე უნდა იყოს.","error.departureReferenceInvalid":"მიუთითეთ ცვლის დაწყებამდე დრო.","error.departureReferenceUnknown":"ცვლის დაწყების დრო უცნობია.","error.departureRequired":"მიუთითეთ გასვლის დრო","error.departureUnavailable":"ამ დღეს გაკვეთილებზე გასვლა არ არის საჭირო.","error.editorPast":"გასული დღის განრიგი მხოლოდ სანახავადაა ხელმისაწვდომი.","error.editorPosition":"აირჩიეთ გაკვეთილის ნომერი სიიდან.","error.editorReopen":"მონიშნეთ დღეები, როდესაც გაკვეთილები ჩატარდება.","error.editorSave":"ამ ბრაუზერში ცვლილებები ვერ შეინახა.","error.editorTitle":"შეიყვანეთ ღონისძიების სახელწოდება.","error.eventSingleDate":"ღონისძიება ერთ თარიღს ეხება","error.eventTimeInvalid":"ღონისძიების დრო არასწორია","error.eventTitleRequired":"მიუთითეთ ღონისძიების სახელწოდება","error.flagInvalid":"არასწორი ნიშანი","error.freeSlotRequired":"აირჩიეთ გაკვეთილის თავისუფალი ადგილი","error.generic":"მოქმედება ვერ შესრულდა.","error.labelTooLong":"სახელწოდება ზედმეტად გრძელია","error.localeInvalid":"ინტერფეისის ენა არასწორია","error.moveSourceMissing":"განრიგში გადასატანი გაკვეთილი არ არის","error.noClassesToCancel":"ამ დღეს გაკვეთილები არ არის.","error.numberingInvalid":"ნუმერაცია არასწორია","error.otherSlotRequired":"აირჩიეთ გაკვეთილისთვის სხვა ადგილი","error.otherWeekdayRequired":"მუდმივი გადატანისთვის აირჩიეთ კვირის სხვა დღე","error.pastDay":"გასული დღე მხოლოდ სანახავადაა ხელმისაწვდომი","error.permanentBlocked":"ეს ცვლილება ყოველ კვირას ვერ განმეორდება: არჩეული დღის განრიგი უკვე ცალკე შეიცვალა.","error.positionsInvalid":"არასწორი ადგილები","error.preferencesInvalid":"პარამეტრები ან მზადყოფნის მონაცემები არასწორია","error.preparationClosed":"მომზადების აღნიშვნების შეცვლა აღარ შეიძლება","error.readinessDateInvalid":"მზადყოფნის თარიღი არასწორია","error.readinessInvalid":"მზადყოფნის აღნიშვნა არასწორია","error.reopenRequired":"დაადასტურეთ გაკვეთილების ჩატარება ამ დღეს","error.scheduleInvalid":"განრიგის სტრუქტურა არასწორია","error.schemaUnsupported":"მონაცემთა ვერსია არ არის მხარდაჭერილი","error.settingsInvalid":"პარამეტრები არასწორია","error.slotInvalid":"გაკვეთილის ადგილი არასწორია","error.slotOccupied":"აქ უკვე არის გაკვეთილი. შეგიძლიათ შეცვალოთ ის.","error.storageConcurrent":"მონაცემები სხვა ფანჯარაში შეიცვალა. დახურეთ რედაქტორი და განახლების შემდეგ გაიმეორეთ მოქმედება.","error.storageEmpty":"შენახული მონაცემები არ არის.","error.storageMalformed":"შენახული მონაცემები არასწორია.","error.storageObject":"მოსალოდნელი იყო განრიგის მონაცემთა ობიექტი.","error.storagePrepare":"ჩანაწერი ვერ მომზადდა. {detail}","error.storageV0Field":"ვერსია 0-ის ველი არ არის მხარდაჭერილი.","error.storageV0Incomplete":"ვერსია 0-ის მონაცემები არასრულია.","error.storageVersion":"განრიგის მონაცემთა ვერსია არ არის მხარდაჭერილი.","error.storageWrite":"ცვლილება არ შენახულა. შეამოწმეთ თავისუფალი სივრცე და ბრაუზერში მონაცემების შენახვის ნებართვა.","error.subjectInvalid":"უცნობი საგანი ან მდგომარეობა","error.subjectRequired":"აირჩიეთ საგანი","error.themeInvalid":"თემა არასწორია","error.titleRequired":"მიუთითეთ სახელწოდება","error.unknownField":"უცნობი ველი მონაცემებში","error.unknownOperation":"უცნობი მოქმედება","error.versionInvalid":"განრიგის ვერსია არასწორია","error.weekdayInvalid":"კვირის დღე არასწორია","secret.art":"სიმბოლოებით შექმნილი ხელოვნება","secret.back":"განრიგზე დაბრუნება","secret.board":"სათამაშო დაფა. მართვა თითის გასმით ან ისრებით","secret.box":"სიურპრიზი ყუთში","secret.crab":"კიბორჩხალა","secret.dialog":"სიურპრიზი","secret.dino":"დინოზავრი","secret.octopus":"რვაფეხა","secret.over":"თამაში დასრულდა","secret.paused":"პაუზა · გასვი თითი გასაგრძელებლად","secret.ready":"გასვი თითი დასაწყებად · კიდეები შეერთებულია","secret.retry":"კიდევ ერთხელ","secret.robot":"რობოტი","secret.score":"ქულა","secret.snake":"გველი","secret.toaster":"ტოსტერი","secret.won":"გამარჯვება!","settings.language":"ინტერფეისის ენა","settings.language.ka":"ქართული","settings.language.ru":"Русский","settings.language.system":"სისტემის მიხედვით","settings.language.uk":"Українська","settings.theme":"თემა","settings.theme.dark":"მუქი","settings.theme.light":"ღია","settings.theme.system":"სისტემის მიხედვით","stats.asOf":"მონაცემები: {date}","stats.break.current":"ახლა არდადეგებია","stats.break.endUnknown":"არდადეგების დასრულების თარიღი ჯერ უცნობია","stats.break.generic":"არდადეგები","stats.break.interrupted":"არდადეგებზე გაკვეთილები ან ღონისძიებებია დაგეგმილი","stats.break.official":"ოფიციალურად: {range}","stats.break.partial":"არდადეგების ყველა დღე დადასტურებული არ არის","stats.break.restSequence":"{interim}, შემდეგ {duration}","stats.break.return":"სკოლაში დაბრუნება: {date}","stats.break.returnUnknown":"სკოლაში დაბრუნების თარიღი ჯერ უცნობია","stats.break.unknown":"არდადეგების თარიღები ჯერ უცნობია","stats.break.upcoming":"უახლოესი არდადეგები","stats.caption.lessons":"გაკვეთილები","stats.caption.past":"გასული","stats.caption.remaining":"დარჩენილი","stats.caption.schoolDays":"სასწავლო დღეები","stats.caption.untilBreak":"არდადეგებამდე","stats.caption.untilSummer":"ზაფხულის არდადეგებამდე","stats.close":"სტატისტიკის დახურვა","stats.count.events.one":"{count} დღე ღონისძიებით","stats.count.events.other":"{count} დღე ღონისძიებით","stats.count.holidays.one":"{count} სადღესასწაულო დღე","stats.count.holidays.other":"{count} სადღესასწაულო დღე","stats.count.lessonsPast.one":"უკვე გასულია {count} გაკვეთილი","stats.count.lessonsPast.other":"უკვე გასულია {count} გაკვეთილი","stats.count.lessonsTotal.one":"{count} გაკვეთილი სასწავლო წელს","stats.count.lessonsTotal.other":"{count} გაკვეთილი სასწავლო წელს","stats.count.otherOff.one":"{count} სხვა დღე გაკვეთილების გარეშე","stats.count.otherOff.other":"{count} სხვა დღე გაკვეთილების გარეშე","stats.count.restDays.one":"{count} დასვენების დღე","stats.count.restDays.other":"{count} დასვენების დღე","stats.count.restRemaining.one":"დარჩა {count} დასვენების დღე","stats.count.restRemaining.other":"დარჩა {count} დასვენების დღე","stats.count.schoolDays.one":"{count} სასწავლო დღე","stats.count.schoolDays.other":"{count} სასწავლო დღე","stats.count.schoolPast.one":"{count} სასწავლო დღე გავიდა","stats.count.schoolPast.other":"{count} სასწავლო დღე გავიდა","stats.count.schoolRemaining.one":"წინ არის {count} სასწავლო დღე","stats.count.schoolRemaining.other":"წინ არის {count} სასწავლო დღე","stats.count.untilBreak.one":"{count} სასწავლო დღე არდადეგებამდე","stats.count.untilBreak.other":"{count} სასწავლო დღე არდადეგებამდე","stats.count.untilSummer.one":"ზაფხულის არდადეგებამდე {count} სასწავლო დღეა","stats.count.untilSummer.other":"ზაფხულის არდადეგებამდე {count} სასწავლო დღეა","stats.count.vacationDays.one":"{count} დღე არდადეგებზე","stats.count.vacationDays.other":"{count} დღე არდადეგებზე","stats.count.weekendPairs.one":"{count} სრული შაბათ-კვირა","stats.count.weekendPairs.other":"{count} სრული შაბათ-კვირა","stats.count.weekends.one":"შაბათ-კვირის {count} დღე","stats.count.weekends.other":"შაბათ-კვირის {count} დღე","stats.legend.past":"გავლილი","stats.legend.remaining":"წინ","stats.legend.weekend":"დასვენების დღე","stats.map.day":"{date}: {kind}","stats.map.dayFlags":"{date}: {kind}; {flags}","stats.map.event":"ღონისძიება","stats.map.holiday":"სადღესასწაულო დღე","stats.map.other":"დღე გაკვეთილების გარეშე","stats.map.overlap":"სადღესასწაულო დღე არდადეგებზე","stats.map.past":"გასული სასწავლო დღე","stats.map.remaining":"დარჩენილი სასწავლო დღე","stats.map.scheduledRest":"გაკვეთილები ან ღონისძიება დასვენების დღეს","stats.map.summary":"გასული სასწავლო დღეები: {past}; დარჩენილი: {remaining}.","stats.map.title":"სასწავლო წლის კალენდარი","stats.map.today":"დღეს","stats.map.unknown":"დღის შესახებ მონაცემები არ არის","stats.map.vacation":"არდადეგები","stats.map.weekend":"შაბათ-კვირა","stats.open":"სტატისტიკა","stats.period.progress":"არდადეგებამდე გზის {percent}% უკვე გავლილია","stats.progress.compact":"{percent}% გავლილია","stats.range.months":"{start} — {end}","stats.range.sameMonth":"{startDay}–{end}","stats.range.years":"{startYear} წლის {start} — {endYear} წლის {end}","stats.scheduleBasis":"განრიგის მიხედვით","stats.subject.title":"გაკვეთილები საგნების მიხედვით · გასული / სულ","stats.subject.total":"{past} / {total}","stats.title":"სასწავლო წელი","stats.year.before":"სასწავლო წელი ჯერ არ დაწყებულა","stats.year.completed":"სასწავლო წელი დასრულდა","stats.year.halfEqual":"სასწავლო წლის ნახევარი უკვე გავიდა","stats.year.halfMore":"სასწავლო წლის ნახევარზე მეტი უკვე გავიდა","stats.year.partial":"ყველა თარიღი დადასტურებული არ არის. გათვალისწინებულია მხოლოდ ცნობილი დღეები.","stats.year.progress":"სასწავლო წლის {percent}% უკვე გავიდა","stats.year.summer":"ზაფხულის არდადეგები იწყება {date}","stats.year.summerUnknown":"ზაფხულის არდადეგების დაწყების თარიღი ჯერ უცნობია","stats.year.unknown":"სასწავლო წლის კალენდარი ჯერ უცნობია","subject.art":"ხელოვნება","subject.en":"English","subject.history":"ისტორია","subject.it":"ინფორმატიკა","subject.ka":"ქართული","subject.lit":"ლიტერატურა","subject.math":"მათემატიკა","subject.music":"მუსიკა","subject.nature":"ბუნებისმეტყველება","subject.ru":"Русский","timer.departure":"გასვლამდე","timer.departure_at":"გასვლა — {time}","timer.event_at":"დაწყება — {time}","timer.event_start":"დაწყებამდე","timer.first_lesson":"პირველ გაკვეთილამდე","timer.leave":"გასვლის დრო · {time}","timer.lesson_end":"გაკვეთილის დასრულებამდე","timer.next_lesson":"შემდეგ გაკვეთილამდე: {subject}","timer.next_school_date":"გაკვეთილები — {date}","timer.prepare":"{date} გაკვეთილებისთვის მომზადება","timer.tomorrow":"ხვალ სკოლაში","timer.uncertain_calendar":"შემდეგი გაკვეთილების თარიღი დაუდასტურებელია","timer.uncertain_time":"გაკვეთილების დრო უცნობია","timer.uncertain_today":"განრიგი დაუდასტურებელია","timer.vacation_days":"სკოლამდე","unit.day.one":"დღე","unit.day.other":"დღე","unit.hour.one":"საათი","unit.hour.other":"საათი","unit.minute.one":"წუთი","unit.minute.other":"წუთი","warning.storageUnavailable":"შენახულ მონაცემებზე წვდომა ვერ მოხერხდა. ნაჩვენებია საწყისი განრიგი. ცვლილებები შესაძლოა არ შეინახოს.","warning.storageUnreadable":"გახსნილია საწყისი განრიგი: შენახული მონაცემები ვერ იკითხება.","error.storageLockUnavailable":"უსაფრთხო შენახვა მიუწვდომელია. გახსენით განრიგი განახლებულ ბრაუზერში.","app.saving":"ინახება…"},"uk":{"app.canceledSuffix":", скасовано","app.currentSuffix":", зараз","app.day":"День","app.edit":"Змінити день","app.editDone":"Готово","app.editSchedule":"Змінити розклад","app.freePosition":"Вільне місце","app.jumpNav":"Перехід між навчальними днями","app.nearest":"До найближчих занять","app.nextWeek":"Наступний тиждень","app.noscript":"Щоб відкрити розклад, увімкніть JavaScript у браузері.","app.partialWeek":"Розклад на частину тижня не підтверджено","app.preparation":"Підготовка","app.preparationClose":"Закрити підготовку","app.prevWeek":"Попередній тиждень","app.rangeFrom":"з {time}","app.rangeUntil":"до {time}","app.renderError":"Зміни збережено. Не вдалося оновити екран. Відкрийте розклад ще раз.","app.switchView":"Змінити вигляд","app.title":"Шкільний розклад","app.today":"Сьогодні","app.todaySuffix":", сьогодні","app.uniformAdvance":"З 15 січня шкільна форма обов’язкова","app.uniformToday":"Сьогодні — у шкільній формі","app.week":"Тиждень","app.weekDays":"Дні тижня","aria.editLesson":"Замінити або перемістити: {subject}","aria.freePosition":"Вільне місце {position}","aria.lesson":"Урок {position}, {subject}","aria.ready":"Готовність: {subject}","aria.schoolPosition":"{slot} (за шкільною нумерацією)","calendar.abbr.0":"нд","calendar.abbr.1":"пн","calendar.abbr.2":"вт","calendar.abbr.3":"ср","calendar.abbr.4":"чт","calendar.abbr.5":"пт","calendar.abbr.6":"сб","calendar.month.1":"січ.","calendar.month.10":"жовт.","calendar.month.11":"лист.","calendar.month.12":"груд.","calendar.month.2":"лют.","calendar.month.3":"бер.","calendar.month.4":"квіт.","calendar.month.5":"трав.","calendar.month.6":"черв.","calendar.month.7":"лип.","calendar.month.8":"серп.","calendar.month.9":"вер.","calendar.monthGen.1":"січня","calendar.monthGen.10":"жовтня","calendar.monthGen.11":"листопада","calendar.monthGen.12":"грудня","calendar.monthGen.2":"лютого","calendar.monthGen.3":"березня","calendar.monthGen.4":"квітня","calendar.monthGen.5":"травня","calendar.monthGen.6":"червня","calendar.monthGen.7":"липня","calendar.monthGen.8":"серпня","calendar.monthGen.9":"вересня","calendar.monthLong.1":"січень","calendar.monthLong.10":"жовтень","calendar.monthLong.11":"листопад","calendar.monthLong.12":"грудень","calendar.monthLong.2":"лютий","calendar.monthLong.3":"березень","calendar.monthLong.4":"квітень","calendar.monthLong.5":"травень","calendar.monthLong.6":"червень","calendar.monthLong.7":"липень","calendar.monthLong.8":"серпень","calendar.monthLong.9":"вересень","calendar.pattern.date":"{weekday}, {day} {monthGen}","calendar.pattern.editor":"{weekday}, {day} {monthGen}","calendar.pattern.monthDay":"{day} {monthGen}","calendar.pattern.prepareDate":"{day} {monthGen}","calendar.rule.2026-10-14.holiday":"Светіцховлоба","calendar.rule.2026-11-23.holiday":"Гіоргоба","calendar.rule.2026-12-30.vacation":"Зимові канікули","calendar.rule.2027-01-01.holiday":"Новий рік","calendar.rule.2027-01-02.holiday":"Новорічне свято","calendar.rule.2027-01-07.holiday":"Різдво","calendar.rule.2027-01-19.holiday":"Хрещення Господнє","calendar.rule.2027-03-03.holiday":"День матері","calendar.rule.2027-03-08.holiday":"Міжнародний жіночий день","calendar.rule.2027-03-08.vacation":"Весняні канікули","calendar.rule.2027-04-09.holiday":"День національної єдності","calendar.rule.2027-04-30.holiday":"Велика п’ятниця","calendar.rule.2027-05-01.holiday":"Велика субота","calendar.rule.2027-05-02.holiday":"Великдень","calendar.rule.2027-05-03.holiday":"Великодній понеділок","calendar.rule.2027-05-09.holiday":"День перемоги над фашизмом","calendar.rule.2027-05-12.holiday":"День апостола Андрія","calendar.rule.2027-05-17.holiday":"День святості сім’ї та пошани до батьків","calendar.rule.2027-05-26.holiday":"День незалежності","calendar.rule.2027-06-16.vacation":"Літні канікули","calendar.rule.2027-08-28.holiday":"Маріамоба","calendar.weekday.0":"неділя","calendar.weekday.1":"понеділок","calendar.weekday.2":"вівторок","calendar.weekday.3":"середа","calendar.weekday.4":"четвер","calendar.weekday.5":"п’ятниця","calendar.weekday.6":"субота","day.event":"Захід","day.off":"Немає занять","day.weekend":"Вихідний","editor.addLesson":"Додати урок","editor.apply":"Застосувати","editor.back":"Назад","editor.cancel":"Скасувати","editor.cancelDay":"Скасувати заняття","editor.cancelDayDetail":"{date}: уроки буде скасовано.","editor.cancelEvent":"Скасувати захід","editor.cancelLesson":"Скасувати урок","editor.clearEventDeparture":"Прибрати час виходу","editor.close":"Закрити","editor.confirmCancel":"Скасувати урок?","editor.confirmSubject":"Зберегти урок?","editor.date":"Дата","editor.departure":"Час виходу","editor.departureConflict":"Попередній час виходу не підходить. Його збережено.","editor.departureFormat":"Укажіть час виходу (00:00–23:59).","editor.departureHome":"Час виходу до початку зміни","editor.departureReferenceHint":"Якщо уроки починаються о {time}.","editor.departureRequired":"Укажіть час виходу.","editor.departureSaved":"Час виходу збережено","editor.departureUnverified":"Початок невідомий. Час виходу вказано вручну.","editor.departureWarning":"На цей час перший урок уже розпочнеться.","editor.eventDepartureCleared":"Попередній час виходу більше не підходить і буде видалено.","editor.eventInstead":"Захід замість занять","editor.eventStartOptional":"Початок · необов’язково","editor.free":"Вільно","editor.freeSchool":"{slot} (за шкільною нумерацією)","editor.leaveHome":"Вихід з дому","editor.lessonHeading":"{subject} · урок {position}","editor.lessonNumber":"Номер уроку","editor.moveLesson":"Перемістити урок","editor.moveOrSwap":"Перемістити або поміняти місцями","editor.movePosition":"{date}, урок {position}","editor.moveRequired":"Виберіть день і номер уроку.","editor.moveTarget":"Куди перемістити урок","editor.next":"Далі","editor.noFreePositions":"Немає вільного місця для уроку. Можна замінити один з уроків.","editor.noLesson":"Немає уроку","editor.numbering":"Нумерація уроків","editor.permanentPreview":"Звичайний розклад зміниться. Зміни на окремі дні збережуться. ","editor.position":"Номер уроку","editor.positionDetail":"{date} · урок {position} · {subject}","editor.reopenDay":"{date}: уроки замість заходу","editor.replace":"Замінити","editor.replaceLesson":"Замінити урок","editor.save":"Зберегти","editor.saved":"Зміни збережено","editor.schoolNumbering":"Шкільна","editor.scopeOnce":"Лише цього дня","editor.scopePermanent":"Із цього дня щотижня","editor.scopeTwoDates":"Лише на ці дві дати","editor.settings":"Налаштування","editor.settingsSaved":"Налаштування збережено","editor.slot":"{position} · {subject}","editor.slotCanceled":"{position} · {subject} · скасовано","editor.studentNumbering":"Учнівська (перший дзвінок — 1)","editor.swapLessons":"Поміняти уроки місцями","editor.title":"Назва","editor.usualDeparture":"Звичайний час виходу","editor.usualDepartureSaved":"Звичайний час виходу збережено","error.activeLessonMissing":"Урок скасовано або його тут немає.","error.bellsInvalid":"Неправильний розклад дзвінків","error.bellsOrder":"Перевірте порядок і час дзвінків","error.bellsSchool":"Час дзвінків визначає розклад школи","error.dateInvalid":"Неправильна дата","error.dateRequired":"Укажіть правильну дату","error.dayKindInvalid":"Невідомий тип дня","error.defaultDepartureInvalid":"Неправильний звичайний час виходу","error.departureInvalid":"Неправильний час виходу","error.departureOrder":"Час виходу має бути раніше початку.","error.departureReferenceInvalid":"Укажіть час виходу до початку зміни.","error.departureReferenceUnknown":"Час початку зміни невідомий.","error.departureRequired":"Укажіть час виходу","error.departureUnavailable":"Цього дня не потрібно виходити на заняття.","error.editorPast":"Розклад минулого дня можна лише переглядати.","error.editorPosition":"Виберіть номер уроку зі списку.","error.editorReopen":"Позначте дні, у які будуть уроки.","error.editorSave":"Не вдалося зберегти зміни в цьому браузері.","error.editorTitle":"Введіть назву заходу.","error.eventSingleDate":"Захід стосується однієї дати","error.eventTimeInvalid":"Неправильний час заходу","error.eventTitleRequired":"Укажіть назву заходу","error.flagInvalid":"Неправильна ознака","error.freeSlotRequired":"Виберіть вільне місце для уроку.","error.generic":"Дію не виконано.","error.labelTooLong":"Надто довга назва","error.localeInvalid":"Неприпустима мова інтерфейсу","error.moveSourceMissing":"У розкладі немає уроку, який можна перенести","error.noClassesToCancel":"Цього дня занять немає.","error.numberingInvalid":"Неправильна нумерація","error.otherSlotRequired":"Виберіть інше місце для уроку","error.otherWeekdayRequired":"Для постійного перенесення виберіть інший день тижня","error.pastDay":"Розклад минулого дня можна лише переглядати","error.permanentBlocked":"Цю зміну не можна повторювати щотижня: розклад на вибраний день уже змінено окремо.","error.positionsInvalid":"Неправильні позиції","error.preferencesInvalid":"Неправильні налаштування або дані про готовність","error.preparationClosed":"Позначки підготовки вже не можна змінювати","error.readinessDateInvalid":"Неправильна дата готовності","error.readinessInvalid":"Неправильна позначка готовності","error.reopenRequired":"Підтвердьте заняття цього дня","error.scheduleInvalid":"Неправильна структура розкладу","error.schemaUnsupported":"Версія даних не підтримується.","error.settingsInvalid":"Неправильні налаштування","error.slotInvalid":"Неприпустима позиція уроку","error.slotOccupied":"Тут уже є урок. Можна його замінити.","error.storageConcurrent":"Дані змінилися в іншому вікні. Закрийте редактор і повторіть дію після оновлення розкладу.","error.storageEmpty":"Немає збережених даних.","error.storageMalformed":"Пошкоджені або неправильні збережені дані.","error.storageObject":"Очікувався об’єкт із даними розкладу.","error.storagePrepare":"Не вдалося підготувати дані до збереження. {detail}","error.storageV0Field":"Поле версії 0 не підтримується.","error.storageV0Incomplete":"Неповні дані версії 0.","error.storageVersion":"Версія даних розкладу не підтримується.","error.storageWrite":"Зміну не збережено. Перевірте вільне місце та дозвіл браузера на зберігання даних.","error.subjectInvalid":"Невідомий предмет або стан","error.subjectRequired":"Виберіть предмет","error.themeInvalid":"Неприпустима тема","error.titleRequired":"Укажіть назву","error.unknownField":"Невідоме поле в даних","error.unknownOperation":"Невідома дія","error.versionInvalid":"Неправильна версія розкладу","error.weekdayInvalid":"Неправильний день тижня","secret.art":"Символьне мистецтво","secret.back":"До розкладу","secret.board":"Ігрове поле. Керування рухами пальця або стрілками","secret.box":"Сюрприз у коробці","secret.crab":"Краб","secret.dialog":"Сюрприз","secret.dino":"Динозавр","secret.octopus":"Восьминіг","secret.over":"Гру завершено","secret.paused":"Пауза · проведи пальцем, щоб продовжити","secret.ready":"Проведи пальцем, щоб почати · краї з’єднані","secret.retry":"Ще раз","secret.robot":"Робот","secret.score":"Рахунок","secret.snake":"Змійка","secret.toaster":"Тостер","secret.won":"Перемога!","settings.language":"Мова інтерфейсу","settings.language.ka":"ქართული","settings.language.ru":"Русский","settings.language.system":"Як у системі","settings.language.uk":"Українська","settings.theme":"Тема","settings.theme.dark":"Темна","settings.theme.light":"Світла","settings.theme.system":"Як у системі","stats.asOf":"Станом на {date}","stats.break.current":"Зараз канікули","stats.break.endUnknown":"Дата закінчення поки невідома","stats.break.generic":"Канікули","stats.break.interrupted":"На канікулах є заняття або заходи","stats.break.official":"Офіційно: {range}","stats.break.partial":"Не всі дні канікул підтверджено","stats.break.restSequence":"{interim}, потім {duration}","stats.break.return":"Знову до школи: {date}","stats.break.returnUnknown":"Поки невідомо, коли знову до школи","stats.break.unknown":"Дати канікул поки невідомі","stats.break.upcoming":"Найближчі канікули","stats.caption.lessons":"Уроки","stats.caption.past":"Позаду","stats.caption.remaining":"Попереду","stats.caption.schoolDays":"Навчальні дні","stats.caption.untilBreak":"До канікул","stats.caption.untilSummer":"До літніх канікул","stats.close":"Закрити статистику","stats.count.events.few":"{count} дні із заходами","stats.count.events.many":"{count} днів із заходами","stats.count.events.one":"{count} день із заходом","stats.count.holidays.few":"{count} свята","stats.count.holidays.many":"{count} свят","stats.count.holidays.one":"{count} свято","stats.count.lessonsPast.few":"{count} уроки позаду","stats.count.lessonsPast.many":"{count} уроків позаду","stats.count.lessonsPast.one":"{count} урок позаду","stats.count.lessonsTotal.few":"{count} уроки за рік","stats.count.lessonsTotal.many":"{count} уроків за рік","stats.count.lessonsTotal.one":"{count} урок за рік","stats.count.otherOff.few":"{count} інші дні без уроків","stats.count.otherOff.many":"{count} інших днів без уроків","stats.count.otherOff.one":"{count} інший день без уроків","stats.count.restDays.few":"{count} дні відпочинку","stats.count.restDays.many":"{count} днів відпочинку","stats.count.restDays.one":"{count} день відпочинку","stats.count.restRemaining.few":"Залишилося {count} дні відпочинку","stats.count.restRemaining.many":"Залишилося {count} днів відпочинку","stats.count.restRemaining.one":"Залишився {count} день відпочинку","stats.count.schoolDays.few":"{count} навчальні дні","stats.count.schoolDays.many":"{count} навчальних днів","stats.count.schoolDays.one":"{count} навчальний день","stats.count.schoolPast.few":"{count} навчальні дні позаду","stats.count.schoolPast.many":"{count} навчальних днів позаду","stats.count.schoolPast.one":"{count} навчальний день позаду","stats.count.schoolRemaining.few":"{count} навчальні дні попереду","stats.count.schoolRemaining.many":"{count} навчальних днів попереду","stats.count.schoolRemaining.one":"{count} навчальний день попереду","stats.count.untilBreak.few":"{count} навчальні дні до канікул","stats.count.untilBreak.many":"{count} навчальних днів до канікул","stats.count.untilBreak.one":"{count} навчальний день до канікул","stats.count.untilSummer.few":"До літа {count} навчальні дні","stats.count.untilSummer.many":"До літа {count} навчальних днів","stats.count.untilSummer.one":"До літа {count} навчальний день","stats.count.vacationDays.few":"{count} дні канікул","stats.count.vacationDays.many":"{count} днів канікул","stats.count.vacationDays.one":"{count} день канікул","stats.count.weekendPairs.few":"{count} пари вихідних","stats.count.weekendPairs.many":"{count} пар вихідних","stats.count.weekendPairs.one":"{count} пара вихідних","stats.count.weekends.few":"{count} вихідні","stats.count.weekends.many":"{count} вихідних","stats.count.weekends.one":"{count} вихідний","stats.legend.past":"Позаду","stats.legend.remaining":"Попереду","stats.legend.weekend":"Вихідний","stats.map.day":"{date}: {kind}","stats.map.dayFlags":"{date}: {kind}; {flags}","stats.map.event":"Захід","stats.map.holiday":"Свято","stats.map.other":"День без уроків","stats.map.overlap":"Свято під час канікул","stats.map.past":"Навчальний день позаду","stats.map.remaining":"Навчальний день попереду","stats.map.scheduledRest":"Уроки або захід у день відпочинку","stats.map.summary":"Навчальних днів позаду: {past}; попереду: {remaining}.","stats.map.title":"Календар навчального року","stats.map.today":"Сьогодні","stats.map.unknown":"Немає даних про день","stats.map.vacation":"Канікули","stats.map.weekend":"Звичайний вихідний","stats.open":"Статистика","stats.period.progress":"{percent}% шляху до канікул позаду","stats.progress.compact":"{percent}% позаду","stats.range.months":"{start} — {end}","stats.range.sameMonth":"{startDay}–{end}","stats.range.years":"{start} {startYear} — {end} {endYear}","stats.scheduleBasis":"За розкладом","stats.subject.title":"Уроки за предметами · минуло / усього","stats.subject.total":"{past} / {total}","stats.title":"Навчальний рік","stats.year.before":"Навчальний рік ще не почався","stats.year.completed":"Навчальний рік завершено","stats.year.halfEqual":"Половина навчального року позаду","stats.year.halfMore":"Більше половини навчального року позаду","stats.year.partial":"Не всі дати підтверджено. Враховано лише відомі дні.","stats.year.progress":"{percent}% навчального року позаду","stats.year.summer":"Літні канікули з {date}","stats.year.summerUnknown":"Початок літніх канікул поки невідомий","stats.year.unknown":"Календар навчального року поки невідомий","subject.art":"Мистецтво","subject.en":"English","subject.history":"Історія","subject.it":"Інформатика","subject.ka":"ქართული","subject.lit":"Література","subject.math":"Математика","subject.music":"Музика","subject.nature":"Природа","subject.ru":"Русский","timer.departure":"до виходу","timer.departure_at":"Вихід о {time}","timer.event_at":"Початок о {time}","timer.event_start":"до початку","timer.first_lesson":"до першого уроку","timer.leave":"Час виходу · {time}","timer.lesson_end":"до кінця уроку","timer.next_lesson":"до наступного уроку: {subject}","timer.next_school_date":"Заняття {date}","timer.prepare":"Підготовка до занять {date}","timer.tomorrow":"Завтра до школи","timer.uncertain_calendar":"Дату наступних занять не підтверджено","timer.uncertain_time":"Час уроків невідомий","timer.uncertain_today":"Розклад не підтверджено","timer.vacation_days":"до школи","unit.day.few":"дні","unit.day.many":"днів","unit.day.one":"день","unit.hour.few":"години","unit.hour.many":"годин","unit.hour.one":"година","unit.minute.few":"хвилини","unit.minute.many":"хвилин","unit.minute.one":"хвилина","warning.storageUnavailable":"Не вдалося отримати доступ до збережених даних. Показано початковий розклад. Зміни можуть не зберегтися.","warning.storageUnreadable":"Відкрито базовий розклад: не вдалося прочитати збережені дані.","error.storageLockUnavailable":"Безпечне збереження недоступне. Відкрийте розклад в актуальному браузері.","app.saving":"Збереження…"}};
   const statsSchema = {"stats.title":{"params":{},"plural":false},"stats.open":{"params":{},"plural":false},"stats.close":{"params":{},"plural":false},"stats.asOf":{"params":{"date":"text"},"plural":false},"stats.scheduleBasis":{"params":{},"plural":false},"stats.break.generic":{"params":{},"plural":false},"stats.break.upcoming":{"params":{},"plural":false},"stats.break.current":{"params":{},"plural":false},"stats.break.unknown":{"params":{},"plural":false},"stats.break.endUnknown":{"params":{},"plural":false},"stats.break.return":{"params":{"date":"text"},"plural":false},"stats.break.returnUnknown":{"params":{},"plural":false},"stats.break.interrupted":{"params":{},"plural":false},"stats.break.partial":{"params":{},"plural":false},"stats.year.completed":{"params":{},"plural":false},"stats.year.before":{"params":{},"plural":false},"stats.year.unknown":{"params":{},"plural":false},"stats.year.partial":{"params":{},"plural":false},"stats.year.summer":{"params":{"date":"text"},"plural":false},"stats.year.summerUnknown":{"params":{},"plural":false},"stats.year.progress":{"params":{"percent":"integer"},"plural":false},"stats.period.progress":{"params":{"percent":"integer"},"plural":false},"stats.year.halfEqual":{"params":{},"plural":false},"stats.year.halfMore":{"params":{},"plural":false},"stats.subject.title":{"params":{},"plural":false},"stats.subject.total":{"params":{"past":"integer","total":"integer"},"plural":false},"stats.map.title":{"params":{},"plural":false},"stats.map.summary":{"params":{"past":"integer","remaining":"integer"},"plural":false},"stats.map.past":{"params":{},"plural":false},"stats.map.remaining":{"params":{},"plural":false},"stats.map.weekend":{"params":{},"plural":false},"stats.map.holiday":{"params":{},"plural":false},"stats.map.vacation":{"params":{},"plural":false},"stats.map.today":{"params":{},"plural":false},"stats.map.other":{"params":{},"plural":false},"stats.map.event":{"params":{},"plural":false},"stats.map.unknown":{"params":{},"plural":false},"stats.map.overlap":{"params":{},"plural":false},"stats.map.scheduledRest":{"params":{},"plural":false},"stats.map.day":{"params":{"date":"text","kind":"text"},"plural":false},"stats.map.dayFlags":{"params":{"date":"text","kind":"text","flags":"text"},"plural":false},"stats.range.sameMonth":{"params":{"startDay":"integer","end":"text"},"plural":false},"stats.range.months":{"params":{"start":"text","end":"text"},"plural":false},"stats.range.years":{"params":{"start":"text","end":"text","startYear":"integer","endYear":"integer"},"plural":false},"stats.count.schoolRemaining":{"params":{"count":"integer"},"plural":true},"stats.count.schoolPast":{"params":{"count":"integer"},"plural":true},"stats.count.untilBreak":{"params":{"count":"integer"},"plural":true},"stats.count.untilSummer":{"params":{"count":"integer"},"plural":true},"stats.count.weekends":{"params":{"count":"integer"},"plural":true},"stats.count.weekendPairs":{"params":{"count":"integer"},"plural":true},"stats.count.holidays":{"params":{"count":"integer"},"plural":true},"stats.count.otherOff":{"params":{"count":"integer"},"plural":true},"stats.count.events":{"params":{"count":"integer"},"plural":true},"stats.count.vacationDays":{"params":{"count":"integer"},"plural":true},"stats.count.restRemaining":{"params":{"count":"integer"},"plural":true},"stats.count.lessonsPast":{"params":{"count":"integer"},"plural":true},"stats.count.lessonsTotal":{"params":{"count":"integer"},"plural":true},"stats.count.restDays":{"params":{"count":"integer"},"plural":true},"stats.caption.schoolDays":{"params":{},"plural":false},"stats.caption.past":{"params":{},"plural":false},"stats.caption.remaining":{"params":{},"plural":false},"stats.caption.untilBreak":{"params":{},"plural":false},"stats.caption.untilSummer":{"params":{},"plural":false},"stats.caption.lessons":{"params":{},"plural":false},"stats.count.schoolDays":{"params":{"count":"integer"},"plural":true},"stats.break.restSequence":{"params":{"interim":"text","duration":"text"},"plural":false},"stats.progress.compact":{"params":{"percent":"integer"},"plural":false},"stats.break.official":{"params":{"range":"text"},"plural":false},"stats.legend.past":{"params":{},"plural":false},"stats.legend.remaining":{"params":{},"plural":false},"stats.legend.weekend":{"params":{},"plural":false}};
   const subjectIds=Object.freeze(['en','ru','ka','math','it','history','nature','art','music','lit']);
   const available=Object.freeze(Object.keys(catalogs));
@@ -3631,16 +3661,11 @@ if (typeof module!=='undefined'&&module.exports) module.exports=Model;
 if (typeof window!=='undefined') window.Model=Model;
 
 ;
-/* One validated JSON document per transaction, including multi-day edits. */
-(function (scope) {
+/* ENG02-R2: one transactional document; legacy localStorage is import-only. */
+(function(scope){
   'use strict';
-
-  const key = 'school-schedule.personal.v1';
-
-  function create(getStorage, getModel) {
-    let observed;
-    let loaded = false;
-
+  const key='school-schedule.personal.v1', dbName='raspison.personal.v2', table='document';
+  function create(getStorage,getModel,getDB=()=>scope.indexedDB){
     function parse(raw) {
       if (typeof raw !== 'string' || !raw.trim()) throw Locale.error('error.storageEmpty');
       let state;
@@ -3670,52 +3695,64 @@ if (typeof window!=='undefined') window.Model=Model;
       return {...getModel().defaults(), ...state};
     }
 
-    function load() {
-      let storage;
-      loaded = false;
-      observed = undefined;
-      try {
-        storage = getStorage();
-        observed = storage.getItem(key);
-        loaded = true;
-      } catch {
-        return {state: getModel().defaults(), warning: 'warning.storageUnavailable'};
-      }
-      if (observed === null) return {state: getModel().defaults(), warning: ''};
-      try { return {state: parse(observed), warning: ''}; }
-      catch { return {state: getModel().defaults(), warning: 'warning.storageUnreadable'}; }
+    let opening;
+    function decode(record){
+      if(!record||!Number.isSafeInteger(record.rev)||record.rev<0||!(record.raw===null||typeof record.raw==='string'))throw Locale.error('error.storageMalformed');
+      let state,warning='';
+      try{state=record.raw===null?getModel().defaults():parse(record.raw);}
+      catch{state=getModel().defaults();warning='warning.storageUnreadable';}
+      return {state,warning,rev:record.rev};
     }
-
-    function save(state) {
-      getModel().validate(state);
-      let storage, current, serialized;
-      try {
-        serialized = JSON.stringify(state);
-        // Validate the actual wire representation as well.
-        parse(serialized);
-        storage = getStorage();
-        current = storage.getItem(key);
-      } catch (error) {
-        throw Object.assign(Locale.error('error.storagePrepare'),{cause:error});
-      }
-      if ((!loaded && current !== null) || (loaded && current !== observed)) {
-        throw Locale.error('error.storageConcurrent');
-      }
-      try {
-        storage.setItem(key, serialized);
-      } catch {
-        throw Locale.error('error.storageWrite');
-      }
-      observed = serialized;
-      loaded = true;
-      return true;
+    function connect(){
+      if(opening)return opening;
+      opening=new Promise((resolve,reject)=>{
+        const req=getDB().open(dbName,1);let abandoned=false;
+        req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(table))req.result.createObjectStore(table);};
+        req.onblocked=()=>{abandoned=true;reject(Locale.error('error.storageLockUnavailable'));};
+        req.onerror=()=>reject(req.error);
+        req.onsuccess=()=>{const db=req.result;if(abandoned){db.close();return;}db.onversionchange=()=>{db.close();opening=null;};resolve(db);};
+      }).catch(error=>{opening=null;throw error?.code&&typeof error.code==='string'?error:Locale.error('error.storageLockUnavailable');});
+      return opening;
     }
-    return {load, save, key};
+    // All reads, initialization and mutations use the same store. No async work
+    // inside a transaction callback: the read/validate/write stays atomic.
+    async function transact(operation,write=false,initialize=false){
+      const db=await connect();
+      return new Promise((resolve,reject)=>{
+        let tx,out,failure;
+        try{tx=db.transaction(table,write?'readwrite':'readonly');}
+        catch(error){opening=null;reject(Locale.error('error.storageLockUnavailable'));return;}
+        tx.oncomplete=()=>resolve(out);
+        tx.onabort=()=>reject(failure||Locale.error('error.storageWrite'));
+        const st=tx.objectStore(table),req=st.get(key);
+        req.onsuccess=()=>{try{
+          let record=req.result;
+          if(record===undefined){
+            if(!initialize)throw Locale.error('error.storageLockUnavailable');
+            // Import exactly once, under the same exclusive transaction as initialization.
+            let raw=null;try{raw=getStorage().getItem(key);}catch{/* Legacy storage is optional before launch. */}
+            record={rev:0,raw};st.put(record,key);
+          }
+          const current=decode(record);
+          if(!operation){out=current;return;}
+          const next=operation(current);
+          getModel().validate(next);
+          const raw=JSON.stringify(next);parse(raw);
+          const rev=current.rev+1;if(!Number.isSafeInteger(rev))throw Locale.error('error.storageWrite');
+          st.put({rev,raw},key);out={state:next,rev,warning:''};
+        }catch(error){failure=error;tx.abort();}};
+      });
+    }
+    async function load(){
+      try{return await transact(null,true,true);}
+      catch{let state=getModel().defaults();try{const raw=getStorage().getItem(key);if(raw!==null)state=parse(raw);}catch{}return {state,rev:null,warning:'warning.storageUnavailable'};}
+    }
+    function read(){return transact(null,false);}
+    function update(operation){return transact(operation,true);}
+    return {load,read,update,key};
   }
-
-  const api = create(() => scope.localStorage, () => Model);
-  scope.ScheduleStorage = api;
-  if (typeof module !== 'undefined' && module.exports) module.exports = {create, key};
+  scope.ScheduleStorage=create(()=>scope.localStorage,()=>Model);
+  if(typeof module!=='undefined'&&module.exports)module.exports={create,key,dbName,table};
 })(globalThis);
 
 ;
@@ -3746,7 +3783,8 @@ globalThis.Editor = (() => {
     const b = el('button', cls, text);
     b.type = 'button';
     b.addEventListener('click', () => {
-      try { run(); } catch (e) { fail(e); }
+      if(app?.isSaving())return;
+      try { Promise.resolve(run()).catch(fail); } catch (e) { fail(e); }
     });
     return b;
   }
@@ -3786,6 +3824,7 @@ globalThis.Editor = (() => {
         e.preventDefault(); (e.shiftKey?last:first).focus();
       }
     });
+    dialog.addEventListener('cancel', e=>{if(app.isSaving())e.preventDefault();});
     dialog.addEventListener('close', () => {
       if (dialog.open) return;
       registerGesture?.abort();registerGesture=null;confirmationDrafts.clear();
@@ -3794,7 +3833,7 @@ globalThis.Editor = (() => {
       opener=openerKey=null;
     });
   }
-  function cancel() { if (dialog?.open) dialog.close(); }
+  function cancel() { if (dialog?.open&&!app.isSaving()) dialog.close(); }
   function screen(title, back) {
     registerGesture?.abort();registerGesture=null;
     if (!dialog.open) {
@@ -3803,7 +3842,7 @@ globalThis.Editor = (() => {
       openerKey = app.focusKey(opener);
     }
     backButton.hidden = !back;
-    backButton.onclick = back || null;
+    backButton.onclick = back ? ()=>{if(!app.isSaving())back();} : null;
     delete dialog.dataset.st;
     dialog.removeAttribute('lang');
     heading.textContent = title;
@@ -3842,9 +3881,18 @@ globalThis.Editor = (() => {
     row.append(button(Locale.t('editor.cancel'), cancel), button(label, callback, 'ed-primary'));
     body.append(row);
   }
-  function apply(next, message = Locale.t('editor.saved')) {
-    if (app.commit(next, message) === false) throw Locale.error('error.editorSave');
-    cancel();
+  async function apply(next, message = Locale.t('editor.saved')) {
+    if(app.isSaving())return;
+    const focus=document.activeElement;
+    const controls=[...dialog.querySelectorAll('button,input,select,textarea')].filter(el=>!el.disabled);
+    for(const el of controls)el.disabled=true;
+    dialog.setAttribute('aria-busy','true');
+    let ok=false;
+    try { ok=await app.commit(next,message); }
+    catch(e){fail(e);}
+    finally { for(const el of controls)el.disabled=false;dialog.removeAttribute('aria-busy'); }
+    if(ok)cancel();
+    else {if(dialog.open){focus?.focus({preventScroll:true});fail(app.getSaveError()||Locale.error('error.editorSave'));}}
   }
   function scopePicker(onceLabel = Locale.t('editor.scopeOnce'), initial = 'once') {
     const wrapper = el('fieldset', 'ed-scope');
@@ -4182,7 +4230,7 @@ globalThis.Editor = (() => {
       const l=c?.parentElement?.getBoundingClientRect();
       return [r.width,r.height,l?.width,win.innerWidth,win.innerHeight,
         win.getComputedStyle(doc.documentElement).fontSize,
-        c&&win.getComputedStyle(c).getPropertyValue('--lc-layout')].join('|');
+        c&&win.getComputedStyle(c).getPropertyValue('--lc-layout'),c&&win.getComputedStyle(c).getPropertyValue('--lc-side-width'),c&&win.getComputedStyle(c).getPropertyValue('--number')].join('|');
     }
     function geometryValid(g){return g.origin.zone.isConnected&&g.geometry===geometry(g);}
     function projectionFits(n){
@@ -4313,11 +4361,11 @@ globalThis.Editor = (() => {
 
 ;
 /* The DOM presents resolved days. All calendar and scheduling decisions live in Model. */
-(() => {
+(async () => {
   'use strict';
   const root = document.getElementById('app');
-  const loaded = ScheduleStorage.load();
-  let state = loaded.state;
+  const loaded = await ScheduleStorage.load();
+  let state = loaded.state, revision=loaded.rev;
   Theme.set(state.preferences.theme||'system');
   Locale.apply(state.preferences.locale,state.preferences.register);
   let warningKey=loaded.warning||null,warningError=null;
@@ -4325,6 +4373,9 @@ globalThis.Editor = (() => {
   let selected = null, selection = 'auto', scheduleView = 'day', preparationDate = null, timer, toastTimer;
   let clock, renderedClock, dragging = false, pointerActive = false, pending = false;
   let statsContext=null,editMode=false,editDirty=false;
+  let commitBusy=false,saveError=null,externalPending=false,syncingState=false;
+  const operations=[];let draining=false, syncScheduled=false,pointerSettling=false,pointerEpoch=0;
+  let channel=null;try{channel=new BroadcastChannel('raspison.personal.v2');}catch{}
   const landscape = matchMedia('(orientation: landscape)');
   // OR01: screen orientation is independent of the viewport (keyboard, chrome, resize).
   // No device-motion permissions, UA sniffing, polling or viewport-based mode changes.
@@ -4380,15 +4431,31 @@ globalThis.Editor = (() => {
     clearTimeout(toastTimer); notice.classList.toggle('sr-only',!visible); notice.textContent=text;
     toastTimer=setTimeout(()=>{notice.textContent=''},5500);
   }
-  function commit(nextState, message) {
-    // The persistence boundary determines success; presentation cannot undo a committed write.
-    try {ScheduleStorage.save(nextState)}
-    catch(error) {
-      warningKey=null;warningError=error;warning=Locale.errorText(error);
-      try {refresh()} catch(viewError) {console.error(viewError)}
-      try {announce(warning)} catch(viewError) {console.error(viewError)}
-      return false;
-    }
+  // One coordinator: admitted readiness intents are FIFO; editor snapshots are CAS.
+  // No speculative writes, no silent suppression of independent taps.
+  function applyBusy(){
+    root.setAttribute('aria-busy',String(commitBusy));
+    for(const b of root.querySelectorAll('button[data-save-disabled]'))if(!commitBusy){b.disabled=false;delete b.dataset.saveDisabled;}
+    if(commitBusy)for(const b of root.querySelectorAll('button:not(.prepare-toggle):not(:disabled)')){b.disabled=true;b.dataset.saveDisabled='';}
+  }
+  function enqueue(operation,message){
+    return new Promise(resolve=>{operations.push({operation,message,resolve});
+      if(!draining)void drain();});
+  }
+  function commit(nextState,message){
+    const expected=revision;
+    return enqueue(current=>{
+      if(expected===null)throw Locale.error('error.storageLockUnavailable');
+      if(current.rev!==expected)throw Locale.error('error.storageConcurrent');
+      return nextState;
+    },message);
+  }
+  function requestCommittedRender(){
+    if(pointerActive||pointerSettling||dragging||inactive()){renderedClock=null;pending=true;return;}
+    refresh();
+  }
+  function publishCommit(result,message){
+    const nextState=result.state;revision=result.rev;
     const themeOnly=!warning && nextState.preferences.departureTime===state.preferences.departureTime && (nextState.preferences.numbering||'school')===(state.preferences.numbering||'school') && (nextState.preferences.locale||'system')===(state.preferences.locale||'system') && nextState.preferences.register===state.preferences.register && nextState.preferences.theme!==state.preferences.theme && ['scheduleVersions','dateOverrides','readiness','bells'].every(k=>nextState[k]===state[k]);
     // An explicit schedule edit owns the selected object until the child navigates.
     // Automatic time context remains unchanged; don't jump away from the result of an edit.
@@ -4398,7 +4465,7 @@ globalThis.Editor = (() => {
     }
     const previousLanguage=Locale.current,previousRegister=Locale.school;state=nextState; Theme.set(state.preferences.theme||'system'); Locale.apply(state.preferences.locale,state.preferences.register); warning=null;warningKey=null;warningError=null;
     if(previousLanguage!==Locale.current&&message)message=Locale.t('editor.settingsSaved');
-    try {if(!themeOnly||previousLanguage!==Locale.current||previousRegister!==Locale.school)refresh()}
+    try {if(!themeOnly||previousLanguage!==Locale.current||previousRegister!==Locale.school)requestCommittedRender()}
     catch(error) {
       warningKey='app.renderError';warning=Locale.t(warningKey);
       console.error(error);
@@ -4408,8 +4475,54 @@ globalThis.Editor = (() => {
     if(message) {try {announce(message,false)} catch(error) {console.error(error)}}
     return true;
   }
+  async function drain(){
+    draining=true;commitBusy=true;applyBusy();const waitText=Locale.t('app.saving');announce(waitText,false);const busyTimer=setTimeout(()=>{if(commitBusy&&notice.textContent===waitText)notice.classList.remove('sr-only');},250);
+    try{
+      while(operations.length){
+        const job=operations.shift();let ok=false;saveError=null;
+        try{
+          const result=await ScheduleStorage.update(job.operation);
+          // Persistence is authoritative even if the renderer subsequently throws.
+          ok=true;try{channel?.postMessage({changed:true});}catch{}
+          try{publishCommit(result,job.message);}catch(error){console.error(error);state=result.state;revision=result.rev;}
+        }catch(error){
+          saveError=error;warningKey=null;warningError=error;warning=Locale.errorText(error);
+          if(error?.code==='error.storageConcurrent')externalPending=true;
+          if(!document.querySelector('dialog[open]'))try{requestCommittedRender();}catch(viewError){console.error(viewError);}
+          announce(warning);
+        }
+        // Resolve editor promise only after busy status is updated (Cancel uses it).
+        if(!operations.length){commitBusy=false;applyBusy();if(ok&&!job.message&&notice.textContent===Locale.t('app.saving'))notice.textContent='';}
+        job.resolve(ok);
+      }
+    }finally{clearTimeout(busyTimer);draining=false;commitBusy=false;applyBusy();if(notice.textContent===waitText)notice.textContent='';if(externalPending)scheduleSync();}
+  }
+  function ownsPresentation(){return commitBusy||inactive()||pointerActive||pointerSettling||dragging||editMode||!!document.querySelector('dialog[open]:not(#year-statistics)');}
+  function scheduleSync(){
+    if(!externalPending||syncScheduled||syncingState||ownsPresentation())return;
+    syncScheduled=true;queueMicrotask(()=>{syncScheduled=false;void reconcileRead();});
+  }
+  function reconcileExternal(){externalPending=true;scheduleSync();}
+  async function reconcileRead(){
+    if(syncingState||ownsPresentation())return;
+    syncingState=true;externalPending=false;let failed=false;
+    try{
+      const remote=await ScheduleStorage.read();
+      // Recheck after the asynchronous read: a draft or newer commit may have started.
+      if(ownsPresentation()){externalPending=true;return;}
+      if(revision!==null&&remote.rev<=revision)return;
+      state=remote.state;revision=remote.rev;warningKey=remote.warning||null;warningError=null;
+      Theme.set(state.preferences.theme||'system');Locale.apply(state.preferences.locale,state.preferences.register);
+      warning=warningKey?Locale.t(warningKey):null;
+      const ctx=Model.context(state,CALENDAR,now());
+      if(preparing()&&!canPrepare(resolved(selected),ctx))preparationDate=null;
+      refresh({restoreSelection:selection==='manual'||preparing()});
+    }catch(error){failed=true;externalPending=true;}
+    finally{syncingState=false;if(!failed&&externalPending)scheduleSync();}
+  }
+  if(channel)channel.onmessage=()=>reconcileExternal();
   function choose(date) {
-    if(statsContext)return;
+    if(statsContext||commitBusy)return;
     if(date!==selected){editMode=false;preparationDate=null;selected=date;selection=date===clock.relevantDate?'auto':'manual';}refresh();
   }
   function now() {return typeof window.SCHEDULE_CLOCK==='function'?window.SCHEDULE_CLOCK():new Date()}
@@ -4593,7 +4706,7 @@ globalThis.Editor = (() => {
     // The detached ghost cannot inherit container-query properties from its list.
     if(cls==='drag-ghost'){
       const style=getComputedStyle(source);
-      for(const prop of ['--lc-layout','--lc-gap','--lc-inline-show','--lc-stack-show','--lc-static-show','--lc-side-width','--lc-side-inset','--lc-side-columns','--lc-stack-end-space'])n.style.setProperty(prop,style.getPropertyValue(prop));
+      for(const prop of ['--lc-layout','--lc-gap','--lc-inline-show','--lc-stack-show','--lc-static-show','--lc-side-width','--lc-side-inset','--lc-side-columns','--lc-stack-end-space','--lc-handle-width','--number','--dg-lesson-day-time-width'])n.style.setProperty(prop,style.getPropertyValue(prop));
     }
     return n;
   }
@@ -4687,21 +4800,50 @@ globalThis.Editor = (() => {
       if(n && n.tabIndex>=0 && !n.disabled && n.getAttribute('aria-disabled')!=='true' && n.getClientRects().length){n.focus({preventScroll:true});if(document.activeElement===n)return;}
     }
   }
+  function intrinsicWidth(el,word=false){
+    el.classList.add('intrinsic-measure');if(word)el.classList.add('intrinsic-measure-word');
+    const width=el.getBoundingClientRect().width;
+    el.classList.remove('intrinsic-measure','intrinsic-measure-word');return width;
+  }
+  function layoutNavigation(){
+    const nav=root.querySelector('.day-nav');if(!nav)return;
+    let required=44;
+    for(const b of nav.querySelectorAll('button')){
+      const c=getComputedStyle(b), chrome=['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'].reduce((n,k)=>n+(parseFloat(c[k])||0),0);
+      for(const el of b.querySelectorAll('.abbr,.date-number,.date-month'))required=Math.max(required,intrinsicWidth(el)+chrome);
+    }
+    const gap=parseFloat(getComputedStyle(nav).columnGap)||0,n=nav.querySelectorAll('button').length;
+    const capacity=Math.max(1,Math.floor((nav.clientWidth+gap+.01)/(Math.ceil(required)+gap)));
+    // Balance the rows: 4+3 instead of an isolated seventh weekday when 6 fit.
+    const columns=Math.max(1,Math.ceil(n/Math.ceil(n/Math.min(n,capacity))));
+    nav.style.setProperty('--nav-columns',String(columns));
+  }
+  function layoutSubjectPairs(){
+    const grid=statsBody.querySelector('.ys-subject-grid');if(!grid)return;
+    delete grid.dataset.pairs;let required=0;
+    for(const pair of grid.querySelectorAll('.ys-subject')){
+      const c=getComputedStyle(pair),gap=parseFloat(c.columnGap)||0;
+      required=Math.max(required,intrinsicWidth(pair.querySelector('.ys-subject-name'),true)+intrinsicWidth(pair.querySelector('.ys-subject-value'))+gap);
+    }
+    grid.style.setProperty('--pair-min',Math.ceil(required)+'px');
+    if(required>grid.clientWidth+.5)grid.dataset.pairs='stacked';
+  }
   function layoutDayCards(){
-    const list=root.querySelector('[data-view=day]>.lesson-list');if(!list||preparing())return;
+    const list=root.querySelector('[data-view=day]>.lesson-list');if(!list)return;
+    const range=document.createRange();let number=0;
+    for(const el of list.querySelectorAll('.slot-number')){if(!el.getClientRects().length)continue;range.selectNodeContents(el);number=Math.max(number,range.getBoundingClientRect().width);}
+    list.style.setProperty('--number',Math.max(Design.number('lesson.day.number.width'),Math.ceil(number+2*Design.number('lesson.day.gap')))+'px');
+    if(preparing())return;
     list.removeAttribute('data-layout');
-    const rows=[...list.querySelectorAll('.day-lesson')];
-    // Measure actual glyphs including fallback fonts. No font reduction, shared decision.
-    const tooNarrow=rows.some(card=>{const title=card.querySelector('.slot-title'),bell=card.querySelector('.bell-inline');
-      if(!title)return false;
-      const r=document.createRange();r.selectNodeContents(title);const rects=[...r.getClientRects()];
-      const side=bell?.closest('.lesson-side');
-      if(!side||!side.clientWidth)return rects.length>1;
-      const cs=getComputedStyle(side), tracks=cs.gridTemplateColumns.split(' ');
-      const available=parseFloat(tracks[1]);
-      const bellRange=document.createRange();bellRange.selectNodeContents(bell);
-      return rects.length>1 || bellRange.getBoundingClientRect().width>Math.min(available,side.clientWidth-parseFloat(cs.paddingRight)-parseFloat(cs.paddingLeft)-parseFloat(tracks[0]))+.5;
-    });if(tooNarrow)list.dataset.layout='stacked';
+    let reserve=0;
+    for(const bell of list.querySelectorAll('.bell-inline')){range.selectNodeContents(bell);reserve=Math.max(reserve,range.getBoundingClientRect().width);}
+    list.style.setProperty('--dg-lesson-day-time-width',Math.ceil(reserve)+'px');
+    const titles=[...list.querySelectorAll('.day-lesson .slot-title')];
+    const widths=titles.map(title=>{const shell=title.closest('.slot-text'),c=getComputedStyle(shell);return shell.clientWidth-(parseFloat(c.paddingLeft)||0)-(parseFloat(c.paddingRight)||0);});
+    list.classList.add('day-measure');
+    const fits=titles.every((title,i)=>title.getBoundingClientRect().width<=widths[i]+.5);
+    list.classList.remove('day-measure');
+    if(!fits)list.dataset.layout='stacked';
   }
   function refresh({restoreSelection=false}={}) {
     if(statsContext){updateStatistics();return;}
@@ -4715,11 +4857,10 @@ globalThis.Editor = (() => {
     if(view()==='day')body.append(navDays(days),jumps(),dayToolbar(resolved(selected),days),dayContent(resolved(selected)));
     else body.append(weekContent(days),jumps());
     children.push(body);if(view()==="day"&&!preparing()&&!editMode){const footer=window.RaspisonDelivery?.footer();if(footer)children.push(footer);}
-    root.replaceChildren(...children);layoutDayCards();
+    root.replaceChildren(...children);layoutNow();applyBusy();
     if(key) restoreLogicalFocus(key);
-    if(view()==='week'&&landscape.matches)layoutWeek();
     syncTemporalSurface();
-    renderedClock=clock;
+    renderedClock=clock;scheduleSync();
   }
   // Only the minute-driven path may reuse the DOM. Edits, navigation and explicit
   // refreshes still rebuild it. Structural time boundaries use the same renderer.
@@ -4741,15 +4882,52 @@ globalThis.Editor = (() => {
       const focused=current.contains(document.activeElement)?focusKey(document.activeElement):null;
       current.replaceChildren(...updated.childNodes);
       if(focused)restoreLogicalFocus(focused);
-      if(grid && grid.getBoundingClientRect().top!==top)layoutWeek();
+      if(grid && grid.getBoundingClientRect().top!==top)layoutNow();
     }
     syncTemporalSurface();
     renderedClock=clock;
   }
   // Shared lesson rows; the height budget follows actual screen insets.
+  // One topology decision from real min-content requirements and available tracks.
   function layoutWeek(){
-    const grid=root.querySelector('.week-grid');if(!grid||!landscape.matches)return;
+    const grid=root.querySelector('.week-grid');if(!grid)return;
     const cols=[...grid.querySelectorAll('.week-col')];
+    grid.classList.remove('week-grouped','week-matrix','v04-shared','v05-fallback');
+    grid.style.gridTemplateRows='';grid.style.removeProperty('--week-group-columns');
+    for(const col of cols){
+      col.querySelector('.week-heading-button').style.minHeight='';
+      const list=col.querySelector('.lesson-list');list.style.gridTemplateRows='';
+      for(const item of list.children)item.style.gridRow='';
+    }
+    function contentFits(){
+      const items=[...grid.querySelectorAll('.slot-title,.week-heading-button .abbr,.week-heading-button .date-number,.week-heading-button .date-month,.week-heading-button .week-range,.non-school')];
+      const widths=items.map(el=>{
+        if(el.matches('.slot-title'))return el.closest('.slot-text').getBoundingClientRect().width;
+        if(el.matches('.non-school'))return el.getBoundingClientRect().width;
+        const h=el.closest('.week-heading-button'),c=getComputedStyle(h);
+        return h.clientWidth-(parseFloat(c.paddingLeft)||0)-(parseFloat(c.paddingRight)||0);
+      });
+      grid.classList.add('week-measure');
+      const fits=items.every((el,i)=>el.getBoundingClientRect().width<=widths[i]+.5);
+      grid.classList.remove('week-measure');return fits;
+    }
+    // Preserve the established portrait overview at ordinary sizes. A wide portrait
+    // container can still use a complete matrix when its actual day tracks fit.
+    grid.classList.add('week-matrix');
+    const matrixFits=contentFits()&&cols.every(col=>{
+      const heading=col.querySelector('.week-heading-button');
+      return heading.scrollWidth<=heading.clientWidth+1&&
+        [...heading.querySelectorAll('.abbr,.date-number,.date-month,.week-range')].every(el=>{
+          const r=document.createRange();r.selectNodeContents(el);const b=r.getBoundingClientRect(),h=heading.getBoundingClientRect();
+          return b.left>=h.left-.5&&b.right<=h.right+.5;
+        })&&[...col.querySelectorAll('.non-school')].every(el=>el.scrollWidth<=el.clientWidth+1);
+    });
+    if(!matrixFits){
+      grid.classList.remove('week-matrix');grid.classList.add('week-grouped');
+      grid.style.setProperty('--week-group-columns','2');
+      if(!contentFits())grid.style.setProperty('--week-group-columns','1');
+      return;
+    }
     const slots=[...new Set([...grid.querySelectorAll('.slot')].map(x=>+x.dataset.slot))].sort((a,b)=>a-b);
     const extra=cols.some(c=>c.querySelector('.non-school')&&c.querySelector('.slot'));
     const n=Math.max(1,slots.length)+(extra?1:0),gap=n>=Design.number('week.dense-threshold')?Design.number('week.row-gap.dense'):Design.number('week.row-gap.normal');
@@ -4772,7 +4950,7 @@ globalThis.Editor = (() => {
     const bottom=parseFloat(getComputedStyle(root).paddingBottom)||0;
     const padding=parseFloat(getComputedStyle(body).paddingBottom)||0;
     let after=0;for(let e=grid.nextElementSibling;e;e=e.nextElementSibling){const c=getComputedStyle(e);if(c.display!=='none')after+=e.getBoundingClientRect().height+(parseFloat(c.marginTop)||0)+(parseFloat(c.marginBottom)||0);}
-    const room=innerHeight-grid.getBoundingClientRect().top-head-bottom-padding-after-n*gap;
+    const room=innerHeight-(grid.getBoundingClientRect().top+window.scrollY)-head-bottom-padding-after-n*gap;
     const row=Math.max(Design.number('week.row.min'),Math.min(Design.number('week.row.max'),Math.floor(room/n)));
     grid.style.setProperty('--week-row',row+'px');
     if(supported)grid.style.gridTemplateRows=`auto repeat(${n},minmax(${row}px,auto))`;
@@ -4795,17 +4973,68 @@ globalThis.Editor = (() => {
       for(const col of cols)col.querySelector('.lesson-list').style.gridTemplateRows=heights.map(h=>h+'px').join(' ');
     }
   }
-  let layoutRAF=0, layoutDirty=false, pageSuspended=false;
+  let layoutRAF=0, layoutDirty=false, pageSuspended=false, layoutObserver;
   function inactive(){return pageSuspended||document.hidden;}
+  // One input invalidation path. Geometry writes are synchronous and consumed,
+  // so the observer cannot recursively invalidate its own output.
+  function layoutNow(){
+    if(layoutRAF){cancelAnimationFrame(layoutRAF);layoutRAF=0;}
+    if(!inactive())layoutDirty=false;
+    try{if(statsContext)layoutStatistics();else {layoutWeek();layoutDayCards();layoutNavigation();}}
+    finally{layoutObserver?.takeRecords();}
+  }
   function requestWeekLayout(){
     layoutDirty=true;
-    cancelAnimationFrame(layoutRAF);layoutRAF=0;
-    if(!inactive())layoutRAF=requestAnimationFrame(()=>{layoutRAF=0;layoutDirty=false;layoutWeek();layoutDayCards();if(statsContext)renderStatistics(statsContext.snapshot)});
+    if(!layoutRAF&&!inactive())layoutRAF=requestAnimationFrame(()=>{
+      layoutRAF=0;layoutDirty=false;layoutNow();
+    });
   }
   window.addEventListener('resize',requestWeekLayout,{passive:true});
   document.fonts?.ready.then(requestWeekLayout);
+  document.fonts?.addEventListener?.('loadingdone',requestWeekLayout);
+  if(window.MutationObserver){
+    layoutObserver=new MutationObserver(records=>{
+      if(records.some(m=>{
+        const el=m.target.nodeType===1?m.target:m.target.parentElement;
+        if(!el||el.closest('.drag-slot-preview,.drag-ghost'))return false;
+        if(el===document.documentElement||document.head.contains(el))return true;
+        if(m.type==='attributes'){
+          if(m.attributeName==='class'){
+            const semantic=s=>(s||'').split(/\s+/).filter(x=>x&&!['targets-open','schedule-dragging','schedule-armed','schedule-drag-source','schedule-drag-target'].includes(x)).sort().join(' ');
+            return semantic(m.oldValue)!==semantic(el.getAttribute('class'));
+          }
+          // Clock paint changes are not typography/geometry inputs.
+          if(el.matches('.slot')&&m.attributeName==='style'){
+            const withoutProgress=s=>(s||'').replace(/--ts-progress\s*:[^;]*(?:;|$)/g,'').trim();
+            if(withoutProgress(m.oldValue)===withoutProgress(el.getAttribute('style')))return false;
+          }
+          return true;
+        }
+        // Ignore the inert projection nodes created by active gestures.
+        if(m.type==='childList'&&[...m.addedNodes,...m.removedNodes].length&&[...m.addedNodes,...m.removedNodes].every(n=>n.nodeType===1&&n.matches('.drag-slot-preview,.drag-ghost')))return false;
+        // Minute-by-minute operational text is not an input of track sizing.
+        if(el.closest('.operational,.preparation-heading,.feedback'))return false;
+        return true;
+      }))requestWeekLayout();
+    });
+    const options={subtree:true,childList:true,characterData:true,attributes:true,attributeOldValue:true,attributeFilter:['style','class','lang']};
+    layoutObserver.observe(root,options);
+    layoutObserver.observe(document.documentElement,{attributes:true,attributeOldValue:true,attributeFilter:['style','class','lang']});
+    layoutObserver.observe(document.body,{attributes:true,attributeOldValue:true,attributeFilter:['style','class','lang']});
+    layoutObserver.observe(document.head,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['style','class','media','disabled']});
+  }
+  if(window.ResizeObserver){
+    const probe=node('span','');probe.textContent='0123456789';probe.setAttribute('aria-hidden','true');
+    probe.style.cssText='position:fixed;visibility:hidden;pointer-events:none;white-space:nowrap;inline-size:max-content;inset:0 auto auto 0;font-size:1rem;';
+    document.body.append(probe);
+    let signature='';
+    const observer=new ResizeObserver(()=>{
+      const r=probe.getBoundingClientRect(),key=[root.clientWidth,r.width,r.height].join('|');
+      if(key!==signature){signature=key;requestWeekLayout();}
+    });observer.observe(root);observer.observe(probe);
+  }
 
-  function orientationProtected(){return preparing()||editMode||!!statsContext||dragging||pointerActive||!!document.querySelector('dialog[open]');}
+  function orientationProtected(){return commitBusy||preparing()||editMode||!!statsContext||dragging||pointerActive||!!document.querySelector('dialog[open]');}
   function syncOrientation(){
     if(inactive())return;
     const next=physicalOrientation();
@@ -4832,8 +5061,9 @@ globalThis.Editor = (() => {
     clearTimeout(timer);timer=undefined;
     if(inactive())return;
     try {
+      if(externalPending||!channel)reconcileExternal();
       if(statsContext){updateStatistics();}
-      else if(pointerActive||dragging||document.querySelector('dialog[open]'))pending=true;
+      else if(commitBusy||pointerActive||dragging||document.querySelector('dialog[open]'))pending=true;
       else {pending=false;if(editDirty){editDirty=false;refresh({restoreSelection:true});}const previousLanguage=Locale.current;Locale.apply(state.preferences.locale,state.preferences.register);if(previousLanguage!==Locale.current){warning=warningKey?Locale.t(warningKey):warningError?Locale.errorText(warningError):null;clearTimeout(toastTimer);notice.textContent='';refresh();}else refreshClock();}
     } finally {
       if(!inactive())timer=setTimeout(timedRefresh,60000-(new Date().getTime()%60000)+25);
@@ -4841,18 +5071,20 @@ globalThis.Editor = (() => {
   }
   function resumeRefresh(){
     if(inactive())return;
+    reconcileExternal();
     syncOrientation();
     timedRefresh();
     if(layoutDirty)requestWeekLayout();
   }
   function endPointer() {
-    pointerActive=false;
-    if(pending&&!inactive()){clearTimeout(timer);timer=setTimeout(timedRefresh,0)}
+    pointerActive=false;pointerSettling=true;const epoch=++pointerEpoch;
+    setTimeout(()=>{if(epoch!==pointerEpoch)return;pointerSettling=false;scheduleSync();if(pending&&!inactive())timedRefresh();},0);
   }
   function activateView() {editMode=false;preparationDate=null;scheduleView=view()==='day'?'week':'day';refresh({restoreSelection:true})}
   root.addEventListener('click',event=>{
     if(statsContext||document.querySelector('#egg-secret[open]'))return;
-    const target=event.target.closest('button'); if(!target)return;
+    const target=event.target.closest('button'); if(!target||target.disabled)return;
+    if(commitBusy&&!target.matches('.prepare-toggle'))return;
     if(target.dataset.action==='statistics')return openStatistics();
     if(target.dataset.action==='view')return activateView();
     if(target.dataset.action==='preparation')return togglePreparation();
@@ -4879,9 +5111,14 @@ globalThis.Editor = (() => {
     const current=Model.context(state,CALENDAR,now()),day=resolved(date);
     if(date!==selected||!preparing()||date!==preparationDate||!canPrepare(day,current)){refresh();return;}
     if(!day.lessons.some(l=>l.slot===slot&&l.subject===subject&&!l.canceled))return;
-    commit(Model.toggleReady(state,date,subject,current,CALENDAR));
+    void enqueue(latest=>{
+      const fresh=Model.context(latest.state,CALENDAR,now()),day=Model.resolve(latest.state,CALENDAR,date);
+      if(latest.warning&&(latest.rev!==revision||warningKey!==latest.warning))throw Locale.error('error.storageMalformed');
+      if(!day.lessons.some(l=>l.slot===slot&&l.subject===subject&&!l.canceled))throw Locale.error('error.storageConcurrent');
+      return Model.toggleReady(latest.state,date,subject,fresh,CALENDAR);
+    });
   }
-  root.addEventListener('pointerdown',()=>{pointerActive=true},{passive:true});
+  root.addEventListener('pointerdown',()=>{pointerEpoch++;pointerSettling=false;pointerActive=true},{passive:true});
   window.addEventListener('pointerup',endPointer);window.addEventListener('pointercancel',endPointer);
   landscape.addEventListener('change',()=>{
     const protectedWork=orientationProtected();pointerActive=false;
@@ -4906,6 +5143,8 @@ globalThis.Editor = (() => {
   const statsClose=button('');statsClose.className='ys-close';statsClose.append(icon('close'));
   statsHead.append(statsTitle,statsPeriod,statsAsOf,statsClose);
   const statsBody=node('div','ys-body');statsDialog.append(statsHead,statsBody);document.body.append(statsDialog);
+  layoutObserver?.observe(statsDialog,{subtree:true,childList:true,characterData:true,attributes:true,attributeOldValue:true,attributeFilter:['style','class','lang']});
+  if(window.ResizeObserver){let width=0;new ResizeObserver(()=>{const next=statsBody.clientWidth;if(next!==width){width=next;if(statsContext&&width)requestWeekLayout();}}).observe(statsBody);}
   const st=Locale.statsText;
   function statLine(parent,key,params={},cls='ys-note'){const el=node('p',cls,st(key,params));parent.append(el);return el;}
   // Emphasize a number in a complete localized phrase without changing word order.
@@ -4932,11 +5171,8 @@ globalThis.Editor = (() => {
     const first=Model.monday(days[0].date),last=Model.monday(days.at(-1).date),weeks=[];
     for(let d=first;d<=last;d=Model.addDays(d,7))weeks.push(d);
     const kinds=new Set(),flags=new Set();
-    const width=statsBody.clientWidth||window.innerWidth, rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
-    const bands=width>=rem*39?1:Math.max(2,Math.ceil(weeks.length/Math.max(1,Math.floor((width-4*rem)/(.85*rem)))));
-    const per=Math.ceil(weeks.length/bands);
-    for(let offset=0;offset<weeks.length;offset+=per){
-      const ws=weeks.slice(offset,offset+per),rows=days.filter(d=>ws.includes(Model.monday(d.date))),map=node('div','ys-map');
+    function makeBand(ws){
+      const rows=days.filter(d=>ws.includes(Model.monday(d.date))),map=node('div','ys-map');
       map.style.setProperty('--ys-weeks',ws.length);map.setAttribute('role','img');
       map.setAttribute('aria-label',st('stats.map.title')+' · '+Locale.statsDateRange(rows[0].date,rows.at(-1).date));
       for(let i=0;i<7;i++){const el=node('span','ys-weekday',Locale.date('abbr',Model.addDays(ws[0],i)));el.style.gridColumn='1';el.style.gridRow=String(i+3);el.dataset.mapRow=String(i+1);map.append(el);}
@@ -4954,8 +5190,43 @@ globalThis.Editor = (() => {
         const params={date:Locale.date('date',d.date),kind:st(statMapKeys[k])};
         el.title=secondary.length?st('stats.map.dayFlags',{...params,flags:secondary.join(' · ')}):st('stats.map.day',params);map.append(el);
       }
-      scroll.append(map);
+      return map;
     }
+    // Render the real full map initially; measure only after it has a content box.
+    scroll.append(makeBand(weeks));
+    let bandCount=1;
+    scroll.layoutBands=()=>{
+      const width=scroll.clientWidth;
+      if(!width)return;
+      const top=statsBody.scrollTop,left=scroll.scrollLeft;
+      const current=scroll.firstElementChild,style=getComputedStyle(current);
+      // The CSS grid's minimum track width is a design token, not a viewport breakpoint.
+      // A hidden zero-content track resolves that minimum in the actual font/scale.
+      const probe=node('div','ys-map');probe.style.setProperty('--ys-weeks','1');
+      probe.style.cssText+=';position:absolute;visibility:hidden;width:0;max-width:0;pointer-events:none;';
+      probe.append(node('span','ys-weekday',''));scroll.append(probe);
+      const tracks=getComputedStyle(probe).gridTemplateColumns.split(' ').map(parseFloat);
+      const min=tracks[1]||0;probe.remove();
+      const labelWidth=Math.max(0,...[...scroll.querySelectorAll('.ys-weekday')].map(e=>{
+        const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width;
+      }));
+      const gap=parseFloat(style.columnGap)||0,pad=(parseFloat(style.paddingLeft)||0)+(parseFloat(style.paddingRight)||0);
+      const max=Math.min(weeks.length,Math.max(1,Math.floor((width-pad-labelWidth+.5)/(min+gap||1))));
+      function arrange(cap){
+        const bands=Math.ceil(weeks.length/cap);if(bands===bandCount)return;
+        const size=Math.ceil(weeks.length/bands),maps=[];
+        for(let offset=0;offset<weeks.length;offset+=size)maps.push(makeBand(weeks.slice(offset,offset+size)));
+        scroll.replaceChildren(...maps);bandCount=bands;
+      }
+      // Highest feasible capacity wins. Skip duplicate balanced partitions.
+      const tried=new Set();
+      for(let cap=max;cap>=1;cap--){
+        const bands=Math.ceil(weeks.length/cap);if(tried.has(bands))continue;tried.add(bands);
+        arrange(cap);packMapLabels(scroll);
+        if([...scroll.children].every(mapBandFits))break;
+      }
+      scroll.scrollLeft=left;statsBody.scrollTop=top;
+    };
     wrapper.append(scroll);
     const legend=node('div','ys-legend');
     for(const k of ['past','remaining','weekend','holiday','vacation','today','other','event','unknown']){
@@ -4965,17 +5236,40 @@ globalThis.Editor = (() => {
     if(flags.has('scheduledRest')){const item=node('span'),mark=statMark('remaining');mark.dataset.flag='holiday';mark.setAttribute('aria-hidden','true');item.append(mark,node('span','',st('stats.map.scheduledRest')));legend.append(item);}
     wrapper.append(legend);return wrapper;
   }
-  function packMapLabels(){
-    for(const map of statsBody.querySelectorAll('.ys-map')){
-      const lanes=[];const right=map.getBoundingClientRect().right;
-      for(const label of map.querySelectorAll('.ys-month')){
-        let rect=label.getBoundingClientRect();if(rect.right>right+.5){label.style.justifySelf='end';rect=label.getBoundingClientRect();}
-        let lane=lanes.findIndex(edge=>edge+4<=rect.left);if(lane<0)lane=lanes.length;lanes[lane]=rect.right;label.style.gridRow=String(lane+1);
+  function packMapLabels(scroll){
+    for(const map of scroll.querySelectorAll('.ys-map')){
+      const lanes=[],bounds=map.getBoundingClientRect();
+      const labels=[...map.querySelectorAll('.ys-month')];
+      for(const label of labels){label.style.transform='';label.style.gridRow='1';}
+      const boxes=labels.map(label=>{
+        const rect=label.getBoundingClientRect();
+        const dx=Math.max(bounds.left-rect.left,Math.min(0,bounds.right-rect.right));
+        if(dx)label.style.transform=`translateX(${dx}px)`;
+        return {label,left:rect.left+dx,right:rect.right+dx};
+      }).sort((a,b)=>a.left-b.left);
+      for(const {label,left,right} of boxes){
+        let lane=lanes.findIndex(edge=>edge+4<=left);if(lane<0)lane=lanes.length;
+        lanes[lane]=right;label.style.gridRow=String(lane+1);
       }
       const n=Math.max(1,lanes.length);map.style.gridTemplateRows='repeat('+n+',auto) repeat(7,minmax(1rem,auto))';
       for(const el of map.querySelectorAll('[data-map-row]'))el.style.gridRow=String(n+Number(el.dataset.mapRow));
     }
   }
+  function mapBandFits(map){
+    const bounds=map.getBoundingClientRect(),epsilon=.5;
+    const rects=[...map.querySelectorAll('.ys-month,.ys-weekday,.ys-mark')].map(e=>{
+      const r=e.getBoundingClientRect(),c=getComputedStyle(e);
+      const outline=c.outlineStyle==='none'?0:Math.max(0,(parseFloat(c.outlineWidth)||0)+(parseFloat(c.outlineOffset)||0));
+      return {left:r.left-outline,right:r.right+outline,top:r.top-outline,bottom:r.bottom+outline};
+    });
+    if(map.scrollWidth>map.clientWidth+1||rects.some(r=>r.left<bounds.left-epsilon||r.right>bounds.right+epsilon||r.top<bounds.top-epsilon||r.bottom>bounds.bottom+epsilon))return false;
+    // Rectangle intersection includes transformed markers and the visible today outline.
+    for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+      const a=rects[i],b=rects[j];if(a.left<b.right-epsilon&&a.right>b.left+epsilon&&a.top<b.bottom-epsilon&&a.bottom>b.top+epsilon)return false;
+    }
+    return true;
+  }
+  function layoutStatistics(){statsBody.querySelector('.ys-map-scroll')?.layoutBands?.();layoutSubjectPairs();}
   function renderStatistics(p){
     const {coverage,year,nextBreak:b,summer,asOf}=p;
     statsTitle.textContent=st('stats.title');statsClose.setAttribute('aria-label',st('stats.close'));statsClose.title=st('stats.close');
@@ -5020,7 +5314,7 @@ globalThis.Editor = (() => {
     }subjects.append(grid);}
     const oldMap=statsBody.querySelector('.ys-map-scroll'),mapFocused=oldMap===document.activeElement;
     const top=statsBody.scrollTop,left=oldMap?.scrollLeft||0;
-    statsBody.replaceChildren(summary,statMap(p),subjects);packMapLabels();statsBody.scrollTop=top;
+    statsBody.replaceChildren(summary,statMap(p),subjects);layoutNow();statsBody.scrollTop=top;
     const map=statsBody.querySelector('.ys-map-scroll');if(map){map.scrollLeft=left;if(mapFocused)map.focus({preventScroll:true});}else if(mapFocused)statsTitle.focus({preventScroll:true});
   }
   function updateStatistics(){
@@ -5055,11 +5349,11 @@ globalThis.Editor = (() => {
   statsClose.addEventListener('click',closeStatistics);
   statsDialog.addEventListener('cancel',e=>{e.preventDefault();closeStatistics();});
   statsDialog.addEventListener('close',()=>{if(!statsDialog.open)closeStatistics();});
-  window.App={select:choose,refresh,get state(){return state},get today(){return clock.today},get selectedDate(){return selected},get viewMode(){return view()},get preparationDate(){return preparationDate}};
-  Editor.init({getState:()=>state,commit,getCalendar:()=>CALENDAR,getContext:()=>Model.context(state,CALENDAR,now()),getToday:()=>Model.context(state,CALENDAR,now()).today,selectDate:choose,announce,focusKey,
+  window.App={select:choose,refresh,invalidatePresentation:requestWeekLayout,get state(){return state},get today(){return clock.today},get selectedDate(){return selected},get viewMode(){return view()},get preparationDate(){return preparationDate}};
+  Editor.init({getState:()=>state,commit,isSaving:()=>commitBusy,getSaveError:()=>saveError,getCalendar:()=>CALENDAR,getContext:()=>Model.context(state,CALENDAR,now()),getToday:()=>Model.context(state,CALENDAR,now()).today,selectDate:choose,announce,focusKey,
     restoreFocus:restoreLogicalFocus,hasDirectDeparture:date=>date===selected&&!!root.querySelector('[data-action=departure]')});
   const gestures=ScheduleGestures.init({
-    root, isDayView:()=>view()==='day',
+    root, isDayView:()=>!commitBusy&&view()==='day',
     lesson:(date,slot)=>Editor.replace(date,slot),
     action:kind=>kind==='event'?Editor.event(selected):Editor.departure(selected),
     move:(date,slot,toDate,toSlot)=>Editor.move(date,slot,toDate,toSlot),
@@ -5069,10 +5363,10 @@ globalThis.Editor = (() => {
       const lessons=Model.resolve(next,CALENDAR,date).lessons;
       return {next,source:lessons.find(l=>l.slot===slot&&!l.canceled),target:lessons.find(l=>l.slot===toSlot&&!l.canceled)};
     }catch{return null}},
-    onDrag:value=>{dragging=value;root.classList.toggle('targets-open',value)}
+    onDrag:value=>{dragging=value;root.classList.toggle('targets-open',value);if(!value&&externalPending)queueMicrotask(reconcileExternal);}
   });
   document.querySelector('.schedule-dialog').addEventListener('close',()=>{if(editMode){editMode=false;refresh({restoreSelection:true});}if(pending){pending=false;timedRefresh();}});
-  document.addEventListener('close',e=>{if(e.target.id==='egg-secret'&&pending){pending=false;timedRefresh();}},true);
+  document.addEventListener('close',e=>{if(externalPending)queueMicrotask(reconcileExternal);if(e.target.id==='egg-secret'&&pending){pending=false;timedRefresh();}},true);
   timedRefresh();
 })();
 
