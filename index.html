@@ -7,6 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <title data-i18n="app.title">Школьное расписание</title>
 <meta name="schedule-release" content="I18N04-candidate">
+<meta property="og:type" content="website"><meta property="og:title" content="Расписон — школьное расписание"><meta property="og:description" content="6 класс · 2026/27. Расписание на день и неделю, время выхода, подготовка к урокам и учебная статистика."><meta property="og:url" content="https://andrewbelozerov.github.io/raspison-test/"><meta property="og:image" content="https://andrewbelozerov.github.io/raspison-test/icons/icon-512-31a2797c77d3.png"><meta property="og:image:alt" content="Расписон">
 <style id="design-foundation">
 /* GENERATED DESIGN FOUNDATION: edit canonical.json, then build.py. */
 :root{
@@ -211,6 +212,10 @@
   --dg-p-dimension-school-rest-mark-width:.4rem;
   --dg-p-dimension-school-rest-mark-height:.84rem;
   --dg-p-design01-type-lesson-week-leading:1.375;
+  --dg-p-typo05-leading-caption:1.375;
+  --dg-p-typo05-leading-label:1.3333333333333333;
+  --dg-p-typo05-leading-body:1.4;
+  --dg-p-typo05-leading-title:1.3333333333333333;
   --dg-breakpoint-compact:var(--dg-p-dimension-400px-b113daa);
   --dg-breakpoint-desktop:var(--dg-p-dimension-1061px-c848cc9);
   --dg-breakpoint-dialog-bottom:var(--dg-p-dimension-600px-4a89dee);
@@ -337,7 +342,7 @@
   --dg-lesson-day-inline-min:var(--dg-p-lc03-lesson-day-inline-min);
   --dg-lesson-day-number-width:var(--dg-p-dimension-32px-9d9bfb3);
   --dg-lesson-day-radius:var(--dg-p-dimension-6px-7adef6a);
-  --dg-lesson-day-reference-bell-height:var(--dg-p-dimension-1-125rem-8c756dc);
+  --dg-lesson-day-reference-bell-height:var(--dg-p-st04-dimension-1-5rem);
   --dg-lesson-day-stacked-end-space:var(--dg-p-dimension-32px-9d9bfb3);
   --dg-lesson-day-time-width:var(--dg-p-lc04-r2-time-width);
   --dg-lesson-drag-min-height:var(--dg-p-dimension-48px-4712812);
@@ -395,10 +400,8 @@
   --dg-settings-fontweight-400:var(--dg-p-fontWeight-400-26d2286);
   --dg-settings-number-1-4:var(--dg-p-number-1-4-1a948f1);
   --dg-temporal-start-edge:var(--dg-p-dimension-8px-eb4ebe4);
-  --dg-type-lesson-day-leading:var(--dg-p-css-value-1-4-1a948f1);
-  --dg-type-lesson-day-leading-compact:var(--dg-p-css-value-1-33333-0dc6392);
-  --dg-type-lesson-day-size:var(--dg-p-dimension-1-25rem-c10b7e1);
-  --dg-type-lesson-day-size-compact:var(--dg-p-dimension-1-125rem-8c756dc);
+  --dg-type-lesson-day-leading:var(--dg-p-typo05-leading-title);
+  --dg-type-lesson-day-size:var(--dg-p-st04-dimension-1-5rem);
   --dg-type-lesson-week-leading:var(--dg-p-design01-type-lesson-week-leading);
   --dg-type-lesson-week-size:var(--dg-p-dimension-1rem-b8be0c7);
   --dg-type-ui-family:var(--dg-p-fontFamily-system-ui-apple-system-segoe-ui-arial-sans-f28d448);
@@ -407,7 +410,7 @@
   --dg-week-row-gap-dense:var(--dg-p-dimension-2px-7476140);
   --dg-week-row-gap-normal:var(--dg-p-dimension-4px-3566015);
   --dg-week-row-fallback:var(--dg-p-dimension-28px-c80bfee);
-  --dg-week-row-max:var(--dg-p-dimension-36px-a0a3565);
+  --dg-week-row-max:var(--dg-p-dimension-44px-717594b);
   --dg-week-row-min:var(--dg-p-dimension-24px);
   --dg-color-secret-egg-secret-backdrop-background-color:var(--dg-p-palette-secret-rgba-0-0-0--16);
   --dg-color-secret-egg-secret-button-focus-visible-outline-color:var(--dg-p-palette-blue-60);
@@ -436,14 +439,18 @@
   --dg-school-outline:var(--dg-p-dimension-1px-93e2062);
   --dg-school-rest-mark-width:var(--dg-p-dimension-school-rest-mark-width);
   --dg-school-rest-mark-height:var(--dg-p-dimension-school-rest-mark-height);
-  --dg-type-lesson-week-size-adult:var(--dg-p-dimension-1-25rem-c10b7e1);
-  --dg-type-caption-size:var(--dg-p-dimension-75rem-4cf1798);
-  --dg-type-caption-size-adult:var(--dg-p-dimension-1rem-b8be0c7);
-  --dg-type-label-size:var(--dg-p-dimension-875rem-89c2c37);
-  --dg-type-label-size-adult:var(--dg-p-dimension-1-125rem-8c756dc);
-  --dg-type-body-size:var(--dg-p-dimension-1rem-b8be0c7);
-  --dg-type-body-size-adult:var(--dg-p-dimension-1-25rem-c10b7e1);
+  --dg-type-caption-size:var(--dg-p-dimension-1rem-b8be0c7);
+  --dg-type-label-size:var(--dg-p-dimension-1-125rem-8c756dc);
+  --dg-type-body-size:var(--dg-p-dimension-1-25rem-c10b7e1);
   --dg-color-stats-surface:var(--dg-p-palette-gray-20);
+  --dg-type-caption-leading:var(--dg-p-typo05-leading-caption);
+  --dg-type-label-leading:var(--dg-p-typo05-leading-label);
+  --dg-type-body-leading:var(--dg-p-typo05-leading-body);
+  --dg-type-title-leading:var(--dg-p-typo05-leading-title);
+  --dg-type-title-size:var(--dg-p-st04-dimension-1-5rem);
+  --dg-type-dense-caption-size:var(--dg-p-dimension-75rem-4cf1798);
+  --dg-type-dense-label-size:var(--dg-p-dimension-875rem-89c2c37);
+  --dg-type-dense-body-size:var(--dg-p-dimension-1rem-b8be0c7);
 }
 :root[data-theme=dark]{
   --dg-browser-scheme:var(--dg-p-keyword-dark-e6bb568);
@@ -771,7 +778,7 @@ body :where(h1,h2,p){margin:0;}
 .schedule-dialog[data-st="settings"] .ed-body{padding:0;display:flex;flex:1 1 auto;min-height:0;overflow:hidden;flex-direction:column;}
 .schedule-dialog[data-st="settings"] .st-content{overflow:auto;min-height:0;padding:var(--dg-settings-dimension--5rem) var(--dg-settings-dimension-1rem) var(--dg-settings-dimension-1-5rem);overscroll-behavior:contain;}
 .schedule-dialog[data-st="settings"] .ed-field{font-size:var(--dg-settings-dimension--75rem);line-height:var(--dg-settings-number-1-4);font-weight:var(--dg-settings-fontweight-400);color:var(--dg-color-dialog-muted);gap:var(--dg-settings-dimension--5rem);margin:0;}
-.schedule-dialog[data-st="settings"] input.st-time{font-size:var(--dg-settings-dimension-1rem);line-height:var(--dg-settings-number-1-4);color:var(--dg-color-dialog-text);background:var(--dg-color-settings-field);border:0;border-bottom:var(--dg-settings-dimension-1px) solid var(--dg-color-dialog-input-border);border-radius:0;padding:var(--dg-settings-dimension--5rem) var(--dg-settings-dimension-1rem);min-height:var(--dg-settings-dimension-48px);font-variant-numeric:tabular-nums;}
+.schedule-dialog[data-st="settings"] input.st-time{font-size:var(--dg-settings-dimension-1rem);line-height:var(--dg-settings-number-1-4);color:var(--dg-color-dialog-text);background:var(--dg-color-settings-field);border:0;border-bottom:var(--dg-settings-dimension-1px) solid var(--dg-color-dialog-input-border);border-radius:0;padding:var(--dg-settings-dimension--5rem) var(--dg-settings-dimension-1rem);padding-inline:clamp(var(--dg-p-dimension-8px-eb4ebe4),calc((100vw - 14em)/2),var(--dg-settings-dimension-1rem));min-height:var(--dg-settings-dimension-48px);font-variant-numeric:tabular-nums;}
 .schedule-dialog[data-st="settings"] input.st-time:focus-visible{outline-offset:var(--dg-settings-dimension-minus-2px-outline-offset);}
 .schedule-dialog[data-st="settings"] .st-group{margin:var(--dg-settings-dimension-1-5rem) 0 0;padding:0;border:0;min-width:0;}
 .schedule-dialog[data-st="settings"] .st-group legend{font-size:var(--dg-settings-dimension--75rem);color:var(--dg-color-dialog-muted);padding:0;margin-bottom:0;line-height:var(--dg-settings-number-1-4);}
@@ -1117,7 +1124,7 @@ body:has(#egg-secret[open]){overflow:hidden;}
 .week-grid .non-school{padding:var(--dg-p-css-value-4px-8px-9383de6);overflow-wrap:anywhere;}
 .schedule-dialog h2{font-size:var(--dg-p-dimension-1-25rem-c10b7e1);line-height:var(--dg-p-number-1-4-1a948f1);font-weight:var(--dg-p-fontWeight-600-284b7e6);}
 .schedule-dialog p{font-size:var(--dg-p-dimension-1rem-b8be0c7);line-height:var(--dg-p-number-1-5-9f29a13);}
-@media (max-width:400px){:root{--inset:var(--dg-layout-inset-compact);--day-title:var(--dg-type-lesson-day-size-compact);--day-leading:var(--dg-type-lesson-day-leading-compact);}
+@media (max-width:400px){:root{--inset:var(--dg-layout-inset-compact);}
 .calendar-head .context-date{font-size:var(--dg-p-dimension-875rem-89c2c37);}}
 @media (max-width:340px) and (orientation:portrait){.shell-head{padding-inline:max(var(--dg-p-dimension-4px-3566015),var(--safe-left)) max(var(--dg-p-dimension-4px-3566015),var(--safe-right));}
 .calendar-head .context-date{font-size:var(--dg-p-dimension-875rem-89c2c37);}
@@ -1356,7 +1363,7 @@ const Design=Object.freeze({
  number(name){const v=parseFloat(this.value(name));if(!Number.isFinite(v))throw Error('Invalid numeric design token '+name);return v}
 });
 </script>
-<meta name="ds04-release" content="DS04-BRAND01"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="DS04-WEATHER04-LIVE"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 .ds04-brand{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;}
@@ -1376,7 +1383,43 @@ const Design=Object.freeze({
 @media(min-width:1061px){#app:has(>.ds04-footer){min-height:calc(100dvh - 20px);}}
 #app>.ds04-footer{margin-top:auto;display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:16px max(var(--inset),env(safe-area-inset-right)) 0 max(var(--inset),env(safe-area-inset-left));}
 .ds04-footer button{font:inherit;font-size:.875rem;min-height:44px;padding-inline:12px;border:0;background:none;color:var(--dg-color-muted);cursor:pointer;}
-.ds04-footer .ds04-build{align-self:center;color:var(--dg-color-muted);font-size:var(--dg-p-dimension-12px-7769e81);font-variant-numeric:tabular-nums;white-space:nowrap;}
+ .ds04-menu .ds04-build{color:var(--dg-color-muted);font-size:var(--type-caption);line-height:1.333333;text-align:center;overflow-wrap:anywhere;user-select:text;}
+.ds04-menu{gap:0;}
+.ds04-panel.ds04-menu>button,.ds04-panel.ds04-menu>a{min-height:48px;padding-inline:0;}
+.ds04-menu>.ds04-help-entry{margin-block-start:var(--dg-rhythm-item);}
+.ds04-menu>.ds04-edu-signature{margin-block-start:24px;}
+.ds04-menu>.ds04-build{margin-block-start:8px;}
+.ds04-panel.ds04-ftue{gap:var(--dg-rhythm-item);}
+.ds04-ftue .ftue-identity{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-width:0;}
+.ftue-identity>div{flex:1 1 11rem;min-width:0;}
+.ftue-identity svg{width:48px;height:48px;flex:none;display:block;}
+.ds04-ftue .ftue-purpose{font-size:var(--type-body);color:var(--dg-color-text);margin:0;line-height:1.35;}
+.ds04-ftue .ftue-class{font-size:var(--type-label);color:var(--dg-color-muted);}
+.ftue-profiles{display:flex;flex-wrap:wrap;gap:0;min-width:0;}
+.schedule-dialog.ds04-dialog .ftue-profiles button{flex:1 1 0;width:auto;min-width:min(100%,7rem);min-height:48px;justify-content:center;text-align:center;padding:8px;border:1px solid var(--dg-color-dialog-border);}
+.schedule-dialog.ds04-dialog .ftue-profiles button[aria-pressed=true]{background:var(--dg-color-dialog-hover);box-shadow:inset 0 -3px var(--dg-color-focus);font-weight:600;}
+.ftue-values{display:grid;gap:var(--dg-rhythm-item);min-width:0;}
+.schedule-dialog.ds04-features-display[open]{display:flex;flex-direction:column;overflow:hidden;}
+.schedule-dialog.ds04-features-display>.ftue-scroll{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden;}
+.schedule-dialog.ds04-features-display .ftue-scroll>.ed-head{flex:none;position:static;}
+.schedule-dialog.ds04-features-display .ftue-scroll>.ed-body{min-height:0;overflow:auto;overscroll-behavior:contain;flex:1 1 auto;align-content:start;}
+.schedule-dialog.ds04-features-display>.ftue-actions{flex:none;padding:8px 16px max(12px,env(safe-area-inset-bottom));background:var(--dg-color-dialog-surface);border-block-start:1px solid var(--dg-color-dialog-border);}
+.ds04-panel .ftue-profile-hint{font-size:var(--type-caption);line-height:1.4;margin:0;}
+/* Compact height: one scroll region including identity/header; only exit stays fixed. */
+@media(max-height:350px){.schedule-dialog.ds04-features-display>.ftue-scroll{display:block;overflow:auto;overscroll-behavior:contain;}.schedule-dialog.ds04-features-display .ftue-scroll>.ed-body{overflow:visible;}.schedule-dialog.ds04-features-display>.ftue-actions{padding-block:4px max(4px,env(safe-area-inset-bottom));}}
+@media(max-height:160px){.schedule-dialog.ds04-features-display[open]{display:block;overflow:auto;}.schedule-dialog.ds04-features-display>.ftue-scroll{overflow:visible;}.schedule-dialog.ds04-features-display .ftue-scroll>.ed-head{position:sticky;}}
+.ftue-item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;}
+.ftue-item .ds04-glyph{width:24px;height:24px;color:var(--dg-color-text);}
+.ftue-item h3{font-size:var(--type-body);font-weight:500;line-height:1.35;margin:0;}
+.ds04-features-display .ftue-item h3,.ds04-features-display .ftue-item p{display:inline;line-height:1.4;}
+.ds04-features-display .ftue-item h3::after{content:' — ';}
+.ds04-features-display .ds04-panel .ftue-item p{margin:0;}
+.ds04-features-display .ftue-values{gap:var(--dg-rhythm-item);}
+.ds04-panel .ftue-item p{font-size:var(--type-label);line-height:1.4;margin:4px 0 0;}
+.schedule-dialog.ds04-dialog .ds04-panel .ftue-primary{background:var(--dg-color-dialog-primary);color:var(--dg-color-dialog-on-primary);min-height:48px;padding:12px;justify-content:center;text-align:center;font-weight:500;}
+.schedule-dialog.ds04-dialog .ds04-panel .ftue-primary:hover{background:var(--dg-color-dialog-primary-hover);text-decoration:underline;}
+@media(forced-colors:active){.schedule-dialog.ds04-dialog .ftue-profiles button[aria-pressed=true]{border:2px solid Highlight;}.schedule-dialog.ds04-dialog .ds04-panel .ftue-primary{border:1px solid ButtonText;}}
+
 /* Reuse the application's schedule-dialog, ed-head and ed-body. */
 .schedule-dialog.ds04-dialog .ed-head h2{font-size:1.125rem;font-weight:500;}
 .schedule-dialog.ds04-dialog .ds04-panel button{background:transparent;border:0;border-block-end:0;border-radius:0;color:var(--dg-color-text);}
@@ -1400,12 +1443,15 @@ const Design=Object.freeze({
 .ds04-panel .ds04-url{font:inherit;font-size:.875rem;width:100%;box-sizing:border-box;padding:8px;background:var(--dg-color-dialog-input-bg);color:var(--dg-color-dialog-text);border:1px solid var(--dg-color-dialog-border);}
 .ds04-qr svg{display:block;inline-size:min(100%,320px,max(0px,calc(88dvh - 96px - env(safe-area-inset-bottom))));block-size:auto;margin:auto;forced-color-adjust:none;}
 .schedule-dialog.ds04-qr-dialog .ed-body{padding-block-start:var(--dg-rhythm-item);}
-.schedule-dialog.ds04-qr-dialog .ed-head{gap:var(--dg-rhythm-inline);}
+.schedule-dialog.ds04-qr-dialog .ed-head{gap:4px;flex-wrap:wrap;}
+.schedule-dialog.ds04-qr-dialog .ed-head h2{flex:1 1 max-content;min-width:0;}
+.schedule-dialog.ds04-dialog .ed-head .ds04-close{margin-inline-start:auto;}
 @media(forced-colors:active){.schedule-dialog .ed-subjects button{border:1px solid ButtonText;}.schedule-dialog .ed-subjects button:disabled{border-color:GrayText;}}
 .ds04-panel [hidden],.ds04-footer [hidden],.ds04-status:empty{display:none!important;}
 .ds04-brand:focus-visible,.ds04-footer button:focus-visible,.ds04-dialog :focus-visible{outline:2px solid var(--dg-color-focus);outline-offset:-2px;}
 @media(forced-colors:active){.schedule-dialog{border:1px solid CanvasText;}}
 </style><script>(()=>{'use strict';
+const FTUE={"ru":{"howInstall":"Как установить","menu":"Меню приложения","features":"Возможности","help":"Как пользоваться","student":"Школьник","parent":"Родитель","purpose":"Организация школьного дня","classYear":"6 класс · 2026/27","toSchedule":"К расписанию","version":"Версия","address":"Адрес приложения","warningFull":"Заметки, изменения расписания и настройки могут не перенестись. Не удаляйте данные браузера.","continueInstall":"Продолжить установку","studentValues":[["Расписание","день, неделя, каникулы"],["Время","выход в школу, конец занятий"],["Подготовка","отметки готовности"],["Учебный год","уроки: пройдено / осталось"]],"parentValues":[["Расписание","день, неделя, каникулы"],["Планирование","выход в школу, конец занятий"],["Изменения","правки расписания, заметки"],["Учебная нагрузка","время по предметам"]],"helpView":["День и неделя","Переключайте вид кнопкой вверху или поворотом телефона."],"helpEdit":["Изменение расписания","Откройте сегодняшний или будущий день. В меню «…» выберите «Изменить расписание»."],"helpPrep":["Подготовка","Нажмите значок подготовки, когда он доступен, и отметьте готовность к урокам."],"helpNotes":["Заметки","В меню «…» выберите заметку дня или урока."],"helpStats":["Статистика","Откройте неделю и нажмите значок статистики."],"profileHint":"Обзор возможностей, не смена режима","menuHint":"День: значок «Расписон» → возможности, помощь, установка","installedHint":"День: значок «Расписон» → возможности, помощь","modePath":"Смена режима: Настройки → Дополнительно → Режим → Сохранить"},"uk":{"howInstall":"Як встановити","menu":"Меню застосунку","features":"Можливості","help":"Як користуватися","student":"Школяр","parent":"Батьки","purpose":"Організація шкільного дня","classYear":"6 клас · 2026/27","toSchedule":"До розкладу","version":"Версія","address":"Адреса застосунку","warningFull":"Нотатки, зміни розкладу й налаштування можуть не перенестися. Не видаляйте дані браузера.","continueInstall":"Продовжити встановлення","studentValues":[["Розклад","день, тиждень, канікули"],["Час","вихід до школи, кінець занять"],["Підготовка","позначки готовності"],["Навчальний рік","уроки: пройдено / залишилось"]],"parentValues":[["Розклад","день, тиждень, канікули"],["Планування","вихід до школи, кінець занять"],["Зміни","зміни розкладу, нотатки"],["Навчальне навантаження","час за предметами"]],"helpView":["День і тиждень","Перемикайте вигляд кнопкою вгорі або поворотом телефона."],"helpEdit":["Зміна розкладу","Відкрийте сьогоднішній або майбутній день і виберіть зміну розкладу в меню «…»."],"helpPrep":["Підготовка","Натисніть значок підготовки, коли він доступний, і позначте готовність до уроків."],"helpNotes":["Нотатки","У меню «…» виберіть нотатку дня або уроку."],"helpStats":["Статистика","Відкрийте тиждень і натисніть значок статистики."],"profileHint":"Огляд можливостей, не зміна режиму","menuHint":"День: значок «Расписон» → можливості, допомога, встановлення","installedHint":"День: значок «Расписон» → можливості, допомога","modePath":"Зміна режиму: Налаштування → Додатково → Режим → Зберегти"},"ka":{"howInstall":"როგორ დავაყენოთ","menu":"აპის მენიუ","features":"შესაძლებლობები","help":"როგორ გამოვიყენოთ","student":"მოსწავლე","parent":"მშობელი","purpose":"სასკოლო დღის ორგანიზება","classYear":"მე-6 კლასი · 2026/27","toSchedule":"განრიგზე გადასვლა","version":"ვერსია","address":"აპის მისამართი","warningFull":"ჩანაწერები, განრიგის ცვლილებები და პარამეტრები შეიძლება არ გადავიდეს. არ წაშალოთ ბრაუზერის მონაცემები.","continueInstall":"დაყენების გაგრძელება","studentValues":[["განრიგი","დღე, კვირა, არდადეგები"],["დრო","სკოლაში გასვლა, გაკვეთილების დასრულება"],["მომზადება","მზადყოფნის მონიშვნა"],["სასწავლო წელი","გავლილი / დარჩენილი გაკვეთილები"]],"parentValues":[["განრიგი","დღე, კვირა, არდადეგები"],["დაგეგმვა","სკოლაში გასვლა, გაკვეთილების დასრულება"],["ცვლილებები","განრიგის შესწორება, ჩანაწერები"],["სასწავლო დატვირთვა","დრო საგნების მიხედვით"]],"helpView":["დღე და კვირა","შეცვალეთ ხედი ზედა ღილაკით ან ტელეფონის მობრუნებით."],"helpEdit":["განრიგის შეცვლა","გახსენით დღევანდელი ან მომავალი დღე და «…» მენიუში აირჩიეთ განრიგის შეცვლა."],"helpPrep":["მომზადება","როცა მომზადების ხატულა ხელმისაწვდომია, დააჭირეთ და მონიშნეთ მზადყოფნა."],"helpNotes":["ჩანაწერები","«…» მენიუში აირჩიეთ დღის ან გაკვეთილის ჩანაწერი."],"helpStats":["სტატისტიკა","გახსენით კვირა და დააჭირეთ სტატისტიკის ხატულას."],"profileHint":"შესაძლებლობების მიმოხილვა, რეჟიმი არ იცვლება","menuHint":"დღე: „Расписон“-ის ხატულა → შესაძლებლობები, დახმარება, დაყენება","installedHint":"დღე: „Расписон“-ის ხატულა → შესაძლებლობები, დახმარება","modePath":"რეჟიმის შეცვლა: პარამეტრები → დამატებით → რეჟიმი → შენახვა"}};
 const STR={
  "ru": {
   "install": "Установить",
@@ -2814,49 +2860,89 @@ function browserProfile(){const embedded=/Telegram|FBAN|FBAV|Instagram|Line\/|Mi
  return /Edg\//.test(ua)?'desktopEdge':/Chrome\//.test(ua)?'desktopChrome':/Safari\//.test(ua)&&/Macintosh/.test(ua)?'desktopSafari':'desktopOther'}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||n.standalone===true;
 const lang=()=>typeof Locale==='undefined'?'ru':Locale.current;
-const t=k=>STR[lang()]?.[k]??STR.ru[k];
+const t=k=>FTUE[lang()]?.[k]??STR[lang()]?.[k]??FTUE.ru[k]??STR.ru[k];
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 function button(label,fn,cls){const b=node('button',label,cls);b.type='button';b.addEventListener('click',fn);return b}
 function data(){return {title:'Расписон',text:t('message'),url:address}}
-let deferred=null,modernFailed=false,busy=false,accepted=false,persistAttempt=false;
+let deferred=null,modernFailed=false,busy=false,accepted=false,persistAttempt=false,shareBusy=false;
 function routeNow(){return standalone()||accepted?'standalone':secure&&typeof n.install==='function'&&!modernFailed?'modern':deferred?'prompt':'manual'}
-function update(){for(const b of document.querySelectorAll('[data-ds04-install]')){b.hidden=routeNow()==='standalone';b.disabled=busy;}}
+function installLabel(){return routeNow()==='manual'?t('howInstall'):t('install')}
+function update(){for(const b of document.querySelectorAll('[data-ds04-install]')){b.hidden=routeNow()==='standalone';b.disabled=busy;b.textContent=installLabel();}for(const b of document.querySelectorAll('[data-ds04-footer-action]')){b.disabled=busy;b.textContent=routeNow()==='standalone'?t('shareShort'):installLabel();}}
 window.addEventListener('beforeinstallprompt',e=>{if(!secure)return;e.preventDefault();deferred=e;update()});
 window.addEventListener('appinstalled',()=>{accepted=true;deferred=null;update()});
 matchMedia('(display-mode: standalone)').addEventListener?.('change',()=>{update();if(standalone())persist()});
-const icons={share:'<path d="M6 12H4v14h24V12h-2M16 19V2m-5 5 5-5 5 5"/>',plus:'<rect x="4" y="4" width="24" height="24" rx="4"/><path d="M16 9v14M9 16h14"/>',check:'<path d="m6 16 7 7L27 9"/>',toggle:'<rect x="3" y="9" width="26" height="14" rx="7"/><circle cx="22" cy="16" r="4"/>',menu:'<circle cx="16" cy="6" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="16" cy="26" r="2"/>',browser:'<circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4q-12 12 0 24M16 4q12 12 0 24"/>',qr:'<path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h4v4h-4zM25 25h4v4h-4zM25 19h4M19 25v4"/>'};
+const icons={calendar:'<rect x="4" y="7" width="24" height="21" rx="2"/><path d="M4 13h24M10 4v6M22 4v6"/>',clock:'<circle cx="16" cy="16" r="12"/><path d="M16 8v9l6 3"/>',note:'<path d="M7 3h14l5 5v21H7zM21 3v6h5M11 15h11M11 20h11"/>',chart:'<path d="M4 4v24h24M10 24v-8M17 24V9M24 24V5"/>',share:'<path d="M6 12H4v14h24V12h-2M16 19V2m-5 5 5-5 5 5"/>',plus:'<rect x="4" y="4" width="24" height="24" rx="4"/><path d="M16 9v14M9 16h14"/>',check:'<path d="m6 16 7 7L27 9"/>',toggle:'<rect x="3" y="9" width="26" height="14" rx="7"/><circle cx="22" cy="16" r="4"/>',menu:'<circle cx="16" cy="6" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="16" cy="26" r="2"/>',browser:'<circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4q-12 12 0 24M16 4q12 12 0 24"/>',qr:'<path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h4v4h-4zM25 25h4v4h-4zM25 19h4M19 25v4"/>'};
 function glyph(k){const s=node('span',null,'ds04-glyph');s.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';return s}
 let lastOpener=null;
-function dialog(title,content,back=null){let d=document.querySelector('.ds04-dialog[open]');if(!d&&document.querySelector('dialog[open]'))return;
- if(!d){const opener=document.activeElement;if(opener?.closest('#app'))lastOpener=opener;d=node('dialog',null,'schedule-dialog ds04-dialog');document.body.append(d);d.addEventListener('close',()=>{d.remove();if(document.querySelector('dialog[open]'))return;if(lastOpener?.isConnected)lastOpener.focus({preventScroll:true});else document.querySelector('.ds04-brand')?.focus({preventScroll:true});},{once:true});}
- const head=node('div',null,'ed-head'),close=button('×',()=>d.close(),'ed-icon ds04-close');close.setAttribute('aria-label',t('close'));const h=node('h2',title);d.classList.toggle('ds04-qr-dialog',!!back);if(back){const b=button('‹',back,'ed-icon ds04-back');b.setAttribute('aria-label',t('back'));head.append(b);}head.append(h,close);content.classList.add('ed-body');d.setAttribute('aria-label',title);d.replaceChildren(head,content);d.scrollTop=0;if(!d.open)d.showModal();close.focus({preventScroll:true});return d;}
+function dialog(title,content,back=null,actions=null){let d=document.querySelector('.ds04-dialog[open]');if(!d&&document.querySelector('dialog[open]'))return;
+ if(!d){const opener=document.activeElement;lastOpener=opener?.closest('#app')?opener:null;d=node('dialog',null,'schedule-dialog ds04-dialog');document.body.append(d);d.addEventListener('close',()=>{d.remove();if(document.querySelector('dialog[open]'))return;if(lastOpener?.isConnected)lastOpener.focus({preventScroll:true});else document.querySelector('.ds04-brand')?.focus({preventScroll:true});},{once:true});}
+ const head=node('div',null,'ed-head'),close=button('×',()=>d.close(),'ed-icon ds04-close');close.setAttribute('aria-label',t('close'));const h=node('h2',title);d.classList.toggle('ds04-qr-dialog',!!back);d.classList.toggle('ds04-features-display',!!actions);if(back){const b=button('‹',back,'ed-icon ds04-back');b.setAttribute('aria-label',t('back'));head.append(b);}head.append(h,close);content.classList.add('ed-body');d.setAttribute('aria-label',title);if(actions){const scroll=node('div',null,'ftue-scroll');scroll.append(head,content);d.replaceChildren(scroll,actions);}else d.replaceChildren(head,content);d.scrollTop=0;if(!d.open)d.showModal();if(actions){h.tabIndex=-1;h.focus({preventScroll:true})}else close.focus({preventScroll:true});return d;}
 function closeCurrent(){document.querySelector('.ds04-dialog[open]')?.close()}
 function row(k,text){const r=node('div',null,'ds04-step');r.append(glyph(k),node('span',text));return r}
-function hasChanges(){try{const s=window.App?.state;if(!s)return true;return ['scheduleVersions','dateOverrides','readiness','bells'].some(k=>Object.keys(s[k]||{}).length>0)||Object.entries(s.preferences||{}).some(([k,v])=>!({departureTime:'12:45',locale:'system',theme:'system',numbering:'school',adultMode:false}[k]===v))||!!document.querySelector('.storage-warning')}catch{return true}}
-function manualHelp(){const p=node('div',null,'ds04-panel'),profile=browserProfile();p.dataset.browser=profile;
+function hasChanges(){try{const s=window.App?.state;if(!s||document.querySelector('.storage-warning'))return true;Model.validate(s);const defaults=Model.defaults();return ['scheduleVersions','dateOverrides','readiness','bells','personalNotes'].some(k=>Object.keys(s[k]||{}).length>0)||Object.entries(s.preferences||{}).some(([k,v])=>!({...defaults.preferences,locale:'system',theme:'system',numbering:'school',adultMode:false}[k]===v))}catch{return true}}
+function manualHelp(back=null){const p=node('div',null,'ds04-panel'),profile=browserProfile();p.dataset.browser=profile;
  const paths={iosChrome:[['share','chromeShare'],['plus','home'],['check','add']],iosFirefox:[['share','firefoxShare'],['plus','home'],['check','add']],iosSafari:[['share','safariShare'],['plus','home'],['toggle','safariWebApp'],['check','add']],iosOther:[['share','browserShare'],['plus','home'],['check','add']],androidChrome:[['menu','chromeMenu'],['plus','chromeInstall'],['check','install']],androidSamsung:[['menu','samsungMenu'],['plus','samsungAdd'],['check','home']],androidFirefox:[['menu','firefoxMenu'],['plus','androidInstall'],['check','confirm']],androidOther:[['menu','browserMenu'],['plus','androidInstall'],['check','confirm']],desktopEdge:[['menu','edgeMenu'],['plus','edgeApps'],['check','install']],desktopChrome:[['menu','chromeMenu'],['plus','chromeDesktop'],['check','install']],desktopSafari:[['menu','safariDesktop'],['plus','dock'],['check','add']],desktopOther:[['browser','useBrowser']],embedded:[['menu','externalBrowser']],iosUnknown:[['menu','externalBrowser']]};
- if(routeNow()==='prompt') {const retry=button(t('retryInstall'),install);retry.dataset.ds04Install='';p.append(retry);}for(const [k,v] of paths[profile])p.append(row(k,t(v)));if(paths[profile].length>1&&(ios||android))p.append(node('p',t('firstOpen')));if(ios&&hasChanges())p.append(node('p',t('shortWarning'),'ds04-warning'));
- const details=node('details'),summary=node('summary',t('trouble'));details.append(summary);if(ios){details.append(node('p',t(profile==='iosSafari'?'safariExtra':profile==='iosChrome'?'chromeExtra':'iosExtra')));if(profile!=='iosSafari')details.append(node('p',t('openWebApp')));}if(profile==='androidChrome')details.append(node('p',t('androidInstall')));details.append(node('p',t('browser')));const status=node('p',null,'ds04-status');status.setAttribute('role','status');const field=node('input',null,'ds04-url');field.readOnly=true;field.value=address;field.hidden=true;field.setAttribute('aria-label',t('manual'));details.append(button(t('copy'),()=>copy(field,status)),field,status);p.append(details);return dialog(t('installTitle'),p)}
+ if(routeNow()==='prompt') {const retry=button(t('retryInstall'),()=>install(false,back));retry.dataset.ds04Install='';p.append(retry);}for(const [k,v] of paths[profile])p.append(row(k,t(v)));if(paths[profile].length>1&&(ios||android))p.append(node('p',t('firstOpen')));if((ios||profile==='embedded'||profile==='iosUnknown')&&hasChanges())p.prepend(node('p',t('warningFull'),'ds04-warning'));
+ const details=node('details'),summary=node('summary',t('trouble'));details.append(summary);if(ios){details.append(node('p',t(profile==='iosSafari'?'safariExtra':profile==='iosChrome'?'chromeExtra':'iosExtra')));if(profile!=='iosSafari')details.append(node('p',t('openWebApp')));}if(profile==='androidChrome')details.append(node('p',t('androidInstall')));details.append(node('p',t('browser')));const status=node('p',null,'ds04-status');status.setAttribute('role','status');const field=node('input',null,'ds04-url');field.readOnly=true;field.value=address;field.hidden=true;field.setAttribute('aria-label',t('manual'));details.append(button(t('copy'),()=>copy(field,status)),field,status);p.append(details);return dialog(t('installTitle'),p,back)}
 async function copy(field,status){try{await n.clipboard.writeText(address);status.textContent=t('copiedShort')}catch{field.hidden=false;field.focus();field.select();status.textContent=t('copyFailShort')}}
-async function install(){if(busy||!secure||routeNow()==='standalone')return;let mode=routeNow();if(mode==='manual'){manualHelp();return}closeCurrent();busy=true;update();try{if(mode==='modern')await n.install();else{const ev=deferred;deferred=null;await ev.prompt();}}catch(e){if(e?.name!=='AbortError'){if(mode==='modern')modernFailed=true;manualHelp()}}finally{busy=false;update()}}
-async function share(){if(!secure)return;closeCurrent();try{if(shareAvailable(n,data())){await n.share(data());return}}catch(e){if(e?.name==='AbortError')return}shareOptions()}
-function shareOptions(showQr=false){const p=node('div',null,'ds04-panel'),status=node('p',null,'ds04-status');status.setAttribute('role','status');const field=node('input',null,'ds04-url');field.readOnly=true;field.value=address;field.hidden=true;field.setAttribute('aria-label',t('manual'));
- const d=data();for(const [name,url] of [['Telegram','https://t.me/share/url?'+new URLSearchParams({url:d.url,text:d.text})],['WhatsApp','https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url)]]){const a=node('a',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a)}
- const qr=button(t('qrAction'),()=>{try{showQrDialog()}catch{field.hidden=false;status.textContent=t('qrFail');field.focus()}});qr.setAttribute('aria-haspopup','dialog');p.append(qr,button(t('copy'),()=>copy(field,status)),field,status);const dlog=dialog(t('shareShort'),p);if(showQr)qr.click();return dlog;}
-function showQrDialog(){const q=node('div',null,'ds04-qr');q.innerHTML=qrSvg(address);q.querySelector('svg').setAttribute('aria-label',t('qrLabel'));return dialog(t('qrAction'),q,()=>{const d=shareOptions();[...d.querySelectorAll('button')].find(b=>b.textContent===t('qrAction'))?.focus({preventScroll:true})});}
-
-function brand(){if(!secure)return null;const b=button('',()=>{const p=node('div',null,'ds04-panel');if(routeNow()!=='standalone'){const i=button(t('install'),install);i.dataset.ds04Install='';p.append(i)}p.append(button(t('shareShort'),share),button(t('otherShort'),()=>shareOptions()));const signature=node('div',null,'ds04-edu-signature');signature.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="11 7 119 18" focusable="false" role="img" aria-label="Matthew EDU"><path d="M197 0H333V946C333 1054 330 1206 328 1333C381 1182 433 1034 469 946L859 0H984L1371 946C1407 1036 1462 1187 1511 1334C1509 1199 1507 1051 1507 946V0H1647V1490H1445L1032 468C1001 391 958 262 923 156C889 265 845 393 815 468L399 1490H197Z" transform="translate(11.000,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M465 -25C647 -25 762 74 811 177H821V0H954V759C954 1055 729 1133 554 1133C380 1133 204 1062 129 881L259 837C298 930 397 1012 557 1012C724 1012 819 921 819 771V745C819 660 712 658 527 636C275 605 97 534 97 313C97 96 262 -25 465 -25ZM485 96C340 96 233 173 233 307C233 439 341 497 528 520C617 531 780 551 819 588V429C819 247 688 96 485 96Z" transform="translate(26.312,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M549 1118H319V1384H183V1118H17V1000H183V255C183 81 290 -23 468 -11C503 -10 541 -4 570 5L542 122C518 117 488 112 469 111C367 101 319 153 319 264V1000H549Z" transform="translate(35.656,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M549 1118H319V1384H183V1118H17V1000H183V255C183 81 290 -23 468 -11C503 -10 541 -4 570 5L542 122C518 117 488 112 469 111C367 101 319 153 319 264V1000H549Z" transform="translate(40.734,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M307 697C307 889 439 1009 616 1009C788 1009 899 896 899 713V0H1035V723C1035 988 879 1133 652 1133C502 1133 376 1070 307 921V1490H171V0H307Z" transform="translate(45.812,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M624 -24C849 -24 1001 98 1052 239L923 280C882 182 782 98 625 98C399 98 256 264 250 518H1079V577C1079 957 848 1133 603 1133C311 1133 113 890 113 552C113 213 311 -24 624 -24ZM250 635C262 841 401 1011 603 1011C803 1011 928 852 942 635Z" transform="translate(55.828,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M411 0H552L743 625C774 732 805 848 835 966C865 847 895 734 927 625L1118 0H1258L1593 1118H1450L1279 516C1248 406 1216 286 1184 142C1152 287 1119 408 1089 516L910 1118H762L582 516C550 405 518 283 485 141C453 288 420 410 391 516L219 1118H76Z" transform="translate(65.688,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><rect x="87.234" y="7.000" width="1" height="18" fill="currentColor"/><path d="M135 0H1134V253H440V628H1080V877H440V1237H1132V1490H135Z" transform="translate(95.234,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M659 0C1112 0 1385 280 1385 746C1385 1210 1112 1490 664 1490H135V0ZM440 263V1227H646C931 1227 1081 1079 1081 746C1081 411 931 263 644 263Z" transform="translate(105.562,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M750 -21C1118 -21 1365 197 1365 523V1490H1059V548C1059 374 937 249 750 249C563 249 440 374 440 548V1490H135V523C135 197 379 -21 750 -21Z" transform="translate(117.844,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/></svg>';p.append(signature);dialog('Расписон',p)},'ds04-brand');b.setAttribute('aria-label','Расписон');b.setAttribute('aria-haspopup','dialog');b.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--dg-color-brand-math)" d="M0 0h16v16H0z"/><path fill="var(--dg-color-brand-history)" d="M16 0h16v16H16z"/><path fill="var(--dg-color-brand-it)" d="M0 16h16v16H0z"/><path fill="var(--dg-color-brand-music)" d="M16 16h16v16H16z"/></svg>';return b}
-function footer(){if(!secure)return null;const f=node('footer',null,'ds04-footer');const i=button(t('install'),install);i.dataset.ds04Install='';i.hidden=routeNow()==='standalone';f.append(i,button(t('shareShort'),share));const release=document.querySelector('meta[name="ds04-release"]')?.content;if(release)f.append(node('span',release,'ds04-build'));return f}
+async function install(confirmed=false,back=null){
+ if(busy||!secure||routeNow()==='standalone')return;const mode=routeNow();if(mode==='manual'){manualHelp(back);return}
+ if(confirmed!==true&&(ios||browserProfile()==='embedded')&&hasChanges()){const p=node('div',null,'ds04-panel');p.append(node('p',t('warningFull'),'ds04-warning'),button(t('continueInstall'),()=>install(true,back)));dialog(t('installTitle'),p,back);return}
+ const origin=document.querySelector('.ds04-dialog[open]'),surface=origin?.firstElementChild;const same=()=>document.querySelector('.ds04-dialog[open]')===origin&&origin?.firstElementChild===surface;
+ busy=true;update();try{let result;if(mode==='modern')result=await n.install();else{const ev=deferred;deferred=null;result=await ev.prompt();if(ev.userChoice)result=await ev.userChoice;}
+ if(same()&&origin&&result?.outcome!=='dismissed')origin.close();else if(same()&&origin&&result?.outcome==='dismissed'&&back)back();
+ }catch(e){if(e?.name!=='AbortError'){if(mode==='modern')modernFailed=true;if(same())manualHelp(back)}else if(same()&&origin&&back)back()}finally{busy=false;update()}
+}
+function signature(){const e=node('div',null,'ds04-edu-signature');e.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="11 7 119 18" focusable="false" role="img" aria-label="Matthew EDU"><path d="M197 0H333V946C333 1054 330 1206 328 1333C381 1182 433 1034 469 946L859 0H984L1371 946C1407 1036 1462 1187 1511 1334C1509 1199 1507 1051 1507 946V0H1647V1490H1445L1032 468C1001 391 958 262 923 156C889 265 845 393 815 468L399 1490H197Z" transform="translate(11.000,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M465 -25C647 -25 762 74 811 177H821V0H954V759C954 1055 729 1133 554 1133C380 1133 204 1062 129 881L259 837C298 930 397 1012 557 1012C724 1012 819 921 819 771V745C819 660 712 658 527 636C275 605 97 534 97 313C97 96 262 -25 465 -25ZM485 96C340 96 233 173 233 307C233 439 341 497 528 520C617 531 780 551 819 588V429C819 247 688 96 485 96Z" transform="translate(26.312,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M549 1118H319V1384H183V1118H17V1000H183V255C183 81 290 -23 468 -11C503 -10 541 -4 570 5L542 122C518 117 488 112 469 111C367 101 319 153 319 264V1000H549Z" transform="translate(35.656,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M549 1118H319V1384H183V1118H17V1000H183V255C183 81 290 -23 468 -11C503 -10 541 -4 570 5L542 122C518 117 488 112 469 111C367 101 319 153 319 264V1000H549Z" transform="translate(40.734,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M307 697C307 889 439 1009 616 1009C788 1009 899 896 899 713V0H1035V723C1035 988 879 1133 652 1133C502 1133 376 1070 307 921V1490H171V0H307Z" transform="translate(45.812,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M624 -24C849 -24 1001 98 1052 239L923 280C882 182 782 98 625 98C399 98 256 264 250 518H1079V577C1079 957 848 1133 603 1133C311 1133 113 890 113 552C113 213 311 -24 624 -24ZM250 635C262 841 401 1011 603 1011C803 1011 928 852 942 635Z" transform="translate(55.828,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M411 0H552L743 625C774 732 805 848 835 966C865 847 895 734 927 625L1118 0H1258L1593 1118H1450L1279 516C1248 406 1216 286 1184 142C1152 287 1119 408 1089 516L910 1118H762L582 516C550 405 518 283 485 141C453 288 420 410 391 516L219 1118H76Z" transform="translate(65.688,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><rect x="87.234" y="7.000" width="1" height="18" fill="currentColor"/><path d="M135 0H1134V253H440V628H1080V877H440V1237H1132V1490H135Z" transform="translate(95.234,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M659 0C1112 0 1385 280 1385 746C1385 1210 1112 1490 664 1490H135V0ZM440 263V1227H646C931 1227 1081 1079 1081 746C1081 411 931 263 644 263Z" transform="translate(105.562,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/><path d="M750 -21C1118 -21 1365 197 1365 523V1490H1059V548C1059 374 937 249 750 249C563 249 440 374 440 548V1490H135V523C135 197 379 -21 750 -21Z" transform="translate(117.844,22.000) scale(0.0083008,-0.0083008)" fill="currentColor"/></svg>';return e}
+function productIcon(){const e=node('span');e.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--dg-color-brand-math)" d="M0 0h16v16H0z"/><path fill="var(--dg-color-brand-history)" d="M16 0h16v16H16z"/><path fill="var(--dg-color-brand-it)" d="M0 16h16v16H0z"/><path fill="var(--dg-color-brand-music)" d="M16 16h16v16H16z"/></svg>';return e.firstElementChild}
+function linkControls(p){const status=node('p',null,'ds04-status');status.setAttribute('role','status');const field=node('input',null,'ds04-url');field.readOnly=true;field.value=address;field.hidden=true;field.setAttribute('aria-label',t('address'));return {field,status,copyButton:button(t('copy'),()=>copy(field,status))}}
+function fallbackLinks(p){const d=data();for(const [name,url] of [['Telegram','https://t.me/share/url?'+new URLSearchParams({url:d.url,text:d.text})],['WhatsApp','https://wa.me/?text='+encodeURIComponent(d.text+' '+d.url)]]){const a=node('a',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a)}}
+async function share(fromMenu=false){if(!secure||shareBusy)return;const origin=document.querySelector('.ds04-dialog[open]'),surface=origin?.firstElementChild;const same=()=>document.querySelector('.ds04-dialog[open]')===origin&&origin?.firstElementChild===surface;shareBusy=true;try{if(shareAvailable(n,data())){await n.share(data());if(same()&&origin?.open)origin.close();return}}catch(e){if(e?.name==='AbortError')return}finally{shareBusy=false}if(!same())return;if(fromMenu===true)showMenu(true);else shareOptions()}
+function addShareActions(p,fromMenu=false,forceFallback=false){const c=linkControls(p);if(!forceFallback&&shareAvailable(n,data()))p.append(button(t('shareShort'),()=>share(fromMenu)));else fallbackLinks(p);const qr=button(t('qrAction'),()=>{try{showQrDialog(fromMenu?()=>showMenu(forceFallback):shareOptions)}catch{c.field.hidden=false;c.status.textContent=t('qrFail');c.field.focus()}});qr.setAttribute('aria-haspopup','dialog');p.append(qr,c.copyButton,c.field,c.status);return c;}
+function shareOptions(){const p=node('div',null,'ds04-panel ds04-menu');addShareActions(p,false,true);return dialog(t('shareShort'),p)}
+function showQrDialog(back){const p=node('div',null,'ds04-panel'),q=node('div',null,'ds04-qr');q.innerHTML=qrSvg(address);q.querySelector('svg').setAttribute('aria-label',t('qrLabel'));const c=linkControls(p);c.field.hidden=false;p.append(q,c.field,c.copyButton,c.status);return dialog(t('qrAction'),p,()=>{const d=back();[...(d?.querySelectorAll('button')||[])].find(b=>b.textContent===t('qrAction'))?.focus({preventScroll:true})})}
+function showMenu(forceFallback=false,focusKey=null){const p=node('div',null,'ds04-panel ds04-menu');const back=key=>()=>showMenu(forceFallback,key);if(routeNow()!=='standalone'){const i=button(installLabel(),()=>install(false,back('install')));i.dataset.ds04Install='';i.dataset.ftueMenuKey='install';p.append(i)}addShareActions(p,true,forceFallback);const f=button(t('features'),()=>showFeatures(false,back('features')),'ds04-help-entry'),h=button(t('help'),()=>showHelp(back('help')));f.dataset.ftueMenuKey='features';h.dataset.ftueMenuKey='help';p.append(f,h,signature());const release=document.querySelector('meta[name="ds04-release"]')?.content;if(release)p.append(node('div',t('version')+' '+release,'ds04-build'));const dialogEl=dialog('Расписон',p);if(focusKey)dialogEl?.querySelector('[data-ftue-menu-key="'+focusKey+'"]')?.focus({preventScroll:true});return dialogEl}
+function valueList(p,items,keys){p.replaceChildren();for(let i=0;i<items.length;i++){const [title,desc]=items[i],r=node('div',null,'ftue-item'),text=node('div');text.append(node('h3',title),node('p',desc));r.append(glyph(keys[i]),text);p.append(r)}}
+function showFeatures(first=false,back=()=>showMenu()){const p=node('div',null,'ds04-panel ds04-ftue'),id=node('div',null,'ftue-identity'),desc=node('div');desc.append(node('div',t('purpose'),'ftue-purpose'),node('div',t('classYear'),'ftue-class'));id.append(productIcon(),desc);const profiles=node('div',null,'ftue-profiles'),values=node('div',null,'ftue-values');profiles.setAttribute('role','group');profiles.setAttribute('aria-label',t('features'));let adult=window.App?.state?.preferences?.adultMode===true;const student=button(t('student'),()=>choose(false)),parent=button(t('parent'),()=>choose(true));profiles.append(student,parent);function choose(a){adult=a;student.setAttribute('aria-pressed',String(!a));parent.setAttribute('aria-pressed',String(a));valueList(values,t(a?'parentValues':'studentValues'),['calendar','clock',a?'note':'check','chart'])}choose(adult);p.append(id,node('p',t('profileHint'),'ftue-profile-hint'),profiles,values,node('p',t('modePath'),'ftue-profile-hint'));if(first)p.append(node('p',t(routeNow()==='standalone'?'installedHint':'menuHint'),'ftue-profile-hint'));const actions=node('div',null,'ds04-panel ftue-actions');actions.append(button(t('toSchedule'),closeCurrent,'ftue-primary'));const d=dialog('Расписон',p,first?null:back,actions);
+ if(first&&d){
+   let saving=false;
+   const finish=e=>{
+     e.preventDefault();e.stopImmediatePropagation();
+     if(saving)return;
+     saving=true;
+     d.close();
+     // Completion is best-effort durable; a failed write leaves pending intact.
+     ScheduleStorage.finishIntro().catch(()=>{});
+   };
+   for(const control of [actions.querySelector('button'),d.querySelector('.ds04-close')])control.addEventListener('click',finish,true);
+   d.addEventListener('cancel',finish);
+ }
+ return d}
+function showHelp(back=()=>showMenu()){const p=node('div',null,'ds04-panel ds04-ftue'),v=node('div',null,'ftue-values'),adult=window.App?.state?.preferences?.adultMode===true;valueList(v,[t('helpView'),t('helpEdit'),t(adult?'helpNotes':'helpPrep'),t('helpStats')],['calendar','menu',adult?'note':'check','chart']);p.append(v);return dialog(t('help'),p,back)}
+let introPresented=false;
+function firstContact(pending){
+ if(!pending||!secure||introPresented)return;
+ const active=document.querySelector('dialog[open]');
+ if(active){active.addEventListener('close',()=>firstContact(true),{once:true});return;}
+ if(showFeatures(true))introPresented=true;
+}
+function brand(){if(!secure)return null;const b=button('',()=>showMenu(),'ds04-brand');b.setAttribute('aria-label',t('menu'));b.setAttribute('aria-haspopup','dialog');b.append(productIcon());return b}
+function footer(){if(!secure)return null;const f=node('footer',null,'ds04-footer');const b=button(routeNow()==='standalone'?t('shareShort'):installLabel(),()=>routeNow()==='standalone'?share(false):install());b.dataset.ds04FooterAction='';b.disabled=busy;f.append(b);return f}
 async function persist(){if(!standalone()||persistAttempt)return;persistAttempt=true;try{if(typeof n.storage?.persisted==='function'&&await n.storage.persisted())return;if(typeof n.storage?.persist==='function')await n.storage.persist()}catch{}}
 if(secure&&'serviceWorker'in n)n.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
-if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer});
+if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer,firstContact});
 })();
 </script>
-<style id="typo04">
+<style id="typo05-roles">
 :root{--type-label:var(--dg-type-label-size);--type-body:var(--dg-type-body-size);--type-caption:var(--dg-type-caption-size)}
-.slot .bell,.day-nav .date-month,.week-heading-button .date-month,.head-tools button,.week-heading-button .week-range,.slot-number,.ys-subject,.ys-count,.ys-legend,.ys-note,.ys-rest,.ys-period,.ys-asof,.ys-progress,.schedule-dialog[data-st="settings"] .ed-field,.schedule-dialog[data-st="settings"] .st-group legend,.schedule-dialog[data-st] .st-note,.schedule-dialog[data-st="settings"] .ed-error{font-size:var(--type-label);line-height:1.285714}
-.day-nav .abbr,.week-heading-button,.week-heading-button small,.ys-summary h2,.ys-annual h2{font-size:var(--type-body);line-height:1.375}
-.week-grid .slot-number,.ys-month,.ys-weekday,.ds04-footer .ds04-build{font-size:var(--type-caption);line-height:1.333333}
+.slot .bell,.head-tools button,.slot-number,.schedule-dialog[data-st="settings"] .ed-field,.schedule-dialog[data-st="settings"] .st-group legend,.schedule-dialog[data-st] .st-note,.schedule-dialog[data-st="settings"] .ed-error{font-size:var(--type-label);line-height:var(--dg-type-label-leading)}
+.day-nav .abbr,.week-heading-button,.week-heading-button small{font-size:var(--dg-type-dense-body-size);line-height:1.375}
+.ys-summary h2,.ys-annual h2{font-size:var(--type-body);line-height:1.375}
+.ys-subject,.ys-count,.ys-legend,.ys-note,.ys-rest,.ys-period,.ys-asof,.ys-progress{font-size:var(--type-label);line-height:1.285714}
+.day-nav .date-month,.week-heading-button .date-month{font-size:var(--dg-type-dense-label-size);line-height:1.285714}
+.week-heading-button .week-range{font-size:var(--dg-type-dense-label-size);line-height:1.285714}
+.week-grid .slot-number,.ds04-footer .ds04-build{font-size:var(--type-caption);line-height:1.333333}
+.ys-month,.ys-weekday{font-size:var(--type-caption);line-height:1.333333}
 .week-grid .slot-title{font-size:var(--dg-type-lesson-week-size);line-height:var(--dg-type-lesson-week-leading);white-space:normal;overflow-wrap:anywhere}
 .ys-subject{display:grid;grid-template-columns:minmax(0,1fr) auto}
 .ys-subject-name{overflow-wrap:anywhere}
@@ -2914,7 +3000,16 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer});
 /* Measure actual unbreakable text using existing intrinsicWidth helper. */
 .ys-intrinsic .intrinsic-measure{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
 </style><style id="ux03">:where(:root[data-ux-context=C]) .day-toolbar>.operational{display:flex;flex-direction:column;align-items:stretch;gap:.25rem}:where(:root[data-ux-context=C]) .ux-plan{display:grid;gap:.125rem;min-inline-size:0;overflow-wrap:anywhere}:where(:root[data-ux-context=C]) .ux-date,:where(:root[data-ux-context=C]) .ux-source,:where(:root[data-ux-context=C]) .ux-flags,:where(:root[data-ux-context=C]) .ux-start,:where(:root[data-ux-context=C]) .ux-today-end{font-size:var(--type-label);line-height:1.285714;color:var(--dg-color-muted)}:where(:root[data-ux-context=C]) .ux-range{font-size:var(--type-body);line-height:1.375;color:var(--dg-color-text);font-weight:600;font-variant-numeric:tabular-nums}[data-ux-context=C] .ux-range{font-size:var(--ux-primary-size,1.25rem);line-height:1.333333}[data-ux-context=C] .operational-value{font-size:var(--type-body);line-height:1.375}[data-ux-context=C] .operational-answer{font-size:var(--type-label);line-height:1.285714}:where(:root[data-ux-context=C]) .ux-week-source{margin:.25rem 0;font-size:var(--type-label);line-height:1.285714;color:var(--dg-color-muted);overflow-wrap:anywhere}:where(:root[data-ux-context=C]) .week-heading-button .week-range{white-space:normal;overflow-wrap:anywhere}
-</style><style id="adult-type">:root[data-ux-context=C]{--type-caption:var(--dg-type-caption-size-adult);--type-label:var(--dg-type-label-size-adult);--type-body:var(--dg-type-body-size-adult);--dg-type-lesson-week-size:var(--dg-type-lesson-week-size-adult);--day-title:1.5rem;--day-leading:1.3333333333333333;--dg-lesson-day-reference-bell-height:1.5rem}:where(:root[data-ux-context=C]) .operational-context,:where(:root[data-ux-context=C]) .operational-answer,:where(:root[data-ux-context=C]) .period-nav button,:where(:root[data-ux-context=C]) .day-actions button,:where(:root[data-ux-context=C]) .uniform-notice,:where(:root[data-ux-context=C]) .free-position,:where(:root[data-ux-context=C]) .uncertain,:where(:root[data-ux-context=C]) .gesture-hint,:where(:root[data-ux-context=C]) .feedback,:where(:root[data-ux-context=C]) .storage-warning,:where(:root[data-ux-context=C]) .non-school small,:where(:root[data-ux-context=C]) .ds04-footer button,:where(:root[data-ux-context=C]) .ds04-panel p,:where(:root[data-ux-context=C]) .ds04-panel summary{font-size:1.125rem;line-height:1.33333333}:where(:root[data-ux-context=C]) .operational-value{font-size:1.5rem;line-height:1.33333333}:where(:root[data-ux-context=C]) .schedule-dialog,:where(:root[data-ux-context=C]) .schedule-dialog .ed-choice,:where(:root[data-ux-context=C]) .schedule-dialog[data-st="settings"] .ed-choice,:where(:root[data-ux-context=C]) .schedule-dialog input:not([type=radio]):not([type=checkbox]),:where(:root[data-ux-context=C]) .schedule-dialog select,:where(:root[data-ux-context=C]) .schedule-dialog button:not(.ed-icon),:where(:root[data-ux-context=C]) .schedule-dialog[data-st="settings"] input.st-time,:where(:root[data-ux-context=C]) .schedule-dialog p:not(.st-note),:where(:root[data-ux-context=C]) .ds04-step{font-size:1.25rem;line-height:1.30000000}:where(:root[data-ux-context=C]) .schedule-dialog .ed-field,:where(:root[data-ux-context=C]) .schedule-dialog .ed-scope legend,:where(:root[data-ux-context=C]) .schedule-dialog[data-st="settings"] .ed-actions button{font-size:1.125rem;line-height:1.33333333}:where(:root[data-ux-context=C]) .schedule-dialog h2,:where(:root[data-ux-context=C]) .schedule-dialog[data-st="settings"] h2,:where(:root[data-ux-context=C]) .schedule-dialog.ds04-dialog .ed-head h2,:where(:root[data-ux-context=C]) .ys-head h1{font-size:1.5rem;line-height:1.33333333}:where(:root[data-ux-context=C]) .non-school,:where(:root[data-ux-context=C]) .week-grid .non-school,:where(:root[data-ux-context=C]) .preparation-heading{font-size:1.25rem;line-height:1.30000000}:where(:root[data-ux-context=C]) #egg-snake-header,:where(:root[data-ux-context=C]) #egg-snake-footer,:where(:root[data-ux-context=C]) #egg-snake-header strong{font-size:1.125rem;line-height:1.33333333}</style><style id="adult-contrast">:where(:root[data-ux-context=C]) .slot:not([data-temporal-surface=lesson]):not(.is-current) :is(.bell,.slot-number){color:var(--dg-color-text)}</style><style id="ux04">[data-ux-context=C] .ux-plan{gap:0;inline-size:100%;min-width:0}[data-ux-context=C] .day-toolbar>.operational{gap:.125rem;align-items:stretch}[data-ux-context=C] .ux-date{font-size:var(--type-label);line-height:1.333333;color:var(--dg-color-text)}[data-ux-context=C] .ux-range{font-size:1.5rem;line-height:1.333333;font-weight:600;overflow-wrap:anywhere}[data-ux-context=C] :is(.ux-start,.ux-flags){font-size:var(--type-label);line-height:1.333333;color:var(--dg-color-secondary)}[data-ux-context=C] :is(.ux-source,.ux-week-source){font-size:var(--type-caption);line-height:1.333333;color:var(--dg-color-muted)}[data-ux-context=C] :is(.ux-end-line,.ux-start-line){display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 .5rem;min-inline-size:0}[data-ux-context=C] :is(.ux-start,.ux-range){min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}[data-ux-context=C] .operational-value{font-size:var(--type-label);line-height:1.333333;font-weight:500;color:var(--dg-color-secondary)}[data-ux-context=C] .operational-answer{font-size:var(--type-label);line-height:1.333333}[data-ux-context=C] .day-toolbar{align-items:center}
+</style><style id="typo05-common">.operational-context,.operational-answer,.period-nav button,.day-actions button,.uniform-notice,.free-position,.uncertain,.gesture-hint,.feedback,.storage-warning,.non-school small,.ds04-footer button,.ds04-panel p,.ds04-panel summary{font-size:var(--dg-type-label-size);line-height:var(--dg-type-label-leading)}.operational-value{font-size:var(--dg-type-title-size);line-height:var(--dg-type-title-leading)}.schedule-dialog,.schedule-dialog .ed-choice,.schedule-dialog[data-st="settings"] .ed-choice,.schedule-dialog input:not([type=radio]):not([type=checkbox]),.schedule-dialog select,.schedule-dialog button:not(.ed-icon),.schedule-dialog[data-st="settings"] input.st-time,.schedule-dialog p:not(.st-note),.ds04-step{font-size:var(--dg-type-body-size);line-height:var(--dg-type-body-leading)}.schedule-dialog .ed-field,.schedule-dialog .ed-scope legend,.schedule-dialog[data-st="settings"] .ed-actions button{font-size:var(--dg-type-label-size);line-height:var(--dg-type-label-leading)}.schedule-dialog h2,.schedule-dialog[data-st="settings"] h2,.schedule-dialog.ds04-dialog .ed-head h2, .ys-head h1{font-size:var(--dg-type-title-size);line-height:var(--dg-type-title-leading)}.non-school,.week-grid .non-school,.preparation-heading{font-size:var(--dg-type-body-size);line-height:var(--dg-type-body-leading)}#egg-snake-header,#egg-snake-footer,#egg-snake-header strong{font-size:var(--dg-type-label-size);line-height:var(--dg-type-label-leading)}
+/* Dense analytic projection and compact orientation surface. No profile-based type overrides. */
+#year-statistics:has(.ys-subjects){--type-caption:var(--dg-type-dense-caption-size);--type-label:var(--dg-type-dense-label-size);--type-body:var(--dg-type-dense-body-size)}
+#year-statistics:has(.ys-subjects) .ys-head h1{font-size:var(--dg-type-body-size);line-height:1.2}
+.schedule-dialog.ds04-features-display{--type-caption:var(--dg-type-dense-caption-size);--type-label:var(--dg-type-dense-label-size);--type-body:var(--dg-type-dense-body-size)}
+.schedule-dialog.ds04-features-display .ftue-profiles button,.schedule-dialog.ds04-features-display .ftue-primary{font-size:var(--type-body);line-height:1.375}
+.schedule-dialog.ds04-features-display .ds04-panel p{font-size:var(--type-label);line-height:1.4}
+.schedule-dialog.ds04-features-display .ds04-panel .ftue-profile-hint{font-size:var(--type-caption);line-height:1.4}
+/* The two functional projections share text roles, but preserve their content-dependent layout. */
+</style><style id="adult-contrast">:where(:root[data-ux-context=C]) .slot:not([data-temporal-surface=lesson]):not(.is-current) :is(.bell,.slot-number){color:var(--dg-color-text)}</style><style id="ux04">[data-ux-context=C] .ux-plan{gap:0;inline-size:100%;min-width:0}[data-ux-context=C] .day-toolbar>.operational{gap:.125rem;align-items:stretch}[data-ux-context=C] .ux-date{font-size:var(--type-label);line-height:1.333333;color:var(--dg-color-text)}[data-ux-context=C] .ux-range{font-size:1.5rem;line-height:1.333333;font-weight:600;overflow-wrap:anywhere}[data-ux-context=C] :is(.ux-start,.ux-flags){font-size:var(--type-label);line-height:1.333333;color:var(--dg-color-secondary)}[data-ux-context=C] :is(.ux-source,.ux-week-source){font-size:var(--type-caption);line-height:1.333333;color:var(--dg-color-muted)}[data-ux-context=C] :is(.ux-end-line,.ux-start-line){display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 .5rem;min-inline-size:0}[data-ux-context=C] :is(.ux-start,.ux-range){min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}[data-ux-context=C] .operational-value{font-size:var(--type-label);line-height:1.333333;font-weight:500;color:var(--dg-color-secondary)}[data-ux-context=C] .operational-answer{font-size:var(--type-label);line-height:1.333333}[data-ux-context=C] .day-toolbar{align-items:center}
 </style><style id="calendar-common">/* CAL01: common calendar controls; independent of presentation context. */
 .calendar-head .context-date{font-size:1rem;line-height:1.375}
 @media (max-width:400px){.calendar-head .context-date{font-size:.875rem;line-height:1.285714}}
@@ -2929,7 +3024,7 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer});
 .day-nav[data-calendar-layout=list] button{flex-direction:row;justify-content:space-between;gap:.5rem;padding-inline:.5rem;min-height:48px}
 .day-nav[data-calendar-layout=list] button[data-month-start]{border-inline-start-color:transparent;border-block-start-color:var(--dg-color-border)}
 </style><style id="adult-planning">.context-date .plan-month-trigger{font:inherit;color:inherit;background:transparent;border:0;min-width:0;max-width:100%;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:.25em;white-space:normal;overflow-wrap:anywhere;text-align:center;min-height:44px}
-.plan-chevron{flex:none;color:var(--dg-color-muted)}
+.plan-month-trigger .ui-icon{flex:none;color:var(--dg-color-text)}.plan-month-trigger .ui-icon .icon{width:1.25rem;height:1.25rem}.plan-month-trigger>span:last-child{min-width:0;overflow-wrap:anywhere}
 .plan-month-controls{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.65fr) auto;gap:4px;align-items:end;margin-bottom:.5rem}
 .plan-month-controls .ed-field{margin:0}.plan-month-controls button{min-height:44px;min-width:32px;padding:4px!important}.plan-month-controls input,.plan-month-controls select{width:100%;min-width:0;max-width:100%;font:inherit}
 .plan-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;min-width:0;--plan-mark:var(--dg-color-link)}
@@ -3018,7 +3113,7 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer});
 :root[data-ux-context=C] .unresolved-note-row .probe-action{min-height:48px;min-width:0}
 </style><style id="simplicity04-r1">
 .day-overflow-zone{display:flex;justify-content:flex-end;min-width:0}.day-overflow-zone[hidden]{display:none!important}.day-overflow{display:grid;place-items:center;width:48px;height:48px;min-width:48px;border:0;background:transparent;color:var(--dg-color-muted);padding:0;cursor:pointer;touch-action:pan-y pinch-zoom}.day-overflow:focus-visible,.day-menu-list button:focus-visible,.day-pick-instruction button:focus-visible{outline:2px solid var(--dg-color-focus);outline-offset:-2px}.day-menu-layer{position:fixed;inset:0;z-index:1200}.day-menu-shield{position:absolute;inset:0;touch-action:none}.day-menu-list{position:fixed;display:flex;flex-direction:column;box-sizing:border-box;width:max-content;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;background:var(--dg-color-dialog-input-bg);color:var(--dg-color-text);box-shadow:0 2px 6px var(--dg-color-day-menu-shadow);border:1px solid var(--dg-color-border)}.day-menu-list button{min-height:48px;padding:8px 16px;text-align:start;border:0;background:transparent;color:inherit;font:inherit;font-size:var(--type-label);overflow-wrap:anywhere;white-space:normal;cursor:pointer}.day-menu-list button:hover,.day-menu-list button:focus-visible{background:var(--dg-color-dialog-bg,var(--dg-color-dialog-input-bg))}.day-pick-instruction{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:var(--type-label);padding-block:4px}.day-pick-instruction button{min-height:48px;padding:8px;border:0;color:var(--dg-color-link);background:transparent;font:inherit}.memo-picking .lesson-list [data-probe-tap]{outline:2px solid var(--dg-color-focus);outline-offset:-2px}
-</style><style id="weather-r1">:root[data-ux-context=C] .uxr1-weather{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .5rem;margin-block:.15rem .3rem;min-width:0;font-size:var(--type-label);line-height:1.3;color:var(--dg-color-secondary)}:root[data-ux-context=C] .uxr1-weather-point{display:flex;align-items:center;gap:.25rem;max-width:100%;flex-wrap:wrap;font-variant-numeric:tabular-nums}:root[data-ux-context=C] .uxr1-weather-point[data-boundary=end]{margin-inline-start:auto;justify-content:flex-end}:root[data-ux-context=C] .uxr1-weather-icon{display:inline-flex;flex:none;line-height:1}:root[data-ux-context=C] .uxr1-weather-icon svg{width:1.25em;height:1.25em}:root[data-ux-context=C] .uxr1-weather-temp{color:var(--dg-color-text)}
+</style><style id="weather-r1">:root[data-ux-context=C] .uxr1-weather{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .5rem;margin-block:.15rem .3rem;min-width:0;font-size:var(--type-label);line-height:1.3;color:var(--dg-color-secondary)}:root[data-ux-context=C] .uxr1-weather-point{display:flex;align-items:center;gap:.25rem;max-width:100%;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}:root[data-ux-context=C] .uxr1-weather-point[data-boundary=start]{margin-inline-end:auto}:root[data-ux-context=C] .uxr1-weather-point[data-boundary=end]{margin-inline-start:auto}:root[data-ux-context=C] .uxr1-weather-icon{display:inline-flex;flex:none;line-height:1}:root[data-ux-context=C] .uxr1-weather-icon svg{width:1.25em;height:1.25em}:root[data-ux-context=C] .uxr1-weather-temp{color:var(--dg-color-text)}
 :root[data-ux-context=C] .uxr1-weather[aria-hidden=true]{visibility:hidden}
 :root[data-ux-context=C] .uxr1-weather-point[aria-hidden=true]{visibility:hidden}
 :root[data-ux-context=C] .weather-attribution{overflow-wrap:anywhere}
@@ -3207,16 +3302,22 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({brand,footer});
 #year-statistics .sa06:not([data-reflow=stacked]) .sa06-rank-cell>.sa06-rank-number{grid-row:2;align-self:baseline}
 #year-statistics .sa06:not([data-reflow=stacked]) .sa06-rank-cell>:is(.sa06-caption,.sa06-tie){grid-row:3;align-self:start}
 
-#year-statistics .sa06-rank-cell[data-subject="ka"]{--sa06-subject-fill:var(--dg-color-subject-ka)}
-#year-statistics .sa06-rank-cell[data-subject="math"]{--sa06-subject-fill:var(--dg-color-subject-math)}
-#year-statistics .sa06-rank-cell[data-subject="nature"]{--sa06-subject-fill:var(--dg-color-subject-nature)}
-#year-statistics .sa06-rank-cell[data-subject="history"]{--sa06-subject-fill:var(--dg-color-subject-history)}
-#year-statistics .sa06-rank-cell[data-subject="ru"]{--sa06-subject-fill:var(--dg-color-subject-ru)}
-#year-statistics .sa06-rank-cell[data-subject="en"]{--sa06-subject-fill:var(--dg-color-subject-en)}
-#year-statistics .sa06-rank-cell[data-subject="lit"]{--sa06-subject-fill:var(--dg-color-subject-lit)}
-#year-statistics .sa06-rank-cell[data-subject="art"]{--sa06-subject-fill:var(--dg-color-subject-art)}
-#year-statistics .sa06-rank-cell[data-subject="it"]{--sa06-subject-fill:var(--dg-color-subject-it)}
-#year-statistics .sa06-rank-cell[data-subject="music"]{--sa06-subject-fill:var(--dg-color-subject-music)}
+#year-statistics :is(.sa06-rank-cell,.ys-subject)[data-subject="ka"]{--sa06-subject-fill:var(--dg-color-subject-ka)}
+#year-statistics :is(.sa06-rank-cell,.ys-subject)[data-subject="math"]{--sa06-subject-fill:var(--dg-color-subject-math)}
+#year-statistics :is(.sa06-rank-cell,.ys-subject)[data-subject="nature"]{--sa06-subject-fill:var(--dg-color-subject-nature)}
+#year-statistics :is(.sa06-rank-cell,.ys-subject)[data-subject="history"]{--sa06-subject-fill:var(--dg-color-subject-history)}
+#year-statistics :is(.sa06-rank-cell,.ys-subject)[data-subject="ru"]{--sa06-subject-fill:var(--dg-color-subject-ru)}
+#year-statistics :is(.sa06-rank-cell,.ys-subject)[data-subject="en"]{--sa06-subject-fill:var(--dg-color-subject-en)}
+#year-statistics :is(.sa06-rank-cell,.ys-subject)[data-subject="lit"]{--sa06-subject-fill:var(--dg-color-subject-lit)}
+#year-statistics :is(.sa06-rank-cell,.ys-subject)[data-subject="art"]{--sa06-subject-fill:var(--dg-color-subject-art)}
+#year-statistics :is(.sa06-rank-cell,.ys-subject)[data-subject="it"]{--sa06-subject-fill:var(--dg-color-subject-it)}
+#year-statistics :is(.sa06-rank-cell,.ys-subject)[data-subject="music"]{--sa06-subject-fill:var(--dg-color-subject-music)}
+/* COLOR04-B: subject identity on all pupil statistics cards; existing palette. */
+#year-statistics .ys-subject-grid{gap:var(--dg-rhythm-inline);}
+#year-statistics .ys-subject{padding:var(--dg-rhythm-inline);align-items:center;border-radius:var(--dg-lesson-week-radius,0px);}
+#year-statistics .ys-subject[data-subject]{background:var(--sa06-subject-fill,transparent);color:var(--dg-color-text);}
+#year-statistics .ys-subject[data-subject] .ys-subject-name{color:inherit;}
+@media(forced-colors:active){#year-statistics .ys-subject{background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText;}}
 /* COLOR04-C: group subject and value, only the first three displayed positions. */
 #year-statistics .sa06-rank-cell{padding-inline:var(--dg-rhythm-inline)}
 #year-statistics .sa06-rank:is([data-rank="1"],[data-rank="2"],[data-rank="3"]) .sa06-rank-cell[data-subject]{background:var(--sa06-subject-fill,transparent);color:var(--dg-color-text);padding-block:var(--dg-rhythm-inline);border-radius:var(--dg-lesson-week-radius,0px)}
@@ -4297,6 +4398,7 @@ const Memo=(()=>{
   'use strict';
   const key='school-schedule.personal.v1', dbName='raspison.personal.v2', table='document';
   function create(getStorage,getModel,getDB=()=>scope.indexedDB){
+    const introKey="firstContact.pending.v1";
     function parse(raw) {
       if (typeof raw !== 'string' || !raw.trim()) throw Locale.error('error.storageEmpty');
       let state;
@@ -4367,12 +4469,13 @@ const Memo=(()=>{
         tx.onabort=()=>reject(failure||Locale.error('error.storageWrite'));
         const st=tx.objectStore(table),req=st.get(key);
         req.onsuccess=()=>{try{
-          let record=req.result;
+          let record=req.result;let fresh=false;
           if(record===undefined){
             if(!initialize)throw Locale.error('error.storageLockUnavailable');
             // Import exactly once, under the same exclusive transaction as initialization.
-            let raw=null;try{raw=getStorage().getItem(key);}catch{/* Legacy storage is optional before launch. */}
+            let raw=null;try{raw=getStorage().getItem(key);fresh=raw===null;}catch{fresh=true;/* Unknown legacy state: do not suppress first contact. */}
             record={rev:0,raw};st.put(record,key);
+            if(fresh)st.put(true,introKey);
           }
           const current=decode(record);
           const reconciled=initialize?getModel().reconcileMemos(current.state,globalThis.CALENDAR):current.state;
@@ -4384,6 +4487,10 @@ const Memo=(()=>{
               const rev=current.rev+1;if(!Number.isSafeInteger(rev))throw Locale.error('error.storageWrite');
               const raw=JSON.stringify(current.state);parse(raw);st.put({rev,raw},key);out={...current,rev};
             }else out=current;
+            if(initialize){
+              const intro=st.get(introKey);
+              intro.onsuccess=()=>{out.introPending=intro.result===true;};
+            }
             return;
           }
           const next=operation(current);
@@ -4397,11 +4504,20 @@ const Memo=(()=>{
     }
     async function load(){
       try{return await transact(null,true,true);}
-      catch(error){return {state:getModel().defaults(),rev:null,warning:error?.code?.startsWith('error.storage')&&error.code!=='error.storageLockUnavailable'?'warning.storageUnreadable':'warning.storageUnavailable'};}
+      catch(error){return {state:getModel().defaults(),rev:null,introPending:true,warning:error?.code?.startsWith('error.storage')&&error.code!=='error.storageLockUnavailable'?'warning.storageUnreadable':'warning.storageUnavailable'};}
     }
     function read(){return transact(null,false);}
     function update(operation){return transact(operation,true);}
-    return {load,read,update,key};
+    async function finishIntro(){
+      const db=await connect();
+      return new Promise((resolve,reject)=>{
+        const tx=db.transaction(table,'readwrite');
+        tx.oncomplete=resolve;
+        tx.onabort=()=>reject(tx.error);
+        tx.objectStore(table).delete(introKey);
+      });
+    }
+    return {load,read,update,key,finishIntro};
   }
   scope.ScheduleStorage=create(()=>scope.localStorage,()=>Model);
   if(typeof module!=='undefined'&&module.exports)module.exports={create,key,dbName,table};
@@ -4595,7 +4711,7 @@ globalThis.Editor = (() => {
       if(yearView){const prev=arrow('chevron--left',()=>shiftYear(-1),'macro-arrow',t('prev')),next=arrow('chevron--right',()=>shiftYear(1),'macro-arrow',t('next'));
         const year=input('number',String(yearNumber));year.className='macro-year-input';year.min='1';year.max='9999';year.step='1';year.setAttribute('aria-label',Locale.t('plan.year'));prev.disabled=yearNumber<=1;next.disabled=yearNumber>=9999;
         year.addEventListener('change',()=>{const y=Number(year.value);if(!Number.isInteger(y)||y<1||y>9999||!valid(iso(y,6))){year.setAttribute('aria-invalid','true');return;}yearNumber=y;renderYear();focus(header.querySelector('input'));});header.append(prev,year,next);
-      }else{const title=btn(String(+p.cursor.slice(0,4))+' ',()=>openYear(),'macro-title',Locale.t('plan.year')+' '+p.cursor.slice(0,4));title.insertAdjacentHTML('beforeend',MACRO_ICONS['chevron--down']);header.append(title);}
+      }else{const title=btn(String(+p.cursor.slice(0,4))+' ',()=>openYear(),'macro-title',Locale.t('plan.year')+' '+p.cursor.slice(0,4));title.title=Locale.t('plan.year');title.insertAdjacentHTML('beforeend',MACRO_ICONS['chevron--down']);header.append(title);}
       header.append(btn(Locale.t('app.today'),()=>selectDay(app.getToday()),'macro-today'));
     }
     function cell(d,mini=false){const s=summary(d);let b;if(mini){b=el('span','macro-mini');b.dataset.day=d;b.dataset.kind=s.mark;b.dataset.today=String(d===today);b.dataset.selected=String(d===date);b.dataset.note=String(notes.has(d));b.append(el('span','macro-mini-num',String(+d.slice(8))));return b;}
@@ -5261,6 +5377,7 @@ globalThis.Editor = (() => {
     next:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
     checklist:'<path d="m3 6 2 2 4-4M11 6h10M3 12l2 2 4-4M11 12h10M3 18l2 2 4-4M11 18h10"/>',
     close:'<path d="m6 6 12 12M18 6 6 18"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4m8-4v4M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2"/>',
     statistics:'<path d="M5 19V12m7 7V5m7 14V9"/>'
   };
   // Settings, Draggable and Checkmark: IBM Carbon, Apache-2.0 (see DESIGN_SYSTEM.md).
@@ -5463,7 +5580,9 @@ globalThis.Editor = (() => {
     const monday=Model.monday(date), days=[];
     for(let n=0;n<7;n++) {
       const d=Model.addDays(monday,n), data=resolved(d);
-      if(view()==='day'||n<5||data.kind!=='off'||d===selected||d===clock.today) days.push(data);
+      // WEEK06-R3: week is a lesson overview, not a seven-day organizer.
+      // Day navigation and macro calendar retain every date; never hide assigned lessons.
+      if(view()==='day'||n<5||data.lessons.length>0) days.push(data);
     }
     return days;
   }
@@ -5477,7 +5596,7 @@ globalThis.Editor = (() => {
     const year=yearCross?' '+first.slice(0,4)+'–'+last.slice(0,4):first.slice(0,4)!==clock.today.slice(0,4)?' '+first.slice(0,4):'';
     const prev=button(Locale.t('app.prevWeek'),'prev-week');prev.textContent='‹';prev.className='week-arrow';
     const next=button(Locale.t('app.nextWeek'),'next-week');next.textContent='›';next.className='week-arrow';
-    const title=node('h1','context-date');if(adultContext()&&!preparing()&&!editMode){const open=button(Locale.t('plan.open')+' · '+month+year,'month');open.className='plan-month-trigger';open.setAttribute('aria-haspopup','dialog');open.append(node('span','',month+year),node('span','plan-chevron','⌄'));title.append(open);}else title.textContent=month+year;
+    const title=node('h1','context-date');if(adultContext()&&!preparing()&&!editMode){const open=button(Locale.t('plan.open')+' · '+month+year,'month');open.className='plan-month-trigger';open.setAttribute('aria-haspopup','dialog');open.title=Locale.t('plan.open');open.append(icon('calendar'),node('span','',month+year));title.append(open);}else title.textContent=month+year;
     calendar.append(prev,title,next);
     const tools=node('div','head-tools'),target=view()==='week'?Locale.t('app.day'):Locale.t('app.week');
     const v=button(target,'view');v.title=Locale.t('app.switchView');v.append(icon(view()==='week'?'day':'week'),node('span','mode-label',target));
@@ -5671,7 +5790,10 @@ globalThis.Editor = (() => {
     if(lesson.canceled)spoken+=Locale.t('app.canceledSuffix');
     if(actual)spoken+=Locale.t('app.currentSuffix');
     if(editable&&!weekly&&editMode&&!prepare)spoken+=' · '+Locale.t('editor.replaceLesson');
-    const shell=node('span','slot-text'),title=node('span','slot-title',name);title.lang=Locale.subjectLanguage(lesson.subject);shell.append(title);
+    const shell=node('span','slot-text'),title=node('span','slot-title',name);title.lang=Locale.subjectLanguage(lesson.subject);
+    // Preserve the full Georgian compound subject name with a natural optional break.
+    if(weekly&&name==='ბუნებისმეტყველება')title.replaceChildren(document.createTextNode('ბუნების'),node('wbr'),document.createTextNode('მეტყველება'));
+    shell.append(title);
     const interval=!weekly&&!preparing&&lesson.start&&lesson.end&&!lesson.canceled?lesson.start+'–'+lesson.end:null;
     if(interval){const time=node('small','bell bell-stacked',interval);time.setAttribute('aria-hidden','true');shell.append(time);spoken+=', '+interval;}
     body.append(node('span','slot-number',label??''),shell);
@@ -5835,7 +5957,7 @@ globalThis.Editor = (() => {
     const grid=statsBody.querySelector('.ys-subject-grid');if(!grid)return;
     delete grid.dataset.pairs;let required=0;
     for(const pair of grid.querySelectorAll('.ys-subject')){
-      const c=getComputedStyle(pair),gap=parseFloat(c.columnGap)||0;
+      const c=getComputedStyle(pair),gap=(parseFloat(c.columnGap)||0)+['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'].reduce((n,k)=>n+(parseFloat(c[k])||0),0);
       required=Math.max(required,intrinsicWidth(pair.querySelector('.ys-subject-name'),true)+intrinsicWidth(pair.querySelector('.ys-subject-value'))+gap);
     }
     grid.style.setProperty('--pair-min',Math.ceil(required)+'px');
@@ -5864,12 +5986,12 @@ globalThis.Editor = (() => {
     clock=next;
     if(!selected||selection==='auto'&&!preparing()&&!editMode&&!dragging)selected=autoDate(clock);
   }
-  // Weather is an optional projection. The live allowlist stays empty until W00.
-  const WEATHER_ORIGINS = Object.freeze({});
-  const WEATHER_ENABLED=Object.freeze({A:WEATHER_ORIGINS[location.origin]?.includes('A')===true,B:location.protocol==='https:'&&WEATHER_ORIGINS[location.origin]?.includes('B')===true});
+  // WEATHER04: owner-authorized live Open-Meteo on HTTPS, including deployment mirrors.
+  // MET Norway remains disabled; its direct-browser policy is not qualified.
+  const WEATHER_ENABLED=Object.freeze({A:globalThis.isSecureContext===true&&location.protocol==='https:',B:false});
   const WEATHER_CONFIG='v2:41.72,44.79:Asia/Tbilisi:legend1:'+Number(WEATHER_ENABLED.A)+Number(WEATHER_ENABLED.B);
   const weatherIcons={"sun": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M16,12a4,4,0,1,1-4,4,4.0045,4.0045,0,0,1,4-4m0-2a6,6,0,1,0,6,6,6,6,0,0,0-6-6Z\" transform=\"translate(0 0.0049)\"/><rect x=\"6.8536\" y=\"5.3745\" width=\"1.9998\" height=\"4.958\" transform=\"translate(-3.253 7.8584) rotate(-45)\"/><rect x=\"2\" y=\"15.0049\" width=\"5\" height=\"2\"/><rect x=\"5.3745\" y=\"23.1466\" width=\"4.958\" height=\"1.9998\" transform=\"translate(-14.7739 12.6305) rotate(-45)\"/><rect x=\"15\" y=\"25.0049\" width=\"2\" height=\"5\"/><rect x=\"23.1466\" y=\"21.6675\" width=\"1.9998\" height=\"4.958\" transform=\"translate(-10.0018 24.1514) rotate(-45)\"/><rect x=\"25\" y=\"15.0049\" width=\"5\" height=\"2\"/><rect x=\"21.6675\" y=\"6.8536\" width=\"4.958\" height=\"1.9998\" transform=\"translate(1.5191 19.3793) rotate(-45)\"/><rect x=\"15\" y=\"2.0049\" width=\"2\" height=\"5\"/></svg>", "cloudy": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M30.0005,15.5005a6.5324,6.5324,0,0,0-5.1992-6.3638,8.9943,8.9943,0,0,0-17.6006,0,6.5321,6.5321,0,0,0-5.2,6.3638,6.4543,6.4543,0,0,0,1.6887,4.35A5.9829,5.9829,0,0,0,8,30H19a5.9764,5.9764,0,0,0,5.6094-8.1016A6.5051,6.5051,0,0,0,30.0005,15.5005ZM19,28H8a3.9925,3.9925,0,0,1-.6731-7.9292L7.99,19.958l.1458-.6562a5.496,5.496,0,0,1,10.7294,0l.1458.6562.6626.1128A3.9925,3.9925,0,0,1,19,28Zm4.5-8h-.0554a5.9562,5.9562,0,0,0-2.7959-1.7564,7.4952,7.4952,0,0,0-14.2984,0,5.9877,5.9877,0,0,0-1.0315.4073A4.4446,4.4446,0,0,1,4,15.5005a4.5171,4.5171,0,0,1,4.144-4.481l.8155-.0639.0991-.812a6.9938,6.9938,0,0,1,13.8838,0l.0986.812.8154.0639a4.4975,4.4975,0,0,1-.3564,8.981Z\"/></svg>", "partly-cloudy": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"27\" y=\"15\" width=\"4\" height=\"2\"/><rect x=\"23.0857\" y=\"5.7938\" width=\"4.2426\" height=\"1.9998\" transform=\"translate(2.5791 19.8139) rotate(-45)\"/><rect x=\"15\" y=\"1\" width=\"2\" height=\"4\"/><rect x=\"4.6716\" y=\"24.2078\" width=\"4.2426\" height=\"1.9998\" transform=\"translate(-15.8349 12.1865) rotate(-45)\"/><rect x=\"5.7931\" y=\"4.6723\" width=\"1.9998\" height=\"4.2426\" transform=\"translate(-2.8142 6.7932) rotate(-45)\"/><rect x=\"1\" y=\"15\" width=\"4\" height=\"2\"/><path d=\"M26.7939,20.3418a6.9617,6.9617,0,0,0-1.8681-3.2671A8.485,8.485,0,0,0,25,16a9,9,0,1,0-14.585,7.0332A4.9771,4.9771,0,0,0,15,30H25a4.9947,4.9947,0,0,0,1.7939-9.6582ZM9,16a6.9955,6.9955,0,0,1,13.9849-.2969A6.8883,6.8883,0,0,0,20,15a7.04,7.04,0,0,0-6.7944,5.3418A4.986,4.986,0,0,0,11.5618,21.39,6.9675,6.9675,0,0,1,9,16ZM25,28H15a2.9945,2.9945,0,0,1-.6963-5.9082l.6587-.1572.0986-.67a4.9923,4.9923,0,0,1,9.878,0l.0986.6695.6587.1572A2.9945,2.9945,0,0,1,25,28Z\"/></svg>", "rain": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" width=\"32\" height=\"32\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M23.5,22H8.5A6.5,6.5,0,0,1,7.2,9.14a9,9,0,0,1,17.6,0A6.5,6.5,0,0,1,23.5,22ZM16,4a7,7,0,0,0-6.94,6.14L9,11,8.14,11a4.5,4.5,0,0,0,.36,9h15a4.5,4.5,0,0,0,.36-9L23,11l-.1-.82A7,7,0,0,0,16,4Z\"/><path d=\"M14,30a.93.93,0,0,1-.45-.11,1,1,0,0,1-.44-1.34l2-4a1,1,0,1,1,1.78.9l-2,4A1,1,0,0,1,14,30Z\"/><path d=\"M20,30a.93.93,0,0,1-.45-.11,1,1,0,0,1-.44-1.34l2-4a1,1,0,1,1,1.78.9l-2,4A1,1,0,0,1,20,30Z\"/><path d=\"M8,30a.93.93,0,0,1-.45-.11,1,1,0,0,1-.44-1.34l2-4a1,1,0,1,1,1.78.9l-2,4A1,1,0,0,1,8,30Z\"/></svg>", "snow": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" width=\"32\" height=\"32\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M23.5,22H8.5A6.5,6.5,0,0,1,7.2,9.14a9,9,0,0,1,17.6,0A6.5,6.5,0,0,1,23.5,22ZM16,4a7,7,0,0,0-6.94,6.14L9,11,8.14,11a4.5,4.5,0,0,0,.36,9h15a4.5,4.5,0,0,0,.36-9L23,11l-.1-.82A7,7,0,0,0,16,4Z\"/><polygon points=\"12 25.05 10.95 24 9.5 25.45 8.05 24 7 25.05 8.45 26.5 7 27.95 8.05 29 9.5 27.55 10.95 29 12 27.95 10.55 26.5 12 25.05\"/><polygon points=\"26 25.05 24.95 24 23.5 25.45 22.05 24 21 25.05 22.45 26.5 21 27.95 22.05 29 23.5 27.55 24.95 29 26 27.95 24.55 26.5 26 25.05\"/><polygon points=\"19 27.05 17.95 26 16.5 27.45 15.05 26 14 27.05 15.45 28.5 14 29.95 15.05 31 16.5 29.55 17.95 31 19 29.95 17.55 28.5 19 27.05\"/></svg>", "moon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M13.5025,5.4136A15.0755,15.0755,0,0,0,25.096,23.6082a11.1134,11.1134,0,0,1-7.9749,3.3893c-.1385,0-.2782.0051-.4178,0A11.0944,11.0944,0,0,1,13.5025,5.4136M14.98,3a1.0024,1.0024,0,0,0-.1746.0156A13.0959,13.0959,0,0,0,16.63,28.9973c.1641.006.3282,0,.4909,0a13.0724,13.0724,0,0,0,10.702-5.5556,1.0094,1.0094,0,0,0-.7833-1.5644A13.08,13.08,0,0,1,15.8892,4.38,1.0149,1.0149,0,0,0,14.98,3Z\"/></svg>", "partly-cloudy--night": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M30,19a4.974,4.974,0,0,0-3.2061-4.6582A6.9711,6.9711,0,0,0,13.7578,12.9a13.1418,13.1418,0,0,1,.1314-8.52A1.015,1.015,0,0,0,12.98,3a.9825.9825,0,0,0-.1746.0156A13.0958,13.0958,0,0,0,14.63,28.9971c.164.0063.3281,0,.4907,0a13.0412,13.0412,0,0,0,10.29-5.0386A4.99,4.99,0,0,0,30,19ZM14.7034,26.9976a11.0945,11.0945,0,0,1-3.201-21.584,15.1817,15.1817,0,0,0,.8443,9.3676A4.9877,4.9877,0,0,0,15,24h7.6772a11.0991,11.0991,0,0,1-7.5561,2.9976C14.9827,26.9976,14.8428,27.0024,14.7034,26.9976ZM25,22H15a2.9945,2.9945,0,0,1-.6963-5.9082l.6587-.1572.0986-.67a4.9923,4.9923,0,0,1,9.878.0005l.0986.6695.6587.1572A2.9945,2.9945,0,0,1,25,22Z\"/></svg>", "fog": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24.8008,11.1382a8.9938,8.9938,0,0,0-17.6006,0A6.533,6.533,0,0,0,2,17.5H2V19a1,1,0,0,0,1,1H15a1,1,0,0,0,0-2H4v-.4966H4a4.5176,4.5176,0,0,1,4.144-4.4819l.8155-.064.0991-.812a6.9936,6.9936,0,0,1,13.8838,0l.0986.812.8154.064A4.4962,4.4962,0,0,1,23.5,22H7a1,1,0,0,0,0,2H23.5a6.4963,6.4963,0,0,0,1.3008-12.8618Z\"/><rect x=\"2\" y=\"26\" width=\"18\" height=\"2\" rx=\"1\"/></svg>", "rain--drizzle": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M11,30a1,1,0,0,1-.8944-1.4474l2-4a1,1,0,1,1,1.7887.8946l-2,4A.9979.9979,0,0,1,11,30Z\"/><path d=\"M24.8008,9.1362a8.9943,8.9943,0,0,0-17.6006,0A6.4973,6.4973,0,0,0,8.5,22H19.3813L18.105,24.5527a1,1,0,0,0,1.789.8946L21.6177,22H23.5A6.4974,6.4974,0,0,0,24.8008,9.1362ZM23.5,20H8.5a4.4975,4.4975,0,0,1-.356-8.981l.8155-.0639.0991-.812a6.9938,6.9938,0,0,1,13.8838,0l.0986.812.8154.0639A4.4975,4.4975,0,0,1,23.5,20Z\"/></svg>", "thunderstorm": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M23.5,22H23V20h.5a4.5,4.5,0,0,0,.36-9L23,11l-.1-.82a7,7,0,0,0-13.88,0L9,11,8.14,11a4.5,4.5,0,0,0,.36,9H9v2H8.5A6.5,6.5,0,0,1,7.2,9.14a9,9,0,0,1,17.6,0A6.5,6.5,0,0,1,23.5,22Z\"/><polygon points=\"15.87 30.5 14.13 29.5 17.28 24 11.28 24 16.13 15.5 17.87 16.5 14.72 22 20.72 22 15.87 30.5\"/></svg>"};
-  const weatherWords={ru:{forecast:'Прогноз',start:'Выход',end:'После уроков',clear:'Ясно',partlyCloudy:'Переменная облачность',cloudy:'Облачно',fog:'Туман',drizzle:'Морось',rain:'Дождь',snow:'Снег',thunder:'Гроза',info:'Погодные данные',change:'Городской прогноз Тбилиси; выбор часовых точек, округление температуры и группировка явлений. Поставщики получают IP и публичные координаты города.',received:'Получено',unavailable:'Нет пригодного прогноза'},uk:{forecast:'Прогноз',start:'Вихід',end:'Після уроків',clear:'Ясно',partlyCloudy:'Мінлива хмарність',cloudy:'Хмарно',fog:'Туман',drizzle:'Мряка',rain:'Дощ',snow:'Сніг',thunder:'Гроза',info:'Дані погоди',change:'Прогноз для Тбілісі; вибір годинних точок, округлення температури та групування явищ. Постачальники отримують IP і публічні координати міста.',received:'Отримано',unavailable:'Немає придатного прогнозу'},ka:{forecast:'პროგნოზი',start:'გასვლა',end:'გაკვეთილების შემდეგ',clear:'მოწმენდილი',partlyCloudy:'ნაწილობრივ მოღრუბლული',cloudy:'ღრუბლიანი',fog:'ნისლი',drizzle:'ჟინჟღლი',rain:'წვიმა',snow:'თოვლი',thunder:'ჭექა-ქუხილი',info:'ამინდის მონაცემები',change:'თბილისის პროგნოზი; საათობრივი მონაცემების შერჩევა, ტემპერატურის დამრგვალება და მოვლენების დაჯგუფება. მომწოდებლები იღებენ IP მისამართსა და ქალაქის საჯარო კოორდინატებს.',received:'მიღებულია',unavailable:'პროგნოზი მიუწვდომელია'}};
+  const weatherWords={ru:{forecast:'Прогноз',start:'Выход',end:'После уроков',clear:'Ясно',partlyCloudy:'Переменная облачность',cloudy:'Облачно',fog:'Туман',drizzle:'Морось',rain:'Дождь',snow:'Снег',thunder:'Гроза',info:'Погодные данные',change:'Городской прогноз Тбилиси; выбор часовых точек, округление температуры и группировка явлений. Поставщик получает IP и публичные координаты города.',received:'Получено',unavailable:'Нет пригодного прогноза'},uk:{forecast:'Прогноз',start:'Вихід',end:'Після уроків',clear:'Ясно',partlyCloudy:'Мінлива хмарність',cloudy:'Хмарно',fog:'Туман',drizzle:'Мряка',rain:'Дощ',snow:'Сніг',thunder:'Гроза',info:'Дані погоди',change:'Прогноз для Тбілісі; вибір годинних точок, округлення температури та групування явищ. Постачальник отримує IP і публічні координати міста.',received:'Отримано',unavailable:'Немає придатного прогнозу'},ka:{forecast:'პროგნოზი',start:'გასვლა',end:'გაკვეთილების შემდეგ',clear:'მოწმენდილი',partlyCloudy:'ნაწილობრივ მოღრუბლული',cloudy:'ღრუბლიანი',fog:'ნისლი',drizzle:'ჟინჟღლი',rain:'წვიმა',snow:'თოვლი',thunder:'ჭექა-ქუხილი',info:'ამინდის მონაცემები',change:'თბილისის პროგნოზი; საათობრივი მონაცემების შერჩევა, ტემპერატურის დამრგვალება და მოვლენების დაჯგუფება. მომწოდებელი იღებს IP მისამართსა და ქალაქის საჯარო კოორდინატებს.',received:'მიღებულია',unavailable:'პროგნოზი მიუწვდომელია'}};
   function weatherContext(){
     if(!WEATHER_ENABLED.A||!selected||!adultContext()||view()!=='day'||editMode||preparing()||statsContext||inactive()||document.querySelector('dialog[open]'))return null;
     const d=resolved(selected),targets=WeatherCore.targets(d,uxEndpoints(d),Model.localNow(now()));
@@ -5884,23 +6006,23 @@ globalThis.Editor = (() => {
     clearTimeout(weatherExpiryTimer);if(cx&&snap){const expiry=Math.min(snap.receivedAtMs+6*WeatherCore.H,snap.provider==='B'?snap.sourceUpdatedAtMs+12*WeatherCore.H:Infinity);weatherExpiryTimer=setTimeout(weatherPaint,Math.max(1,expiry-now().getTime()));}
     const targets=cx?WeatherCore.projection(snap,cx.targets,now().getTime()).filter(p=>weatherIcons[weatherIcon(p)]):[];
     const toolbar=root.querySelector('.schedule-content[data-view=day]>.day-toolbar');
-    const signature=JSON.stringify([Locale.current,selected,snap?.provider,targets,targets.some(p=>p.side==='start'&&root.querySelector('.operational-edit')?.textContent.includes(p.time))]);
-    const same=old?.dataset.signature===signature&&old.getAttribute('aria-hidden')!=='true'&&![...old.children].some(n=>n.hasAttribute('aria-hidden'));
+    const signature=JSON.stringify([Locale.current,selected,snap?.provider,targets]);
+    const same=old?.dataset.signature===signature&&old.getAttribute('aria-hidden')!=='true'&&!old.querySelector('.uxr1-weather-point[aria-hidden]');
     if(ownsPresentation()){
       // Do not move the editor or drag target. Stale/inapplicable individual signals become invisible immediately.
-      if(old)for(const n of old.children){const p=targets.find(p=>p.side===n.dataset.boundary);if(!p||n.dataset.point!==JSON.stringify(p)||n.dataset.provider!==snap?.provider||old.dataset.date!==selected||old.dataset.lang!==Locale.current)n.setAttribute('aria-hidden','true');}
+      if(old){for(const n of old.querySelectorAll('.uxr1-weather-point')){const p=targets.find(p=>p.side===n.dataset.boundary);if(!p||n.dataset.point!==JSON.stringify(p)||n.dataset.provider!==snap?.provider||old.dataset.date!==selected||old.dataset.lang!==Locale.current)n.setAttribute('aria-hidden','true');}}
       return;
     }
     if(!toolbar||!targets.length){old?.remove();}else if(!same){
       const b=node('div','uxr1-weather');b.dataset.signature=signature;b.dataset.date=selected;b.dataset.lang=Locale.current;b.setAttribute('role','group');b.setAttribute('aria-label',words.forecast);
-      for(const p of targets){const item=node('div','uxr1-weather-point'),pic=node('span','uxr1-weather-icon'),t=Math.round(p.temperatureC),temp=(t>0?'+':t<0?'−':'')+Math.abs(t)+'°';item.dataset.boundary=p.side;item.dataset.point=JSON.stringify(p);item.dataset.provider=snap.provider;item.setAttribute('role','img');item.setAttribute('aria-label',`${words[p.side]}, ${p.time}, ${words[p.condition]}, ${temp}C`);pic.innerHTML=weatherIcons[weatherIcon(p)];if(p.side==='start'&&!root.querySelector('.operational-edit')?.textContent.includes(p.time))item.append(node('span','uxr1-weather-time',p.time));item.append(pic,node('span','uxr1-weather-temp',temp));b.append(item);}
+      for(const p of targets){const item=node('div','uxr1-weather-point'),pic=node('span','uxr1-weather-icon'),t=Math.round(p.temperatureC),temp=(t>0?'+':t<0?'−':'')+Math.abs(t)+'°';item.dataset.boundary=p.side;item.dataset.point=JSON.stringify(p);item.dataset.provider=snap.provider;item.setAttribute('role','img');item.setAttribute('aria-label',`${words[p.side]}, ${p.time}, ${words[p.condition]}, ${temp}C`);pic.innerHTML=weatherIcons[weatherIcon(p)];item.append(pic,node('span','uxr1-weather-temp',temp));b.append(item);}
       if(old)old.replaceWith(b);else toolbar.after(b);
     }
     for(const info of root.querySelectorAll('.weather-attribution-status')){const source=snap?.provider==='A'?'Open-Meteo':'MET Norway';const value=snap?`${source} · ${words.received}: ${WeatherCore.local(snap.receivedAtMs).date} ${WeatherCore.local(snap.receivedAtMs).time}`:words.unavailable;if(info.textContent!==value)info.textContent=value;}
   }
   function weatherInfo(d){
     if(!WEATHER_ENABLED.A)return;const w=weatherWords[Locale.current]||weatherWords.ru,p=node('p','weather-attribution'),status=node('p','weather-attribution-status');p.append(document.createTextNode(w.info+': '));
-    for(const [name,url] of [['Open-Meteo','https://open-meteo.com/'],['MET Norway','https://www.met.no/'],['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/']]){const a=node('a','',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a,document.createTextNode(' · '));}p.append(document.createTextNode(w.change));d.append(p,status);
+    for(const [name,url] of [['Open-Meteo','https://open-meteo.com/'],['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/']]){const a=node('a','',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a,document.createTextNode(' · '));}p.append(document.createTextNode(w.change));d.append(p,status);
   }
   function weatherSuspend(){clearTimeout(weatherExpiryTimer);weather.stop();}
   function weatherPulse(){try{if(!WEATHER_ENABLED.A)return;weatherPaint();void weather.tick();}catch{/* isolated */}}
@@ -6016,7 +6138,18 @@ globalThis.Editor = (() => {
     const padding=parseFloat(getComputedStyle(body).paddingBottom)||0;
     let after=0;for(let e=grid.nextElementSibling;e;e=e.nextElementSibling){const c=getComputedStyle(e);if(c.display!=='none')after+=e.getBoundingClientRect().height+(parseFloat(c.marginTop)||0)+(parseFloat(c.marginBottom)||0);}
     const room=innerHeight-(grid.getBoundingClientRect().top+window.scrollY)-head-bottom-padding-after-n*gap;
-    const row=Math.max(Design.number('week.row.min'),Math.min(Design.number('week.row.max'),Math.floor(room/n)));
+    // Fit natural row heights first, then allocate the remaining height evenly.
+    // A wrapped subject must not enlarge every other row or trigger a needless list.
+    const required=Array(n).fill(0);
+    if(!supported)for(const col of cols)col.querySelector('.lesson-list').style.gridTemplateRows=`repeat(${n},minmax(0,auto))`;
+    for(const col of cols)for(const item of col.querySelector('.lesson-list').children){
+      if(item.classList.contains('non-school')&&!col.querySelector('.slot'))continue;
+      const idx=Number(item.style.gridRow)-1;
+      if(Number.isInteger(idx)&&idx>=0&&idx<n)required[idx]=Math.max(required[idx],Math.ceil(item.getBoundingClientRect().height));
+    }
+    const minimum=Design.number('week.row.min');
+    let row=Math.max(minimum,Math.min(Design.number('week.row.max'),Math.floor(room/n)));
+    while(row>minimum&&required.reduce((sum,h)=>sum+Math.max(row,h),0)>room)row--;
     grid.style.setProperty('--week-row',row+'px');
     if(supported)grid.style.gridTemplateRows=`auto repeat(${n},minmax(${row}px,auto))`;
     else {
@@ -6045,7 +6178,7 @@ globalThis.Editor = (() => {
   function layoutNow(){
     if(layoutRAF){cancelAnimationFrame(layoutRAF);layoutRAF=0;}
     if(!inactive())layoutDirty=false;
-    try{if(statsContext)layoutStatistics();else {layoutWeek();layoutDayCards();layoutNavigation();}}
+    try{layoutWeek();layoutDayCards();layoutNavigation();if(statsContext)layoutStatistics();}
     finally{layoutObserver?.takeRecords();}
   }
   function requestWeekLayout(){
@@ -6600,7 +6733,7 @@ function statAdult06Reflow(root,numbers,unit){
     if(year.lessons)heading.append(node('p','ys-note',st('stats.subject.total',{past:year.lessons.past,total:year.lessons.total})+' · '+st('stats.scheduleBasis')));
     subjects.append(heading);
     if(year.subjectCounts){const grid=node('div','ys-subject-grid');for(const [id,c] of Object.entries(year.subjectCounts).sort((a,b)=>b[1].total-a[1].total)){
-      const item=node('div','ys-subject'),name=node('span','ys-subject-name',Locale.displaySubject(id));name.lang=Locale.subjectLanguage(id);name.setAttribute('aria-label',Locale.accessibleSubject(id));item.append(name,node('span','ys-subject-value',st('stats.subject.total',{past:c.past,total:c.total})));grid.append(item);
+      const item=node('div','ys-subject'),name=node('span','ys-subject-name',Locale.displaySubject(id));if(Locale.subjectIds.includes(id))item.dataset.subject=id;name.lang=Locale.subjectLanguage(id);name.setAttribute('aria-label',Locale.accessibleSubject(id));item.append(name,node('span','ys-subject-value',st('stats.subject.total',{past:c.past,total:c.total})));grid.append(item);
     }subjects.append(grid);}
     const oldMap=statsBody.querySelector('.ys-map-scroll'),mapFocused=oldMap===document.activeElement;
     const top=statsBody.scrollTop,left=oldMap?.scrollLeft||0;
@@ -6661,6 +6794,7 @@ function statAdult06Reflow(root,numbers,unit){
   document.querySelector('.schedule-dialog').addEventListener('close',()=>{applyPresentation();syncStorageWarning();if(editMode){editMode=false;refresh();}if(pending){pending=false;timedRefresh();}});
   document.addEventListener('close',e=>{if(externalPending)queueMicrotask(reconcileExternal);if(e.target.id==='egg-secret'&&pending){pending=false;timedRefresh();}},true);
   timedRefresh();
+  window.RaspisonDelivery?.firstContact(loaded.introPending===true);
 })();
 
 </script>
