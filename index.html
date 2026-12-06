@@ -1363,7 +1363,7 @@ const Design=Object.freeze({
  number(name){const v=parseFloat(this.value(name));if(!Number.isFinite(v))throw Error('Invalid numeric design token '+name);return v}
 });
 </script>
-<meta name="ds04-release" content="DS04-WEATHER04-LIVE-R1"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="DS04-WEATHER04-LIVE-R2"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 .ds04-brand{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;}
@@ -5007,7 +5007,6 @@ globalThis.Editor = (() => {
       const label=el('label','ed-choice');label.append(r,localized(el('span'),key));mode.append(label);
     }
     more.append(mode,group);body.append(more);
-    if(state().preferences.adultMode)app.weatherInfo?.(body);
     function showReference(){
       const r=Model.referenceDeparture(state(),calendar(),t.value);
       warn.textContent=r.status==='unknown_reference'?stText('error.departureReferenceUnknown'):r.status==='invalid_reference'&&Model.validTime(t.value)?stText('error.departureReferenceInvalid'):r.referenceStart?stText('settings.departureReferenceHint',{time:r.referenceStart}):'';
@@ -6019,18 +6018,12 @@ globalThis.Editor = (() => {
       if(old)old.replaceWith(b);else toolbar.after(b);
     }
   }
-  function weatherInfo(container){
-    if(!WEATHER_ENABLED.A)return;
-    const source=node('a','weather-attribution','Open-Meteo');
-    source.href='./weather-source.html';source.target='_blank';source.rel='noopener';
-    container.append(source);
-  }
   function weatherSuspend(){clearTimeout(weatherExpiryTimer);weather.stop();}
   function weatherPulse(){try{if(!WEATHER_ENABLED.A)return;weatherPaint();void weather.tick();}catch{/* isolated */}}
   if(WEATHER_ENABLED.A){window.addEventListener('storage',e=>{if(e.key===WeatherCore.KEY)weatherPaint();});}
 
   function diagText(key){const all={ru:{source:'Источник расписания',sourceHelp:'Замены уроков не поступают автоматически. Личные изменения сохраняются на этом устройстве.',partial:'Данные неполные'},uk:{source:'Джерело розкладу',sourceHelp:'Заміни уроків не надходять автоматично. Особисті зміни зберігаються на цьому пристрої.',partial:'Дані неповні'},ka:{source:'განრიგის წყარო',sourceHelp:'გაკვეთილების ცვლილებები ავტომატურად არ იტვირთება.',partial:'არასრული მონაცემები'}};return (all[Locale.current]||all.ru)[key];}
-  function adultSource(){const d=node('details','ux02-source');d.append(node('summary','',diagText('source')),node('p','',diagText('sourceHelp')));weatherInfo(d);return d;}
+  function adultSource(){const d=node('details','ux02-source');d.append(node('summary','',diagText('source')),node('p','',diagText('sourceHelp')));return d;}
   function refresh() {
     if(statsContext){updateStatistics();return;}
     if(Editor.isPlanning()||inlineMemo){renderedClock=null;pending=true;return;}const restoreAction=!!dayMenu||memoPicking;closeDayMenu(false);clearMemoPicking();
@@ -6774,7 +6767,7 @@ function statAdult06Reflow(root,numbers,unit){
   statsDialog.addEventListener('close',()=>{if(!statsDialog.open)closeStatistics();});
   window.App={select:choose,refresh,invalidatePresentation:requestWeekLayout,get state(){return state},get today(){return clock.today},get selectedDate(){return selected},get viewMode(){return view()},get preparationDate(){return preparationDate}};
   Editor.init({getState:()=>state,getRevision:()=>revision,hasStorageIssue:()=>!!storageIssue,reviewNote:reconcileRead,monthCell,monthSummary,selectFromMonth:date=>{scheduleView='day';choose(date);},commit,syncWarning:syncStorageWarning,isSaving:()=>commitBusy,getSaveError:()=>saveError,getCalendar:()=>CALENDAR,getContext:()=>Model.context(state,CALENDAR,now()),getToday:()=>Model.context(state,CALENDAR,now()).today,selectDate:choose,announce,focusKey,
-    restoreFocus:restoreLogicalFocus,weatherInfo,hasDirectDeparture:date=>date===selected&&!!root.querySelector('[data-action=departure]')});
+    restoreFocus:restoreLogicalFocus,hasDirectDeparture:date=>date===selected&&!!root.querySelector('[data-action=departure]')});
   const gestures=ScheduleGestures.init({
     root, isDayView:()=>!dayMenu&&!memoPicking&&!inlineMemo&&!commitBusy&&view()==='day',
     swipeContext:()=>!dayMenu&&!commitBusy&&!editMode&&!statsContext&&!inactive()&&!document.querySelector('dialog[open]')?{date:selected,view:view()}:null,
